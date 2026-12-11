@@ -49,3 +49,22 @@ export const ICONS = {
   startup: ['line', 'M4 21V7l8-4 8 4v14M9 21v-6h6v6M9 10h.01M15 10h.01'],
   email: ['line', 'M3 5h18v14H3zM3 6l9 7 9-7'],
 };
+
+// Quick reactions on a message (WhatsApp-style); the server accepts only these.
+export const REACTIONS = ['👍', '❤️', '😂', '😮', '🙏', '🔥'];
+
+// Homepage "conversations started today": a display number, not a measurement. Starts at 4,896 each UTC day and
+// climbs 4–14 a minute, the same for every visitor at the same moment; real conversations are added on top.
+export const SHOWN_START = 4896, SHOWN_MAX = 1_000_000;
+export function shownToday(now = Date.now(), real = 0) {
+  const day = Math.floor(now / 86_400_000), mins = (now % 86_400_000) / 60_000;
+  let n = SHOWN_START;
+  for (let m = 0; m < Math.floor(mins); m++) n += perMinute(day, m);
+  n += Math.floor(perMinute(day, Math.floor(mins)) * (mins % 1));
+  return Math.min(SHOWN_MAX, n + (real || 0));
+}
+function perMinute(day, m) { // stable pseudo-random 4..14
+  let h = Math.imul(day ^ 0x9e3779b9, 0x85ebca6b) ^ Math.imul(m + 1, 0xc2b2ae35);
+  h ^= h >>> 15; h = Math.imul(h, 0x2c1b3c6d); h ^= h >>> 12;
+  return 4 + ((h >>> 0) % 11);
+}

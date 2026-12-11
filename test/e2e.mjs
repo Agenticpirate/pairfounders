@@ -81,6 +81,25 @@ b.json({ t: 'msg', id: 'm2', text: 'Same here!' });
 assert.equal((await b.next((m) => m.id === 'm2')).seq, 2);
 console.log('✓ ordered delivery, ack, duplicate suppressed');
 
+b.json({ t: 'react', seq: 1, emoji: '🔥' });
+const [ra1, rb1] = await Promise.all([a.next(is('react')), b.next(is('react'))]);
+assert.deepEqual(ra1, { t: 'react', seq: 1, r: { me: '', peer: '🔥' } });
+assert.deepEqual(rb1.r, { me: '🔥', peer: '' });
+b.json({ t: 'react', seq: 1, emoji: '💩' });
+assert.equal((await b.next(is('error'))).code, 'bad_reaction');
+b.json({ t: 'react', seq: 1, emoji: '' });
+assert.deepEqual((await a.next(is('react'))).r, { me: '', peer: '' });
+b.json({ t: 'react', seq: 1, emoji: '👍' }); await a.next(is('react')); await b.next(is('react')); await b.next(is('react'));
+console.log('✓ reactions relayed, cleared, and only from the allowed set');
+
+a.json({ t: 'msg', id: 'r1', text: 'Pre-seed, mostly', re: 2 });
+const rep = await b.next((m) => m.t === 'msg' && m.id === 'r1');
+assert.deepEqual(rep.re, { seq: 2, mine: true, text: 'Same here!' });
+a.json({ t: 'msg', id: 'r2', text: 'bad ref', re: 999 });
+assert.equal((await b.next((m) => m.t === 'msg' && m.id === 'r2')).re, null);
+await a.next((m) => m.id === 'r1'); await a.next((m) => m.id === 'r2');
+console.log('✓ replies carry a quote of the original; unknown originals ignored');
+
 a.json({ t: 'msg', id: 'big', text: 'x'.repeat(2001) });
 assert.equal((await a.next(is('error'))).code, 'bad_message');
 console.log('✓ oversized message rejected');
@@ -89,7 +108,7 @@ b.close();
 await a.next((m) => m.t === 'peer' && m.online === false);
 const b2 = open(`/api/room/${mb.room}?key=${mb.key}&since=1`);
 const rb2 = await b2.next(is('ready'));
-assert.deepEqual(rb2.history.map((m) => m.seq), [2]);
+assert.deepEqual(rb2.history.map((m) => m.seq), [2, 3, 4]); // everything after the last seen seq
 await a.next((m) => m.t === 'peer' && m.online === true);
 console.log('✓ reconnect resyncs from sequence');
 

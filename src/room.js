@@ -1,5 +1,5 @@
 import { DurableObject } from 'cloudflare:workers';
-import { REPORT_REASONS, CARD_FIELDS } from '../public/options.js';
+import { REPORT_REASONS, CARD_FIELDS, REACTIONS } from '../public/options.js';
 
 const RECONNECT_WINDOW_MS = 60_000; // a seat offline longer than this ends the room
 const CHECK_MS = 15_000;
@@ -96,9 +96,27 @@ export class Room extends DurableObject {
         if (!this.allow(key)) return this.err(ws, 'rate_limited', id);
         const seq = (await st.get('seq')) + 1;
         const m = { seq, id, from: key, text, ts: Date.now() };
+        if (Number.isInteger(msg.re) && msg.re > 0 && msg.re < seq) { // a reply: keep a short quote so it survives the original being trimmed
+          const o = await st.get('m:' + pad(msg.re));
+          if (o) m.re = { seq: o.seq, from: o.from, text: o.text.slice(0, 140) };
+        }
         await st.put({ seq, ['m:' + pad(seq)]: m, [`id:${key}:${id}`]: seq });
         if (seq > HISTORY) await st.delete('m:' + pad(seq - HISTORY));
         for (const k of Object.keys(seats)) this.toSeat(k, view(m, k));
+        return;
+      }
+
+      case 'react': { // one emoji per founder per message; '' clears it
+        const seq = Number.isInteger(msg.seq) ? msg.seq : 0;
+        const emoji = msg.emoji === '' || REACTIONS.includes(msg.emoji) ? msg.emoji : null;
+        if (emoji === null || seq < 1) return this.err(ws, 'bad_reaction');
+        if (!this.allow(key)) return this.err(ws, 'rate_limited');
+        const k = 'm:' + pad(seq), m = await st.get(k);
+        if (!m) return this.err(ws, 'bad_reaction');
+        m.r = { ...m.r };
+        if (emoji) m.r[key] = emoji; else delete m.r[key];
+        await st.put(k, m);
+        for (const s of Object.keys(seats)) this.toSeat(s, { t: 'react', seq, r: reacts(m, s) });
         return;
       }
 
@@ -231,7 +249,13 @@ export class Room extends DurableObject {
 }
 
 function view(m, seat) {
-  return { t: 'msg', seq: m.seq, id: m.id, mine: m.from === seat, text: m.text, ts: m.ts };
+  return { t: 'msg', seq: m.seq, id: m.id, mine: m.from === seat, text: m.text, ts: m.ts, r: reacts(m, seat),
+    re: m.re ? { seq: m.re.seq, mine: m.re.from === seat, text: m.re.text } : null };
+}
+
+function reacts(m, seat) {
+  const r = m.r || {};
+  return { me: r[seat] || '', peer: Object.entries(r).find(([k]) => k !== seat)?.[1] || '' };
 }
 
 export function cleanCard(card) {

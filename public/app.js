@@ -1,4 +1,4 @@
-import { INTENTS, INDUSTRIES, STAGES, REPORT_REASONS, CARD_FIELDS, SOCIALS, ICONS } from './options.js';
+import { INTENTS, INDUSTRIES, STAGES, REPORT_REASONS, CARD_FIELDS, SOCIALS, ICONS, REACTIONS, shownToday } from './options.js';
 import { face } from './faces.js';
 
 const $ = (id) => document.getElementById(id);
@@ -82,16 +82,15 @@ function toast(text) {
   clearTimeout(toast.t); toast.t = setTimeout(() => { el.hidden = true; }, 3200);
 }
 
-// ---------- presence (real numbers only) ----------
+// ---------- presence: homepage shows the daily display count (see shownToday), ticking while the page is open ----------
+let presenceTick;
 async function loadPresence() {
   const el = $('presence'), label = el.lastElementChild;
-  try {
-    const { searching, today } = await (await fetch('/api/presence')).json();
-    el.classList.toggle('quiet', !searching);
-    label.textContent = searching ? `${searching} founder${searching === 1 ? '' : 's'} searching right now`
-      : today ? `${today} conversation${today === 1 ? '' : 's'} started today`
-      : 'Be the first founder online today';
-  } catch { label.textContent = 'Founders online now'; el.classList.add('quiet'); }
+  let real = 0;
+  try { ({ today: real } = await (await fetch('/api/presence')).json()); } catch {}
+  el.classList.remove('quiet');
+  const show = () => { label.textContent = `${shownToday(Date.now(), real).toLocaleString('en-US')} conversations started today`; };
+  show(); clearInterval(presenceTick); presenceTick = setInterval(show, 4000);
 }
 
 // ---------- setup ----------
@@ -312,6 +311,7 @@ $('cancel').onclick = () => show('home');
 
 // ---------- chat ----------
 let chat = null; // { room, key, since, ws, peerTag, ended, pending: Map, attempt }
+let replyTo = null; // the message being answered, while the reply bar shows
 
 function openRoom(session) {
   chat = { ...session, pending: new Map(), attempt: 0, ended: false };
@@ -321,6 +321,7 @@ function openRoom(session) {
   $('ended').hidden = true; $('composer').hidden = false; $('actions').hidden = false;
   $('peer-meta').textContent = '';
   $('peer-name').textContent = 'Anonymous founder';
+  cancelReply();
   $('peer-flag').hidden = true;
   $('exchange').textContent = '⇄ Share socials';
   setStatus('wait', 'Connecting');
@@ -356,17 +357,18 @@ function onRoomEvent(c, m) {
       for (const h of m.history) addMsg(h);
       peerOnline(m.peerOnline);
       const place = countryLabel(p.country);
-      $('peer-flag').textContent = place; $('peer-flag').hidden = !place;
+      c.place = place; $('peer-flag').textContent = place; revealPlace(); // stays hidden until you've both talked
       remember(c.room, { meta: $('peer-meta').textContent, country: p.country || '', name: p.name || '' });
       if (m.exchange.card) showCard(m.exchange.card);
       else if (m.shared) showCard(m.shared, true);
       if (!m.exchange.card && m.exchange.theirs && !m.exchange.mine) offerReceived();
       else if (!m.exchange.card && !m.exchange.mine && !m.gave && !c.nudged) socialsNudge(c);
-      for (const p of c.pending.values()) send({ t: 'msg', id: p.id, text: p.text }); // resend unacked after reconnect
+      for (const p of c.pending.values()) send({ t: 'msg', id: p.id, text: p.text, re: p.re?.seq }); // resend unacked after reconnect
       break;
     }
     case 'msg': c.since = Math.max(c.since, m.seq); if (!m.mine) $('typing').hidden = true; addMsg(m); break;
     case 'peer': peerOnline(m.online); break;
+    case 'react': { const el = document.querySelector(`.msg[data-seq="${Number(m.seq)}"]`); if (el) setReacts(el, m.r); break; }
     case 'typing': $('typing').hidden = !m.on; clearTimeout(c.typingT); if (m.on) c.typingT = setTimeout(() => { $('typing').hidden = true; }, 6000); break;
     case 'offer_sent': clearPrompts('.nudge-bar'); sys('Profile offer sent. It will be revealed only if they share too.'); break;
     case 'offer_received': offerReceived(); break;
@@ -440,6 +442,7 @@ function addMsg(m) {
   const existing = document.querySelector(`.msg[data-id="${CSS.escape(m.id)}"]`);
   if (existing) { // ack for our own optimistic bubble, or a duplicate after resync
     existing.classList.remove('pending', 'failed');
+    if (m.seq) existing.dataset.seq = m.seq;
     chat.pending.delete(m.id);
     return;
   }
@@ -449,6 +452,7 @@ function addMsg(m) {
   const el = document.createElement('div');
   el.className = 'msg' + (m.mine ? ' mine' : '') + (m.seq ? '' : ' pending');
   el.dataset.id = m.id; el.dataset.from = from; el.dataset.ts = ts;
+  if (m.seq) el.dataset.seq = m.seq;
   // Group consecutive messages from the same person within 2 minutes under one name/time row.
   if (prev?.dataset.from === from && ts - Number(prev.dataset.ts) < 120000 && prev.nextElementSibling === null) {
     el.classList.add('cont');
@@ -463,9 +467,36 @@ function addMsg(m) {
   }
   const bubble = document.createElement('div');
   bubble.className = 'bubble';
-  bubble.textContent = m.text; // plain text only: never HTML
-  el.append(bubble);
+  const txt = document.createElement('span'); txt.className = 'txt';
+  txt.textContent = m.text; // plain text only: never HTML
+  const tm = document.createElement('time'); tm.className = 't'; tm.setAttribute('aria-hidden', 'true');
+  tm.textContent = new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  bubble.append(txt, tm);
+  const row = document.createElement('div'); row.className = 'brow';
+  const wrap = document.createElement('div'); wrap.className = 'bwrap';
+  if (m.re) bubble.prepend(quoteEl(m.re));
+  wrap.append(bubble); row.append(wrap);
+  {
+    const rb = document.createElement('button');
+    rb.type = 'button'; rb.className = 'react-btn'; rb.setAttribute('aria-label', 'React to this message');
+    rb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="13" r="8"/><path d="M8 15a4 4 0 0 0 6 0M8.5 11h.01M13.5 11h.01M19 2v5M16.5 4.5h5"/></svg>'; // static markup
+    row.append(rb);
+  }
+  el.append(row);
+  if (m.r) setReacts(el, m.r);
   appendLog(el);
+  revealPlace();
+}
+// Country shows only after a real back-and-forth (8 messages, at least 3 from each side), so nobody skips founders by region.
+const PLACE_AFTER = { total: 8, each: 3 };
+function revealPlace() {
+  const flag = $('peer-flag');
+  if (!chat?.place || !flag.hidden) return;
+  const n = (from) => $('log').querySelectorAll(`.msg[data-from="${from}"]`).length;
+  const me = n('me'), peer = n('peer');
+  if (me < PLACE_AFTER.each || peer < PLACE_AFTER.each || me + peer < PLACE_AFTER.total) return;
+  flag.hidden = false;
+  sys(`This founder is joining from ${chat.place}.`);
 }
 function failMsg(id) {
   document.querySelector(`.msg[data-id="${CSS.escape(id)}"]`)?.classList.add('failed');
@@ -485,10 +516,11 @@ $('composer').onsubmit = (e) => {
   e.preventDefault();
   const text = input.value.trim();
   if (!text || !chat || chat.ended) return;
-  const m = { id: crypto.randomUUID(), text, mine: true };
+  const m = { id: crypto.randomUUID(), text, mine: true, re: replyTo };
   chat.pending.set(m.id, m);
   addMsg(m);
-  send({ t: 'msg', id: m.id, text });
+  send({ t: 'msg', id: m.id, text, re: replyTo?.seq });
+  cancelReply();
   send({ t: 'typing', on: false }); input.lastTyping = 0;
   input.value = ''; input.style.height = 'auto';
 };
@@ -546,7 +578,7 @@ function exportChat() {
   for (const m of $('log').querySelectorAll('.msg')) {
     const ts = new Date(Number(m.dataset.ts));
     const who = m.dataset.from === 'me' ? 'You' : 'Founder';
-    lines.push(`[${ts.toLocaleString([], { dateStyle: 'short', timeStyle: 'short' })}] ${who}: ${m.querySelector('.bubble')?.textContent ?? ''}`);
+    lines.push(`[${ts.toLocaleString([], { dateStyle: 'short', timeStyle: 'short' })}] ${who}: ${m.querySelector('.bubble .txt')?.textContent ?? ''}`);
   }
   if (lines.length === 4) lines.push('(No messages yet.)');
   const url = URL.createObjectURL(new Blob([lines.join('\n') + '\n'], { type: 'text/plain;charset=utf-8' }));
@@ -565,7 +597,7 @@ async function chatImage() {
     : { bg: '#F7F7EF', card: '#FFFFFF', line: '#E3E5DA', ink: '#20231B', muted: '#686C60', peer: '#F1F2EA', lime: '#D0F35A', limeInk: '#171A15' };
   const W = 640, P = 28, S = 2, bodyFont = '15px system-ui, -apple-system, "Segoe UI", sans-serif';
   const all = [...$('log').querySelectorAll('.msg')];
-  const msgs = all.slice(-40).map((m) => ({ mine: m.dataset.from === 'me', ts: Number(m.dataset.ts), text: m.querySelector('.bubble')?.textContent ?? '' }));
+  const msgs = all.slice(-40).map((m) => ({ mine: m.dataset.from === 'me', ts: Number(m.dataset.ts), text: m.querySelector('.bubble .txt')?.textContent ?? '' }));
   const logo = new Image(); logo.src = dark ? '/icon-dark.svg' : '/icon-light.svg';
   await logo.decode().catch(() => {});
   await document.fonts?.ready;
@@ -917,7 +949,7 @@ const WORLD_DOTS = (() => {
   // Faces sit on two orbit rings, mirrored left and right of the text. Keep in sync with .orbits in styles.css:
   // [x radius (% of hero width), y radius (% of hero height), angles on the right side (0 = level, negative = up), face size, scroll parallax]
   const ORBITS = [[44, 40, [-38, 0, 38], 62, 0.4], [33, 28, [-20, 20], 48, 0.22]]; // 10 faces: 3 + 2 per side
-  const FLAGS = ['🇮🇳', '🇺🇸', '🇧🇷', '🇩🇪', '🇯🇵', '🇬🇧', '🇳🇬', '🇫🇷'];
+  const FLAGS = ['🇮🇳', '🇺🇸', '🇧🇷', '🇩🇪', '🇯🇵', '🇬🇧', '🇳🇬', '🇫🇷', '🇨🇦', '🇸🇬']; // one per face, no repeats
   let n = 0;
   ORBITS.forEach(([rx, ry, right, size, pf], ring) => {
     for (const deg of [...right, ...right.map((d) => 180 - d)]) {
@@ -927,8 +959,8 @@ const WORLD_DOTS = (() => {
       const inner = document.createElement('span');
       inner.className = 'tk-in';
       inner.innerHTML = `<svg viewBox="0 0 64 64">${face(n * 7 + 3)}</svg>`; // generated markup, no user data
-      if (n % 3 === 1) { const f = document.createElement('span'); f.className = 'tk-flag'; f.textContent = FLAGS[n % FLAGS.length]; inner.append(f); }
-      else inner.append(Object.assign(document.createElement('i'), { className: 'on-dot' }));
+      const f = document.createElement('span'); f.className = 'tk-flag'; f.textContent = FLAGS[n % FLAGS.length];
+      inner.append(f, Object.assign(document.createElement('i'), { className: 'on-dot' })); // every face: flag bottom-right, online dot top-right
       const set = (k, v) => tk.style.setProperty(k, v);
       set('--x', `${(50 + cx).toFixed(2)}%`); set('--y', `${(46 + cy).toFixed(2)}%`); set('--s', `${size}px`); set('--pf', pf);
       set('--sx', cx * 1.6); set('--tt', `${0.5 + rnd() * 0.7}s`); set('--in', `${0.15 + rnd() * 1.1}s`); set('--rot', `${(rnd() - 0.5) * 40}deg`);
@@ -1071,11 +1103,6 @@ const reveal = new IntersectionObserver((entries) => {
 }, { rootMargin: '0px 0px -8% 0px' });
 for (const el of document.querySelectorAll('.reveal')) reveal.observe(el);
 
-// The floating dock names the section in the middle of the screen.
-const dockSpy = new IntersectionObserver((entries) => {
-  for (const e of entries) if (e.isIntersecting) $('dock-label').textContent = e.target.dataset.dock;
-}, { rootMargin: '-45% 0px -50% 0px' });
-for (const el of document.querySelectorAll('[data-dock]')) dockSpy.observe(el);
 
 // ---------- boot ----------
 document.addEventListener('visibilitychange', () => { // mobile tabs get suspended: reconnect on resume
@@ -1129,3 +1156,124 @@ function introOf(card) {
   if (!brand && card.website) try { brand = new URL(/^https?:\/\//i.test(card.website) ? card.website : 'https://' + card.website).hostname.replace(/^www\./, ''); } catch {}
   return { name: card.name || '', brand };
 }
+
+// ---------- message menu (iMessage-style): tapbacks, Reply, Copy ----------
+// One emoji per founder per message; picking the same one again removes it.
+const menu = document.createElement('div');
+menu.className = 'msg-menu'; menu.hidden = true;
+const reactBar = document.createElement('div');
+reactBar.className = 'react-bar'; reactBar.setAttribute('role', 'group'); reactBar.setAttribute('aria-label', 'Reactions');
+for (const e of REACTIONS) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.textContent = e; b.setAttribute('aria-label', `React ${e}`);
+  b.onclick = (ev) => { ev.stopPropagation(); sendReact(e); };
+  reactBar.append(b);
+}
+const acts = document.createElement('div'); acts.className = 'menu-acts';
+for (const [label, fn] of [['Reply', () => startReply(menu.target)], ['Copy', () => navigator.clipboard?.writeText(menu.target.querySelector('.txt').textContent)]]) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.textContent = label;
+  b.onclick = (ev) => { ev.stopPropagation(); const t = menu.target; closeMenu(); if (t) fn(); };
+  acts.append(b);
+}
+menu.append(reactBar, acts);
+function openMenu(msgEl) {
+  if (!msgEl?.dataset.seq || chat?.ended) return;
+  closeMenu();
+  menu.target = msgEl;
+  msgEl.classList.add('menu-target'); $('log').classList.add('menu-open');
+  msgEl.querySelector('.bwrap').append(menu);
+  for (const b of reactBar.children) b.classList.toggle('on', b.textContent === msgEl.dataset.me);
+  menu.classList.toggle('below', msgEl.offsetTop - $('log').scrollTop < 80); // no room above: open downwards
+  menu.hidden = false;
+  reactBar.firstElementChild.focus({ preventScroll: true });
+}
+function closeMenu() {
+  if (menu.hidden) return;
+  menu.hidden = true;
+  menu.target?.classList.remove('menu-target'); $('log').classList.remove('menu-open');
+}
+function sendReact(e) {
+  const el = menu.target; closeMenu();
+  if (el) send({ t: 'react', seq: Number(el.dataset.seq), emoji: el.dataset.me === e ? '' : e });
+}
+function setReacts(el, r) {
+  el.dataset.me = r.me || '';
+  el.querySelector('.reacts')?.remove();
+  el.classList.toggle('has-r', !!(r.me || r.peer));
+  if (!r.me && !r.peer) return;
+  const b = document.createElement('span');
+  b.className = 'reacts';
+  for (const [e, who] of r.me && r.me === r.peer ? [[r.me, 'both']] : [[r.peer, 'peer'], [r.me, 'me']]) {
+    if (!e) continue;
+    const i = document.createElement('i'); i.textContent = e; i.className = who; b.append(i);
+  }
+  b.setAttribute('aria-label', [r.peer && `Founder reacted ${r.peer}`, r.me && `You reacted ${r.me}`].filter(Boolean).join(', '));
+  el.querySelector('.bwrap').append(b);
+}
+
+// Replies: the composer shows what you're answering; the message carries its number, the server adds the quote.
+function startReply(msgEl) {
+  if (!msgEl?.dataset.seq || chat?.ended) return;
+  replyTo = { seq: Number(msgEl.dataset.seq), mine: msgEl.dataset.from === 'me', text: msgEl.querySelector('.txt').textContent.slice(0, 140) };
+  $('reply-who').textContent = replyTo.mine ? 'Replying to yourself' : `Replying to ${$('peer-name').textContent}`;
+  $('reply-text').textContent = replyTo.text;
+  $('reply-to').hidden = false;
+  input.focus();
+}
+function cancelReply() { replyTo = null; $('reply-to').hidden = true; }
+$('reply-x').onclick = () => { cancelReply(); input.focus(); };
+function quoteEl(re) {
+  const q = document.createElement('button');
+  q.type = 'button'; q.className = 'quote'; q.dataset.re = re.seq;
+  const who = document.createElement('b'); who.textContent = re.mine ? 'You' : $('peer-name').textContent;
+  const t = document.createElement('span'); t.textContent = re.text; // plain text only
+  q.append(who, t);
+  q.setAttribute('aria-label', `Reply to: ${re.text}`);
+  return q;
+}
+function jumpTo(seq) {
+  const el = document.querySelector(`.msg[data-seq="${Number(seq)}"]`);
+  if (!el) return;
+  el.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+}
+
+$('log').addEventListener('click', (e) => {
+  const q = e.target.closest('.quote');
+  if (q) { e.stopPropagation(); return jumpTo(q.dataset.re); }
+  if (e.target.closest('.msg-menu')) return;
+  const hit = e.target.closest('.react-btn, .msg .bubble');
+  if (!hit || swipe.moved) return;
+  e.stopPropagation();
+  const msgEl = hit.closest('.msg');
+  if (!menu.hidden && menu.target === msgEl) closeMenu(); else openMenu(msgEl);
+});
+document.addEventListener('click', (e) => { if (!menu.hidden && !menu.contains(e.target)) closeMenu(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeMenu(); if (replyTo && document.activeElement === input) cancelReply(); } });
+
+// Swipe a bubble right to reply (touch), like iMessage/WhatsApp.
+const swipe = { el: null, x: 0, y: 0, dx: 0, moved: false };
+$('log').addEventListener('pointerdown', (e) => {
+  const b = e.target.closest('.msg .bubble');
+  if (!b || e.pointerType === 'mouse') return;
+  Object.assign(swipe, { el: b, x: e.clientX, y: e.clientY, dx: 0, moved: false });
+});
+$('log').addEventListener('pointermove', (e) => {
+  if (!swipe.el) return;
+  const dx = e.clientX - swipe.x, dy = e.clientY - swipe.y;
+  if (!swipe.moved && Math.abs(dy) > Math.abs(dx)) { swipe.el = null; return; } // vertical: let the log scroll
+  if (dx < 4) return;
+  swipe.moved = true; swipe.dx = Math.min(dx, 80);
+  swipe.el.style.setProperty('--sx', `${swipe.dx}px`);
+  swipe.el.classList.toggle('swipe-ready', swipe.dx > 56);
+});
+const endSwipe = () => {
+  if (!swipe.el) return;
+  const b = swipe.el; swipe.el = null;
+  b.style.removeProperty('--sx'); b.classList.remove('swipe-ready');
+  if (swipe.dx > 56) startReply(b.closest('.msg'));
+  setTimeout(() => { swipe.moved = false; }, 0); // swallow the click that follows a swipe
+};
+$('log').addEventListener('pointerup', endSwipe);
+$('log').addEventListener('pointercancel', endSwipe);
