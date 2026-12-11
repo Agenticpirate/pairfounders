@@ -1459,3 +1459,14 @@ body:not(:has(#v-home:not([hidden]))) .foot { padding-bottom: 22px; } /* the doc
 :root:not([data-theme="dark"]) .play-ic svg { fill: var(--olive); }
 :root:not([data-theme="dark"]) .search-chips b::before { background: var(--olive); }
 :root:not([data-theme="dark"]) .fact-proof i { background: var(--olive); }
+
+/* Chat is pinned to the visible viewport (what's left above the keyboard), so nothing pans or drags */
+html:has(#v-chat:not([hidden])), body:has(#v-chat:not([hidden])) { overflow: hidden; overscroll-behavior: none; }
+body:has(#v-chat:not([hidden])) { position: fixed; left: 0; right: 0; top: var(--vvt, 0px); height: var(--vvh, 100dvh); min-height: 0; width: 100%; }
+.log { -webkit-overflow-scrolling: touch; }
+.composer textarea { scrollbar-width: none; }
+.composer textarea::-webkit-scrollbar { display: none; }
+@media (max-width: 640px) {
+  .composer textarea { font-size: 16px; } /* under 16px iOS zooms in on focus and the page slides sideways */
+  body:has(#v-chat:not([hidden]) #input:focus) .chat-card { padding-top: 0; } /* keyboard up: status-bar inset is offscreen anyway */
+}

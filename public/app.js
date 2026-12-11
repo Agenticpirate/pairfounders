@@ -1108,3 +1108,15 @@ for (const card of document.querySelectorAll('.fact, .tile')) {
     card.style.setProperty('--my', `${e.clientY - r.top}px`);
   });
 }
+
+// Keep the chat inside the visible viewport: iOS pans the page when the keyboard opens instead of resizing it.
+if (window.visualViewport) {
+  const vv = window.visualViewport, root = document.documentElement;
+  const fit = () => {
+    const log = $('log'), stick = log && log.scrollHeight - log.scrollTop - log.clientHeight < 80;
+    root.style.setProperty('--vvh', `${vv.height}px`);
+    root.style.setProperty('--vvt', `${vv.offsetTop}px`);
+    if (stick) log.scrollTop = log.scrollHeight;
+  };
+  vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); fit();
+}
