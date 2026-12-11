@@ -1,0 +1,130 @@
+# PairFounders
+
+> PairFounders is a free web app that pairs you with another founder in seconds for an anonymous one-to-one text chat. No account or sign-up. You pick a goal (feedback, co-founder, growth, fundraising, or just a conversation), optionally your industry and stage, and get matched with an online founder who shares them. Share your social profiles only if the conversation clicks, and only when the other founder shares theirs too.
+
+## What it is
+- Anonymous one-to-one chat for founders, indie hackers, SaaS and AI builders, developers and designers.
+- Matching by goal, industry and stage; adjacent stages count as a partial match.
+- Free: matching and chat cost nothing. No card, no trial.
+- Not a dating site or a random chat app. Conversations are about building.
+- Runs on Cloudflare Workers and Durable Objects.
+
+## How it works
+1. Pick a goal (or skip it). No account, no profile to fill in.
+2. Get paired with an online founder who shares your goal, industry and stage.
+3. Talk anonymously in real time. Leave any time with "Next founder".
+4. Share socials when you choose: send yours now, or swap only if they share too.
+
+## Goals you can match on
+Just have a conversation; Brainstorm startup ideas; Find a co-founder; Get product feedback; Growth & marketing; Find collaborators; Discuss fundraising; Share founder struggles; Exchange technical knowledge; Find potential customers.
+
+## Privacy in short
+- No accounts. A random id in your browser makes blocking work.
+- Messages are encrypted in transit (TLS), not end-to-end, and are deleted when the conversation ends.
+- The other founder sees your chosen goal, industry, stage, messages and country flag. Never your IP, email or device.
+- Report or block in one tap. 18+ only.
+
+## Pages
+- [Home](https://pairfounders.com/): what PairFounders is, how it works, goals and FAQ
+- [Start matching](https://pairfounders.com/start): pick a goal and get paired
+- [Community guidelines](https://pairfounders.com/guidelines): what to talk about and what is not allowed
+- [Privacy](https://pairfounders.com/privacy): what is stored and for how long
+- [Full text for LLMs](https://pairfounders.com/llms-full.txt)
+
+
+## FAQ
+
+### Do I need an account?
+No. Click the button and you're in. We keep a random id in your browser so blocks keep working.
+
+### Who will I talk to?
+Indie hackers, SaaS and AI founders, developers and designers building products. Details are self-reported, not verified.
+
+### What if nobody is online?
+You'll see an honest count. Keep the tab open and we'll pair you as soon as someone joins. We never fill the queue with bots.
+
+### Is the chat end-to-end encrypted?
+No. Messages are encrypted in transit (TLS) and held briefly so a dropped connection can catch up, then deleted.
+
+### Does it cost anything?
+One-to-one matching and chat are free. No card, no trial.
+
+### What happens to my profile links?
+They stay on your device until you choose to share them in a chat, and only if the other founder shares theirs too.
+
+
+# Community guidelines
+## Community guidelines
+
+PairFounders is a place for founders, and people who want to become one, to talk shop one-to-one. By joining you agree to these rules.
+
+✦Built for founder conversations
+
+This is not a dating site or a random chat app. Come here to discuss your product, your business, or anything else a founder deals with.
+
+## Good reasons to start a chat
+
+- Product feedback on your landing page, onboarding, pricing or roadmap.
+
+- Fundraising: pitch deck reviews, investor intros, bootstrapping vs raising.
+
+- Grants and startup credits: cloud, AI and SaaS credit programmes, accelerators, government grants.
+
+- Growth: first customers, marketing channels, launches, sales.
+
+- Co-founders and collaborators: finding the missing skill on your team.
+
+- Running the company: hiring, legal and incorporation, tooling, tech stack.
+
+- The hard parts: burnout, pivots, staying motivated. Building is lonely.
+
+## Who can join
+
+- Adults only (18+). This is self-declared; we do not verify age.
+- Founders, indie hackers and builders, or anyone seriously planning to start something.
+
+## Be a good conversation partner
+
+- Be honest about what you are building. Profile details are self-reported and not verified.
+- Give as much as you take. Ask questions, share what you have learned.
+- Leave politely with “Next founder” if it is not a fit.
+
+## Not allowed
+
+- Spam, cold sales pitches, or repeated self-promotion.
+- Dating, flirting or romantic approaches, and asking for photos, age or other personal details. This is not a dating site.
+- Harassment, threats, hate, or sexual content.
+- Scams, phishing links, or impersonating someone.
+- Sharing someone else’s private information.
+- Bots or automated accounts.
+
+## If something goes wrong
+
+Use Report or Block in the chat. Both end the conversation immediately, and that founder will not be paired with you again on this browser. Reports may lead to restrictions.
+
+# Privacy
+## Privacy
+
+Draft for legal review. Short version: we keep as little as we can.
+
+## What we store
+
+- In your browser: a random id (so blocks work), your theme, your matching preferences, the socials you entered (to prefill sharing), a list of your past chats with any socials both of you agreed to exchange, and hashes of founders you blocked. None of this leaves your device unless you share it in a chat. Clear past chats any time from the Past chats page.
+
+- During a conversation: up to the last 200 messages, held only so a dropped connection can catch up. Everything is deleted when the conversation ends, or about a minute after both founders leave.
+
+- Reports: the reason, an anonymous hash of each founder, and, only if you tick the box, the last 30 messages. Kept for 90 days, then deleted automatically.
+
+## What the other founder sees
+
+The intent, industry and stage you picked, your messages, and your country with its flag. Your country comes from Cloudflare's network when you connect; we never see or store your IP address for this, and nothing more precise than the country is shown. Your socials are shown only when you choose to share them, either straight away or only once the other founder shares theirs. Once shown, we cannot remove them from their screen.
+
+## What we never do
+
+- Show your IP address, email or device to anyone.
+- Sell data or send chat content to analytics or advertisers.
+- Claim end-to-end encryption. Chats are encrypted in transit (TLS) only.
+
+## Your controls
+
+Clear this site’s data in your browser to reset your id and preferences. There is no account to delete.

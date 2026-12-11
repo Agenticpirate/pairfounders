@@ -2,7 +2,7 @@
   "name": "pairfounders",
   "main": "src/index.js",
   "compatibility_date": "2025-11-01",
-  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*", "/start", "/searching", "/chat", "/past-chats"] },
+  "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/api/*", "/start", "/searching", "/chat", "/past-chats"] },
   "durable_objects": {
     "bindings": [
       { "name": "LOBBY", "class_name": "Lobby" },
@@ -12,6 +12,13 @@
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Lobby", "Room"] }],
   // Create with `npx wrangler d1 create pairfounders` and paste the id here before deploying.
   "d1_databases": [{ "binding": "DB", "database_name": "pairfounders", "database_id": "a9b0b60e-f5b3-4e30-a8e2-350963a7ef50" }],
+  // Custom domains: the zone must be active in this Cloudflare account (nameservers switched) before `npm run deploy`.
+  // Wrangler then creates the DNS records and certificates itself; www is redirected to the apex in src/index.js.
+  "routes": [
+    { "pattern": "pairfounders.com", "custom_domain": true },
+    { "pattern": "www.pairfounders.com", "custom_domain": true }
+  ],
+  "workers_dev": true,
   "triggers": { "crons": ["17 3 * * *"] },
   "vars": { "LOBBY_SHARDS": "1", "TURNSTILE_SITEKEY": "0x4AAAAAAGrPYa4JPwBhw-77" }, // public key; the secret lives in `wrangler secret put TURNSTILE_SECRET`
   "observability": { "enabled": true }

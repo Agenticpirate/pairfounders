@@ -14,6 +14,8 @@ const APP_ROUTES = new Set(['/start', '/searching', '/chat', '/past-chats']);
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    // One canonical host: www and any other alias redirect to the apex domain (keeps search signals in one place).
+    if (url.hostname === 'www.pairfounders.com') { url.hostname = 'pairfounders.com'; return Response.redirect(url.toString(), 301); }
     const shards = Math.max(1, parseInt(env.LOBBY_SHARDS, 10) || 1);
 
     if (url.pathname === '/api/presence') return presence(request, env, ctx, shards);
@@ -55,7 +57,13 @@ export default {
 
     if (url.pathname.startsWith('/api/')) return text('Not found', 404);
     // App screens are one page: serve index.html at their own addresses (public/app.js PATHS). Anything else stays a real 404.
-    if (APP_ROUTES.has(url.pathname)) return env.ASSETS.fetch(new Request(new URL('/', url), request));
+    if (APP_ROUTES.has(url.pathname)) {
+      const asset = await env.ASSETS.fetch(new Request(new URL('/', url), request));
+      const res = new Response(asset.body, asset); // copy so headers are mutable
+      // Live app screens are not pages to index; /start stays indexable as the entry point.
+      if (url.pathname !== '/start') res.headers.set('X-Robots-Tag', 'noindex');
+      return res;
+    }
     return env.ASSETS.fetch(request);
   },
 

@@ -63,10 +63,17 @@ document.addEventListener('click', (e) => {
   if (chat) leaveRoom();
   show(go.dataset.go);
 });
-$('theme').onclick = () => {
+// Theme switch: the new theme grows as a circle out of the button (View Transitions, circle reveal).
+$('theme').onclick = (e) => {
   const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-  document.documentElement.dataset.theme = t;
-  localStorage.setItem('pf:theme', t);
+  const apply = () => { document.documentElement.dataset.theme = t; localStorage.setItem('pf:theme', t); };
+  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return apply();
+  const r = e.currentTarget.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+  const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  document.startViewTransition(apply).ready.then(() => document.documentElement.animate(
+    { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+    { duration: 700, easing: 'cubic-bezier(.65, 0, .35, 1)', pseudoElement: '::view-transition-new(root)' },
+  ));
 };
 
 function toast(text) {
@@ -88,28 +95,88 @@ async function loadPresence() {
 }
 
 // ---------- setup ----------
+// Line icons for the setup chips, keyed "field.value" (24×24, stroked).
+const CHIP_IC = {
+  'intent.any': 'M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z',
+  'intent.brainstorm': 'M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z',
+  'intent.cofounder': 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M16 3.5a4 4 0 0 1 0 7M22 21a7 7 0 0 0-4-6.3',
+  'intent.feedback': 'M4 4h16v12H8l-4 4zM8 9h8M8 12h5',
+  'intent.growth': 'm3 17 6-6 4 4 8-8M15 7h6v6',
+  'intent.collab': 'M10 14a4 4 0 0 0 6 .5l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2M14 10a4 4 0 0 0-6-.5l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2',
+  'intent.fundraising': 'M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3zM4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6',
+  'intent.struggles': 'M12 20s-8-4.6-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.4 12 20 12 20z',
+  'intent.tech': 'm8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16',
+  'intent.customers': 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01',
+  'industry.saas': 'M12 3 3 8l9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8',
+  'industry.ai': 'M10 3 8.5 8.5 3 10l5.5 1.5L10 17l1.5-5.5L17 10l-5.5-1.5zM18 14l-.8 2.2L15 17l2.2.8L18 20l.8-2.2L21 17l-2.2-.8z',
+  'industry.mobile': 'M7 2h10a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM11 18h2',
+  'industry.devtool': 'm8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16',
+  'industry.ecom': 'M3 4h2l2.4 11h10.2L20 7H6.2M9 20h.01M17 20h.01',
+  'industry.marketplace': 'M12 3 2 8l10 5 10-5zM2 13l10 5 10-5',
+  'industry.agency': 'M3 7h18v13H3zM9 7V4h6v3M3 12h18',
+  'industry.content': 'M3 5h18v14H3zM10 9l5 3-5 3z',
+  'industry.consumer': 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M17 11l2 2 4-4',
+  'industry.oss': 'M12 2a10 10 0 0 0-3.2 19.5c.5 0 .7-.2.7-.5v-2c-2.8.6-3.4-1.2-3.4-1.2-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8 0-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .6 1.4.2 2.4.1 2.7.7.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2z',
+  'industry.exploring': 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM16 8l-2.5 5.5L8 16l2.5-5.5z',
+  'industry.other': 'M5 12h.01M12 12h.01M19 12h.01',
+  'stage.idea': 'M12 21v-9M12 12C12 7 8 5 4 5c0 4 3 7 8 7zM12 14c0-4 3-6 7-6 0 3.5-2.5 6-7 6z',
+  'stage.mvp': 'M13 2 4 14h7l-1 8 9-12h-7z',
+  'stage.prelaunch': 'M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2M12 15l-3-3a22 22 0 0 1 2-4A13 13 0 0 1 22 2c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2zM9 12H4s.6-3 2-4c1.6-1 5 0 5 0M12 15v5s3-.6 4-2c1-1.6 0-5 0-5',
+  'stage.launched': 'M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10',
+  'stage.customers': 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M16 3.5a4 4 0 0 1 0 7M22 21a7 7 0 0 0-4-6.3',
+  'stage.revenue': 'M4 20V10M10 20V4M16 20v-7M3 20h18',
+  'stage.scaling': 'm3 17 6-6 4 4 8-8M15 7h6v6',
+  'stage.experienced': 'M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z',
+};
 function chips(field, options) {
   const box = document.querySelector(`.chips[data-field="${field}"]`);
+  let more = null;
   for (const [value, label] of Object.entries(options)) {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'chip'; b.textContent = label; b.dataset.value = value;
+    b.type = 'button'; b.className = 'chip'; b.dataset.value = value;
+    const ic = CHIP_IC[`${field}.${value}`];
+    if (ic) b.insertAdjacentHTML('afterbegin', `<svg class="ic ic-line" viewBox="0 0 24 24" aria-hidden="true"><path d="${ic}"/></svg>`); // static paths
+    b.append(label);
     b.setAttribute('role', 'radio');
     b.setAttribute('aria-checked', String(prefs[field] === value));
     b.onclick = () => {
       const on = prefs[field] !== value || field === 'intent';
       prefs[field] = on ? value : (field === 'intent' ? 'any' : '');
-      for (const c of box.children) c.setAttribute('aria-checked', 'false');
+      for (const c of box.querySelectorAll('[role="radio"]')) c.setAttribute('aria-checked', 'false');
       if (on) b.setAttribute('aria-checked', 'true');
       store.set('prefs', prefs);
+      more?.update();
     };
     box.append(b);
   }
+  // Show the first few; the rest sit behind a "+N more" chip (a picked hidden option stays visible).
+  const extra = [...box.children].slice(CHIP_LIMIT[field]);
+  if (!extra.length) return;
+  for (const c of extra) c.classList.add('extra');
+  more = document.createElement('button');
+  more.type = 'button'; more.className = 'chip chip-more'; more.setAttribute('aria-expanded', 'false');
+  more.update = () => {
+    const open = box.classList.contains('open');
+    const n = extra.filter((c) => c.getAttribute('aria-checked') !== 'true').length;
+    more.textContent = open ? 'Show less' : `+${n} more`;
+    more.setAttribute('aria-expanded', String(open));
+  };
+  more.onclick = () => { box.classList.toggle('open'); more.update(); };
+  more.update();
+  box.append(more);
 }
+const CHIP_LIMIT = { intent: 6, industry: 5, stage: 4 };
 chips('intent', INTENTS); chips('industry', INDUSTRIES); chips('stage', STAGES);
 $('age').checked = !!store.get('adult');
 // Socials entered here are only kept on this device; they prefill the in-chat share.
 buildCardFields($('setup-socials'), ['name', ...SOCIALS]);
 $('setup-socials').addEventListener('input', () => saveCardFrom($('setup-socials')));
+// Phones start with the socials folded so the whole form fits one screen; open if any are already saved.
+{
+  const phone = matchMedia('(max-width: 640px)');
+  if (phone.matches && !Object.keys(savedCard()).length) $('socials-box').open = false;
+  phone.addEventListener('change', () => { if (!phone.matches) $('socials-box').open = true; }); // larger screens can't fold it
+}
 $('setup').onsubmit = (e) => {
   e.preventDefault();
   saveCardFrom($('setup-socials'));
@@ -212,7 +279,10 @@ const TIPS = [
   'Share your socials only if the conversation clicks.',
 ];
 function searchPanel() {
-  const chip = (k, v) => { const li = document.createElement('li'); const b = document.createElement('b'); b.textContent = k; li.append(b, ' ', v); return li; };
+  const chip = (k, v) => {
+    const li = document.createElement('li'); const b = document.createElement('b'); const s = document.createElement('span');
+    li.dataset.k = k; b.textContent = k; s.textContent = v; s.classList.toggle('any', v === 'Any'); li.append(b, s); return li;
+  };
   $('search-chips').replaceChildren(
     chip('Goal', prefs.intent !== 'any' ? INTENTS[prefs.intent] : 'Any'),
     chip('Building', INDUSTRIES[prefs.industry] || 'Any'),
@@ -222,10 +292,15 @@ function searchPanel() {
   const tick = () => {
     const s = Math.floor((Date.now() - searchStart) / 1000);
     $('search-elapsed').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-    if (s % 6 === 0 || !$('search-tip').textContent) $('search-tip').textContent = TIPS[tip++ % TIPS.length];
+    if (s % 6 === 0 || !$('search-tip').textContent) {
+      $('search-tip').textContent = TIPS[tip++ % TIPS.length];
+      $('search-tip').animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 400, easing: 'ease-out' });
+    }
   };
   clearInterval(searchPanel.t); tick(); searchPanel.t = setInterval(tick, 1000);
 }
+// Drawn faces (not real people) that blip around the radar while it scans.
+$('seek-faces').innerHTML = [5, 12, 23, 31, 44, 57].map((n) => `<i><svg viewBox="0 0 64 64">${face(n * 3 + 1)}</svg></i>`).join(''); // generated markup
 function stopSearch() {
   clearInterval(searchPanel.t); $('search-panel').hidden = true; $('search-timer').hidden = true;
   hideCheck();
@@ -782,43 +857,88 @@ $('history-clear').onclick = () => {
   const copy = list.cloneNode(true); copy.setAttribute('aria-hidden', 'true'); copy.removeAttribute('aria-label');
   track.className = 'purpose-track'; list.replaceWith(track); track.append(list, copy);
 }
+// The founders banner can be closed; it stays closed on this device.
+{
+  const banner = document.querySelector('.purpose');
+  if (localStorage.getItem('pf:banner') === 'closed') banner.hidden = true;
+  $('purpose-x').onclick = () => {
+    localStorage.setItem('pf:banner', 'closed');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { banner.hidden = true; return; }
+    const h = banner.offsetHeight;
+    banner.style.overflow = 'hidden';
+    banner.animate([{ height: `${h}px`, opacity: 1 }, { height: '0px', opacity: 0, paddingBottom: '0px', transform: 'scale(.97)' }],
+      { duration: 420, easing: 'cubic-bezier(.4, 0, .2, 1)' }).onfinish = () => { banner.hidden = true; };
+  };
+}
 
-// Hero crowd: illustrated faces (drawn in faces.js, not real people) floating at three depths.
+// Dotted world map shared by the hero globe and the final call to action. Coarse land grid in 6° cells:
+// lon -180..180 → cols 0..59, lat 78..-48 → rows; drawn on a 600 × 220 viewBox (10 units per cell).
+const WORLD_DOTS = (() => {
+  const LAND = [
+    [[18, 23], [44, 56]], [[3, 6], [13, 23], [40, 58]], [[2, 19], [19, 22], [32, 59]], [[3, 20], [31, 58]],
+    [[6, 19], [29, 30], [30, 56]], [[6, 18], [29, 53]], [[7, 17], [28, 30], [31, 52], [53, 53]], [[8, 16], [28, 50], [52, 53]],
+    [[9, 14], [27, 50]], [[10, 13], [27, 40], [41, 50]], [[12, 14], [27, 37], [42, 43], [46, 48]], [[13, 15], [17, 20], [27, 38], [46, 47]],
+    [[16, 22], [28, 37], [46, 52]], [[16, 24], [31, 37], [46, 53]], [[16, 25], [32, 37], [48, 55]], [[17, 25], [32, 37], [52, 54]],
+    [[18, 24], [32, 38], [50, 55]], [[19, 23], [32, 36], [49, 55]], [[19, 22], [33, 35], [49, 55]], [[19, 21], [52, 54]], [[19, 21], [58, 58]], [[19, 20]],
+  ];
+  let dots = '';
+  LAND.forEach((row, j) => row.forEach(([a, b]) => {
+    for (let i = a * 2; i <= b * 2 + 1; i++) for (let k = 0; k < 2; k++) if ((i + k) % 2 === 0) dots += `<circle cx="${i * 5 + 2.5}" cy="${(j * 2 + k) * 5 + 2.5}" r="1.7"/>`; // checkerboard keeps the map airy
+  }));
+  return dots;
+})();
+
+// Final call to action: example routes between founder hubs (illustration, not live data), drawn as arcs over the map.
+{
+  const at = (lon, lat) => [(lon + 180) * 5 / 3, (78 - lat) * 5 / 3]; // same projection as WORLD_DOTS
+  const CITY = { sf: [-122, 37.8], ny: [-74, 40.7], sp: [-46.6, -23.5], ld: [-0.1, 51.5], be: [13.4, 52.5], la: [3.4, 6.5],
+    nb: [36.8, -1.3], db: [55.3, 25.2], bl: [77.6, 13], sg: [103.8, 1.4], tk: [139.7, 35.7], sy: [151.2, -33.9] };
+  const LINKS = [['sf', 'ld'], ['bl', 'tk'], ['sp', 'be'], ['db', 'sg'], ['ny', 'la'], ['ld', 'bl'], ['sg', 'sy'], ['nb', 'be'], ['sf', 'tk'], ['ny', 'sp']];
+  let arcs = '', pins = '';
+  for (const [a, b] of LINKS) {
+    const [x1, y1] = at(...CITY[a]), [x2, y2] = at(...CITY[b]);
+    const lift = Math.min(Math.hypot(x2 - x1, y2 - y1) * 0.3, 48);
+    const d = `M${x1.toFixed(1)} ${y1.toFixed(1)}Q${((x1 + x2) / 2).toFixed(1)} ${(Math.min(y1, y2) - lift).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+    arcs += `<path class="arc" pathLength="1" d="${d}"/><path class="arc-comet" pathLength="1" d="${d}"/>`;
+  }
+  for (const [lon, lat] of Object.values(CITY)) { const [x, y] = at(lon, lat); pins += `<circle class="pin-ping" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.4"/><circle class="pin" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.4"/>`; }
+  const world = $('world');
+  world.innerHTML = `<svg viewBox="0 0 600 220"><g class="land">${WORLD_DOTS}</g>${arcs}${pins}</svg>`; // generated markup
+  world.querySelectorAll('.arc, .arc-comet').forEach((p, i) => { p.style.animationDelay = `${Math.floor(i / 2) * 0.7}s`; });
+  world.querySelectorAll('.pin-ping').forEach((p, i) => { p.style.animationDelay = `${(i * 0.37) % 2.4}s`; });
+}
+
+// Hero crowd: illustrated faces (drawn in faces.js, not real people) on two orbit rings.
 {
   const crowd = $('crowd'), hero = crowd.closest('.hero');
   let seed = 11; const rnd = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
-  const DEPTHS = [ // [count, min size, max size, scroll parallax]
-    [3, 72, 90, 0.55], [14, 42, 58, 0.28], [11, 24, 34, 0.12],
-  ];
+  // Faces sit on two orbit rings, mirrored left and right of the text. Keep in sync with .orbits in styles.css:
+  // [x radius (% of hero width), y radius (% of hero height), angles on the right side (0 = level, negative = up), face size, scroll parallax]
+  const ORBITS = [[44, 40, [-38, 0, 38], 62, 0.4], [33, 28, [-20, 20], 48, 0.22]]; // 10 faces: 3 + 2 per side
   const FLAGS = ['🇮🇳', '🇺🇸', '🇧🇷', '🇩🇪', '🇯🇵', '🇬🇧', '🇳🇬', '🇫🇷'];
-  const placed = [];
-  const spot = (size) => { // left and right bands only, clear of the text column; keep faces apart
-    for (let t = 0; t < 300; t++) {
-      const x = rnd() < 0.5 ? 1.5 + rnd() * 18 : 80.5 + rnd() * 18, y = 4 + rnd() * 90;
-      if (placed.every((q) => Math.hypot((q.x - x) * 11.6, (q.y - y) * 8.6) > (q.size + size) * 0.62)) return { x, y };
-    }
-    return null;
-  };
   let n = 0;
-  DEPTHS.forEach(([count, lo, hi, pf], d) => {
-    for (let i = 0; i < count; i++) {
-      const size = Math.round(lo + rnd() * (hi - lo)), at = spot(size);
-      if (!at) continue;
-      placed.push({ ...at, size });
+  ORBITS.forEach(([rx, ry, right, size, pf], ring) => {
+    for (const deg of [...right, ...right.map((d) => 180 - d)]) {
+      const a = deg * Math.PI / 180, cx = Math.cos(a) * rx, cy = Math.sin(a) * ry;
       const tk = document.createElement('span');
-      tk.className = `tk d${d}${at.y < 15 || at.y > 93 ? ' edge' : ''}`;
+      tk.className = `tk ring${ring}`;
       const inner = document.createElement('span');
       inner.className = 'tk-in';
       inner.innerHTML = `<svg viewBox="0 0 64 64">${face(n * 7 + 3)}</svg>`; // generated markup, no user data
-      if (d === 1 && rnd() < 0.35) { const f = document.createElement('span'); f.className = 'tk-flag'; f.textContent = FLAGS[n % FLAGS.length]; inner.append(f); }
+      if (n % 3 === 1) { const f = document.createElement('span'); f.className = 'tk-flag'; f.textContent = FLAGS[n % FLAGS.length]; inner.append(f); }
+      else inner.append(Object.assign(document.createElement('i'), { className: 'on-dot' }));
       const set = (k, v) => tk.style.setProperty(k, v);
-      set('--x', `${at.x}%`); set('--y', `${at.y}%`); set('--s', `${size}px`); set('--pf', pf); set('--d', (3 - d) * 6);
-      set('--sx', (at.x - 50) * 1.6); set('--in', `${0.15 + rnd() * 1.1}s`); set('--rot', `${(rnd() - 0.5) * 40}deg`);
-      inner.style.setProperty('--fx', `${(rnd() - 0.5) * 16}px`); inner.style.setProperty('--fy', `${(rnd() - 0.5) * 22}px`);
+      set('--x', `${(50 + cx).toFixed(2)}%`); set('--y', `${(46 + cy).toFixed(2)}%`); set('--s', `${size}px`); set('--pf', pf);
+      set('--sx', cx * 1.6); set('--tt', `${0.5 + rnd() * 0.7}s`); set('--in', `${0.15 + rnd() * 1.1}s`); set('--rot', `${(rnd() - 0.5) * 40}deg`);
+      inner.style.setProperty('--fx', '0px'); inner.style.setProperty('--fy', `${rnd() < 0.5 ? -4 : 4}px`); // gentle bob, centre stays on the ring
       inner.style.setProperty('--dur', `${6 + rnd() * 5}s`); inner.style.setProperty('--del', `${-rnd() * 10}s`);
       tk.append(inner); crowd.append(tk); n++;
     }
   });
+
+  // Globe horizon: the shared dotted world map, three copies wide so it can turn without a gap.
+  const map = `<svg viewBox="0 0 600 220">${WORLD_DOTS}</svg>`; // generated markup, no user data
+  $('globe-map').innerHTML = map + map + map;
   const still = matchMedia('(prefers-reduced-motion: reduce)');
 
   // The pair above the headline: example pairings (drawn faces, not real matches), same-country and cross-border.
@@ -861,12 +981,87 @@ $('history-clear').onclick = () => {
   };
   addEventListener('scroll', () => { raf ||= requestAnimationFrame(onScroll); }, { passive: true });
   onScroll();
-  if (matchMedia('(pointer: fine)').matches) hero.addEventListener('pointermove', (e) => {
-    if (still.matches) return;
-    const r = hero.getBoundingClientRect();
-    hero.style.setProperty('--mx', (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
-    hero.style.setProperty('--my', (((e.clientY - r.top) / r.height) * 2 - 1).toFixed(3));
-  });
+  // Hover: only faces near the cursor react, each pushed away and lifted by its own distance.
+  if (matchMedia('(pointer: fine)').matches) {
+    const faces = [...crowd.children];
+    let pt = null, praf = 0;
+    const nudge = () => {
+      praf = 0;
+      for (const tk of faces) {
+        const r = tk.getBoundingClientRect(), dx = r.left + r.width / 2 - (pt?.x ?? -1e4), dy = r.top + r.height / 2 - (pt?.y ?? -1e4);
+        const dist = Math.hypot(dx, dy), k = Math.max(0, 1 - dist / 180);
+        const push = k * 28 / Math.max(dist, 1);
+        tk.style.setProperty('--hx', (dx * push).toFixed(1)); tk.style.setProperty('--hy', (dy * push).toFixed(1));
+        tk.style.setProperty('--hs', (1 + k * 0.18).toFixed(3));
+      }
+    };
+    hero.addEventListener('pointermove', (e) => { if (still.matches) return; pt = { x: e.clientX, y: e.clientY }; praf ||= requestAnimationFrame(nudge); });
+    hero.addEventListener('pointerleave', () => { pt = null; praf ||= requestAnimationFrame(nudge); });
+  }
+}
+
+// How it works, step 2: drawn faces (not real people) in the matching mock.
+for (const el of document.querySelectorAll('.mp-face')) el.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 64 64">${face(+el.dataset.seed, el.dataset.kind)}</svg>`); // generated markup
+
+// How it works, step 3: plays example chats (written for the demo, not real users), one message at a time.
+{
+  const chat = document.querySelector('.mk-chat');
+  const log = chat.querySelector('.mk-log'), input = chat.querySelector('.mock-input span'), topic = chat.querySelector('.mk-chat-id small');
+  const CONVOS = [
+    ['Growth & marketing', [
+      ['p', 'cold DMs flopped for us tbh 😅'],
+      ['p', 'what actually worked: 3 niche directories. 40 signups in a week'],
+      ['m', 'wait which ones?? we\'re stuck at like 12 users'],
+      ['p', 'SaaSHub, Uneed and an ops Slack group. I\'ll send the list'],
+      ['m', 'legend. I\'ll share our onboarding teardown in return 🙏'],
+    ]],
+    ['Fundraising', [
+      ['p', 'how many investor calls before your first yes?'],
+      ['m', 'honestly ~38. the first 20 were brutal'],
+      ['p', 'ok that helps lol. I\'m at 14 and doubting everything'],
+      ['m', 'what flipped it for us: lead with retention, not TAM'],
+      ['p', 'huh. our retention is actually our best number'],
+    ]],
+    ['Co-founder', [
+      ['p', 'how did you split equity with your cofounder?'],
+      ['m', '50/50, 4yr vesting, 1yr cliff. scary but no regrets'],
+      ['p', 'we\'re stuck between 50/50 and 60/40 since I started 6 months earlier'],
+      ['m', 'fair either way. just get the cliff in writing, it saved us once'],
+    ]],
+    ['Pricing', [
+      ['p', 'be honest: is $49/mo too much for a solo tool?'],
+      ['m', 'depends. if it saves them 2h a week, no way'],
+      ['p', 'mostly freelancers 🤔'],
+      ['m', 'then try $29 + an annual plan. worked really well for us'],
+      ['p', 'trying it tonight. thanks, genuinely'],
+    ]],
+  ];
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const live = () => chat.closest('.cell').classList.contains('in') && !document.hidden && !$('v-home').hidden;
+  const add = (cls, text) => { const el = document.createElement('p'); el.className = cls; el.textContent = text; log.append(el); return el; };
+  async function play() {
+    for (let c = 0; ; c = (c + 1) % CONVOS.length) {
+      while (!live()) await wait(500);
+      const [t, msgs] = CONVOS[c];
+      log.classList.add('out'); await wait(400);
+      log.replaceChildren(); log.classList.remove('out'); topic.textContent = t;
+      for (const [who, text] of msgs) {
+        if (who === 'p') {
+          const dots = add('bub peer typing-bub', ''); dots.innerHTML = '<i></i><i></i><i></i>'; // static markup
+          await wait(900 + text.length * 16); dots.remove(); add('bub peer', text);
+        } else {
+          input.classList.add('on');
+          for (let i = 1; i <= text.length; i++) { input.textContent = text.slice(Math.max(0, i - 34), i); await wait(22 + Math.random() * 30); } // tail only, so the field stays one line
+          await wait(300); input.classList.remove('on'); input.textContent = 'Message…';
+          log.querySelector('.seen')?.remove(); add('bub me', text);
+          await wait(700); add('seen', 'Seen ✓✓');
+        }
+        await wait(800);
+      }
+      await wait(3000);
+    }
+  }
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) play();
 }
 
 const reveal = new IntersectionObserver((entries) => {
