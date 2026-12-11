@@ -1,0 +1,4 @@
+# Local only. Cloudflare's published Turnstile TEST keys: the widget always passes.
+# Production uses a real site key (wrangler.jsonc vars) and `wrangler secret put TURNSTILE_SECRET`.
+TURNSTILE_SITEKEY=1x00000000000000000000AA
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA

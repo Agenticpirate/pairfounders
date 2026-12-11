@@ -1,0 +1,136 @@
+import { INTENTS, INDUSTRIES, STAGES } from '../public/options.js';
+
+export { Lobby } from './lobby.js';
+export { Room } from './room.js';
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+const TAG = /^[0-9a-f]{16}$/;
+const PRESENCE_TTL = 15;
+const REPORT_RETENTION_MS = 90 * 864e5;
+const PASS_TTL_MS = 6 * 3600e3; // how long one human check lets a browser keep matching
+
+const APP_ROUTES = new Set(['/start', '/searching', '/chat', '/past-chats']);
+
+export default {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    const shards = Math.max(1, parseInt(env.LOBBY_SHARDS, 10) || 1);
+
+    if (url.pathname === '/api/presence') return presence(request, env, ctx, shards);
+    if (url.pathname === '/api/verify') return verify(request, env);
+
+    if (url.pathname === '/api/lobby' || url.pathname.startsWith('/api/room/')) {
+      if (request.headers.get('Upgrade') !== 'websocket') return text('Expected WebSocket', 426);
+      // Cross-site WebSocket hijacking guard: only our own pages may open sockets.
+      const origin = request.headers.get('Origin');
+      if (!origin || new URL(origin).host !== url.host) return text('Forbidden origin', 403);
+      const p = url.searchParams;
+
+      if (url.pathname === '/api/lobby') {
+        const anon = p.get('anon');
+        if (!UUID.test(anon || '')) return text('Bad anon id', 400);
+        if (!(await passOk(env, anon, p.get('pass')))) return closeWith(4401, 'verify');
+        const fwd = new URL('https://lobby/join');
+        fwd.searchParams.set('tag', await tagOf(anon));
+        fwd.searchParams.set('avoid', (p.get('avoid') || '').split(',').filter((t) => TAG.test(t)).slice(0, 100).join(','));
+        fwd.searchParams.set('intent', Object.hasOwn(INTENTS, p.get('intent')) ? p.get('intent') : 'any');
+        fwd.searchParams.set('industry', Object.hasOwn(INDUSTRIES, p.get('industry')) ? p.get('industry') : '');
+        fwd.searchParams.set('stage', Object.hasOwn(STAGES, p.get('stage')) ? p.get('stage') : '');
+        // Country only (from Cloudflare's edge), shown to the matched founder as a flag. XX = unknown, T1 = Tor.
+        const cc = request.cf?.country || '';
+        fwd.searchParams.set('country', /^[A-Z]{2}$/.test(cc) && cc !== 'XX' && cc !== 'T1' ? cc : '');
+        // shortcut: random shard split the pool; at high volume route by region (request.cf.continent) with cross-shard fallback.
+        const shard = Math.floor(Math.random() * shards);
+        return env.LOBBY.get(env.LOBBY.idFromName('lobby-' + shard)).fetch(new Request(fwd, request));
+      }
+
+      const room = url.pathname.slice('/api/room/'.length);
+      const key = p.get('key') || '';
+      if (!UUID.test(room) || !UUID.test(key)) return text('Bad room', 400);
+      const fwd = new URL('https://room/connect');
+      fwd.searchParams.set('key', key);
+      fwd.searchParams.set('since', p.get('since') || '0');
+      return env.ROOM.get(env.ROOM.idFromName(room)).fetch(new Request(fwd, request));
+    }
+
+    if (url.pathname.startsWith('/api/')) return text('Not found', 404);
+    // App screens are one page: serve index.html at their own addresses (public/app.js PATHS). Anything else stays a real 404.
+    if (APP_ROUTES.has(url.pathname)) return env.ASSETS.fetch(new Request(new URL('/', url), request));
+    return env.ASSETS.fetch(request);
+  },
+
+  async scheduled(_event, env) {
+    await env.DB.prepare('DELETE FROM reports WHERE created_at < ?').bind(Date.now() - REPORT_RETENTION_MS).run();
+  },
+};
+
+// Real counts from the lobby shards, cached at the edge so page views don't fan out to every shard.
+async function presence(request, env, ctx, shards) {
+  const cacheKey = new Request(new URL('/api/presence', request.url));
+  const cached = await caches.default.match(cacheKey);
+  if (cached) return cached;
+  const stats = await Promise.all(Array.from({ length: shards }, (_, i) =>
+    env.LOBBY.get(env.LOBBY.idFromName('lobby-' + i)).fetch('https://lobby/stats').then((r) => r.json())));
+  const body = stats.reduce((a, s) => ({ searching: a.searching + s.searching, today: a.today + s.today }), { searching: 0, today: 0 });
+  const res = Response.json(body, { headers: { 'Cache-Control': `public, max-age=${PRESENCE_TTL}` } });
+  ctx.waitUntil(caches.default.put(cacheKey, res.clone()));
+  return res;
+}
+
+// Hash of the browser's random id: lets founders block each other without anyone learning the id.
+async function tagOf(anon) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('pf:' + anon));
+  return [...new Uint8Array(buf).slice(0, 8)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+// Turnstile: the browser solves the widget, we confirm the token with Cloudflare, then hand back a
+// short-lived pass signed for this anon id. The lobby only admits sockets carrying a valid pass.
+async function verify(request, env) {
+  if (request.method === 'GET') return Response.json({ sitekey: env.TURNSTILE_SITEKEY || null });
+  if (request.method !== 'POST') return text('Method not allowed', 405);
+  if (!env.TURNSTILE_SECRET) return text('Verification not configured', 503);
+  let body;
+  try { body = await request.json(); } catch { return text('Bad body', 400); }
+  const { token, anon } = body || {};
+  if (typeof token !== 'string' || token.length > 4096 || !UUID.test(anon || '')) return text('Bad request', 400);
+  const form = new FormData();
+  form.append('secret', env.TURNSTILE_SECRET);
+  form.append('response', token);
+  const ip = request.headers.get('CF-Connecting-IP');
+  if (ip) form.append('remoteip', ip);
+  const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: form });
+  const out = await res.json().catch(() => ({}));
+  if (!out.success) return Response.json({ ok: false, errors: out['error-codes'] || [] }, { status: 403 });
+  const exp = Date.now() + PASS_TTL_MS;
+  return Response.json({ ok: true, pass: `${exp}.${await sign(env, anon, exp)}`, exp });
+}
+
+async function passOk(env, anon, pass) {
+  if (!env.TURNSTILE_SECRET || typeof pass !== 'string') return false;
+  const [exp, sig] = pass.split('.');
+  if (!(Number(exp) > Date.now()) || !sig) return false;
+  const want = await sign(env, anon, exp);
+  // Constant-time compare so the signature can't be guessed byte by byte from timing.
+  if (want.length !== sig.length) return false;
+  let diff = 0;
+  for (let i = 0; i < want.length; i++) diff |= want.charCodeAt(i) ^ sig.charCodeAt(i);
+  return diff === 0;
+}
+
+async function sign(env, anon, exp) {
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode('pf-pass:' + env.TURNSTILE_SECRET), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const mac = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(`${anon}.${exp}`));
+  return [...new Uint8Array(mac)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+// Accept then close with an app code, so the browser learns *why* (a plain 403 shows up only as 1006).
+function closeWith(code, reason) {
+  const [client, server] = Object.values(new WebSocketPair());
+  server.accept();
+  server.close(code, reason);
+  return new Response(null, { status: 101, webSocket: client });
+}
+
+function text(body, status) {
+  return new Response(body, { status });
+}

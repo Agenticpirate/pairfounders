@@ -1,0 +1,24 @@
+{
+  "name": "pairfounders",
+  "version": "0.1.0",
+  "description": "Anonymous one-to-one chat for founders, running entirely on Cloudflare Workers and Durable Objects.",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Agenticpirate/pairfounders.git"
+  },
+  "homepage": "https://pairfounders.com",
+  "engines": {
+    "node": ">=20"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler d1 migrations apply DB --local && wrangler dev",
+    "deploy": "wrangler d1 migrations apply DB --remote && wrangler deploy",
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  }
+}

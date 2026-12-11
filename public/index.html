@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PairFounders: Meet founders. Not strangers.</title>
+  <meta name="description" content="Meet another founder in seconds. Anonymous one-to-one chat for founders and builders. No sign-up.">
+  <link rel="canonical" href="https://pairfounders.com/">
+  <meta property="og:title" content="PairFounders: Meet founders. Not strangers.">
+  <meta property="og:description" content="Two founders. One conversation. No sign-up.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://pairfounders.com/og.svg">
+  <meta name="theme-color" content="#F8F9F4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101210" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/theme.js"></script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="nav-bar">
+      <a class="brand" href="/" aria-label="PairFounders home">
+        <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo-tile"/></svg>
+        <span>PairFounders</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="/#how">How it works</a>
+        <a href="/#goals">Goals</a>
+        <a href="/#faq">FAQ</a>
+      </nav>
+      <div class="nav-end">
+        <button class="icon-btn" id="theme" type="button" aria-label="Toggle dark mode">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+        </button>
+        <button class="btn btn-primary nav-cta" data-go="setup" type="button">Find a founder</button>
+      </div>
+    </div>
+  </header>
+
+  <svg class="sr" width="0" height="0" aria-hidden="true">
+    <symbol id="founder" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4" fill="currentColor"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0z" fill="currentColor"/></symbol>
+    <symbol id="pair" viewBox="0 0 24 24"><circle cx="8.5" cy="8" r="3.2" fill="currentColor"/><path d="M2.5 19a6 6 0 0 1 12 0z" fill="currentColor"/><circle cx="16.5" cy="8.5" r="2.8" fill="currentColor" opacity=".55"/><path d="M15.2 13.2A5.5 5.5 0 0 1 21.5 19h-5.3a7.6 7.6 0 0 0-1-5.8z" fill="currentColor" opacity=".55"/></symbol>
+    <symbol id="chats" viewBox="0 0 24 24"><path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M20 9a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v2.5L16 18h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="logo" viewBox="2 0 64 64">
+<path d="M14 24H25a9 9 0 0 1 9 9v8a9 9 0 0 1-9 9h-6l-9 7v-7.5A9 9 0 0 1 5 41v-8a9 9 0 0 1 9-9z" fill="none" stroke="var(--ink)" stroke-width="3.6" stroke-linejoin="round"/>
+<path d="M25 13h19a10 10 0 0 1 10 10v11a10 10 0 0 1-7 9.6V50l-7-6H25a10 10 0 0 1-10-10V23a10 10 0 0 1 10-10z" fill="var(--lime)" stroke="var(--tile, var(--bg))" stroke-width="2.6" stroke-linejoin="round" paint-order="stroke"/>
+<g transform="translate(34.5 29) rotate(45)"><path d="M0-11c5 4 5.6 10.5 4.2 16.5L7.5 9.5 3.6 8.4 2.6 9.6h-5.2l-1-1.2-3.9 1.1 3.3-4C-5.6-.5-5-7 0-11z" fill="#171A15"/><circle cy="-3.2" r="2.3" fill="var(--lime)"/><path d="M-1.6 12.2v3.6M1.9 12.2v2.4" stroke="#171A15" stroke-width="2" stroke-linecap="round"/></g>
+<path d="M49.3 8.9l2.4-5.1M55 11.7l4.5-3.8M57.9 17.6l5-1.9" stroke="var(--spark)" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+    <!-- App-icon tile: ivory in light mode, charcoal in dark mode -->
+    <symbol id="logo-tile" viewBox="0 0 64 64">
+<rect x=".75" y=".75" width="62.5" height="62.5" rx="15" fill="var(--tile-bg)" stroke="var(--tile-line)" stroke-width="1.5"/>
+<g transform="translate(5 7) scale(.84)"><path d="M14 24H25a9 9 0 0 1 9 9v8a9 9 0 0 1-9 9h-6l-9 7v-7.5A9 9 0 0 1 5 41v-8a9 9 0 0 1 9-9z" fill="none" stroke="var(--ink)" stroke-width="3.6" stroke-linejoin="round"/>
+<path d="M25 13h19a10 10 0 0 1 10 10v11a10 10 0 0 1-7 9.6V50l-7-6H25a10 10 0 0 1-10-10V23a10 10 0 0 1 10-10z" fill="var(--lime)" stroke="var(--tile-bg)" stroke-width="2.6" stroke-linejoin="round" paint-order="stroke"/>
+<g transform="translate(34.5 29) rotate(45)"><path d="M0-11c5 4 5.6 10.5 4.2 16.5L7.5 9.5 3.6 8.4 2.6 9.6h-5.2l-1-1.2-3.9 1.1 3.3-4C-5.6-.5-5-7 0-11z" fill="#171A15"/><circle cy="-3.2" r="2.3" fill="var(--lime)"/><path d="M-1.6 12.2v3.6M1.9 12.2v2.4" stroke="#171A15" stroke-width="2" stroke-linecap="round"/></g>
+<path d="M49.3 8.9l2.4-5.1M55 11.7l4.5-3.8M57.9 17.6l5-1.9" stroke="var(--spark)" stroke-width="2.4" stroke-linecap="round"/></g>
+    </symbol>
+  </svg>
+
+  <main id="main">
+    <!-- Landing -->
+    <section id="v-home" class="view home">
+      <div class="hero" data-dock="Home">
+        <div class="hero-bg" aria-hidden="true"></div>
+        <div class="crowd" id="crowd" aria-hidden="true"></div>
+        <p class="sr">Illustration: drawn founder faces float around the page, and two of them are paired at the top.</p>
+        <div class="hero-duo" id="duo" aria-hidden="true"><span class="duo-face duo-a"><span class="tk-flag"></span></span><span class="duo-link">✓</span><span class="duo-face duo-b"><span class="tk-flag"></span></span></div>
+        <p class="live reveal" id="presence" aria-live="polite"><span class="dot"></span><span>Checking who's online…</span></p>
+        <h1 class="reveal"><span class="bl">Meet founders.</span><br><mark class="bl bl2">Not strangers.</mark></h1>
+        <p class="rotator" id="rotator" aria-hidden="true"><span class="on">Feedback on your pitch deck.</span><span>A second opinion on pricing.</span><span>Leads on grants and credits.</span><span>A co-founder sanity check.</span><span>Advice on your first hire.</span></p>
+        <p class="lead reveal">Get paired with another founder in seconds for an honest one-to-one conversation. Feedback, co-founders, growth, or just someone who gets it.</p>
+        <div class="hero-cta reveal">
+          <button class="btn btn-primary btn-lg" data-go="setup" type="button">
+            Find a founder
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
+          <a class="btn btn-secondary btn-lg" href="#how">See how it works</a>
+        </div>
+        <p class="micro reveal">Free · No sign-up · Anonymous until you choose</p>
+      </div>
+
+      <div class="building" data-dock="Home">
+        <p class="building-title"><span>Built for founders working on</span></p>
+        <ul class="tiles">
+          <li class="tile"><span class="fact-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 18.5a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.6 1.6 3.7 3.7 0 0 1-.5 7.4z"/></svg></span><span><b>SaaS</b><small>B2B &amp; B2C</small></span></li>
+          <li class="tile"><span class="fact-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 3.5 12.9 8.6 18 10.5l-5.1 1.9L11 17.5l-1.9-5.1L4 10.5l5.1-1.9z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span><span><b>AI products</b><small>Agents &amp; apps</small></span></li>
+          <li class="tile"><span class="fact-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg></span><span><b>Dev tools</b><small>APIs &amp; OSS</small></span></li>
+          <li class="tile"><span class="fact-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><g transform="translate(12 12) rotate(45) scale(.8) translate(0 -2.4)" stroke="none"><path d="M0-11c5 4 5.6 10.5 4.2 16.5L7.5 9.5 3.6 8.4 2.6 9.6h-5.2l-1-1.2-3.9 1.1 3.3-4C-5.6-.5-5-7 0-11z" fill="currentColor"/><circle cy="-3.2" r="2.3" fill="#171A15"/><path d="M-1.6 12.2v3.6M1.9 12.2v2.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></g></svg></span><span><b>Indie projects</b><small>Bootstrapped</small></span></li>
+      </div>
+
+      <div class="purpose reveal" data-dock="Home">
+        <div class="purpose-card">
+          <div class="purpose-row">
+            <span class="purpose-ic" aria-hidden="true">✦</span>
+            <p class="purpose-text"><b>For founders, and founders&#8209;to&#8209;be.</b> <span>Not a dating site or a random chat app. Every conversation here is about building.</span></p>
+            <a class="purpose-link" href="/guidelines">Guidelines <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="purpose-marquee">
+            <ul class="purpose-topics" aria-label="Things founders talk about here">
+              <li>Product feedback</li><li>Pitch deck reviews</li><li>Raising funds</li><li>Grants &amp; startup credits</li><li>First customers</li><li>Co-founders</li><li>Hiring &amp; legal</li><li>Tech stack</li><li>Pricing</li><li>Growth</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <section id="how" class="sec" data-dock="How it works">
+        <div class="sec-head reveal">
+          <h2>A conversation in under 20 seconds</h2>
+          <p>Pick a goal, get paired, talk. Swap profiles only if it clicks.</p>
+        </div>
+        <div class="bento">
+          <div class="cell reveal">
+            <div class="stage">
+              <div class="mock mk-intent" aria-hidden="true">
+                <div class="mk-top"><span class="mk-step">Step 1 of 3</span><span class="mk-skip">Skip →</span></div>
+                <div class="mk-progress"><i></i></div>
+                <p class="mock-q">What brings you here?</p>
+                <div class="mock-chips"><span>Brainstorm</span><span class="pick"><b class="tick">✓</b>Growth &amp; marketing</span><span>Co-founder</span><span>Feedback</span><span>Fundraising</span><span>Just chat</span></div>
+                <p class="mock-q">Stage</p>
+                <div class="mock-chips"><span>Building MVP</span><span class="on"><b class="tick">✓</b>First customers</span><span>Scaling</span></div>
+                <svg class="cursor" viewBox="0 0 24 24"><path d="M5 3l14 7-6 2-3 6z"/></svg>
+              </div>
+            </div>
+            <p class="cap"><span class="num n1">1</span><span><b>Pick a goal</b> or skip it. No account, no profile to fill in.</span></p>
+          </div>
+
+          <div class="cell reveal">
+            <div class="stage">
+              <div class="mk-pair" aria-hidden="true">
+                <div class="radar"><i></i><i></i><i></i></div>
+                <div class="who">
+                  <span class="ava ava-a"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c1-4.5 4.5-7 8-7s7 2.5 8 7z"/></svg><i class="on-dot"></i></span>
+                  <b>You</b><small>SaaS · MVP</small>
+                </div>
+                <div class="beam"><span class="beam-line"><i></i></span><span class="beam-badge"><i></i>Matched</span></div>
+                <div class="who">
+                  <span class="ava ava-b"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c1-4.5 4.5-7 8-7s7 2.5 8 7z"/></svg><i class="on-dot"></i></span>
+                  <b>Founder #284</b><small>SaaS · First customers</small>
+                </div>
+                <div class="shared"><span><b>✓</b>Same goal</span><span><b>✓</b>Same industry</span><span><b>≈</b>Close stage</span></div>
+              </div>
+            </div>
+            <p class="cap"><span class="num n2">2</span><span><b>Get paired</b> with an online founder who shares your goal, industry and stage.</span></p>
+          </div>
+
+          <div class="cell reveal">
+            <div class="stage">
+              <div class="mock mk-chat" aria-hidden="true">
+                <div class="mk-chat-head">
+                  <span class="ava ava-b sm"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c1-4.5 4.5-7 8-7s7 2.5 8 7z"/></svg></span>
+                  <span class="mk-chat-id"><b>Anonymous founder</b><small>Growth &amp; marketing</small></span>
+                  <span class="mk-live"><i></i>Live</span>
+                </div>
+                <div class="mk-log">
+                  <p class="bub peer">Cold DMs flopped. Niche directories got us 40 signups in a week.</p>
+                  <p class="bub me">Which ones? I'll share our onboarding teardown in return.</p>
+                  <p class="seen">Seen ✓✓</p>
+                  <p class="bub peer typing-bub"><i></i><i></i><i></i></p>
+                </div>
+                <div class="mock-input"><span>Message…</span><i>↑</i></div>
+              </div>
+            </div>
+            <p class="cap"><span class="num n3">3</span><span><b>Talk anonymously</b> in real time. Leave any time with Next founder.</span></p>
+          </div>
+
+          <div class="cell reveal">
+            <div class="stage">
+              <div class="mk-swap" aria-hidden="true">
+                <div class="pcard pcard-back">
+                  <span class="ava pc-ava ava-a"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c1-4.5 4.5-7 8-7s7 2.5 8 7z"/></svg></span>
+                  <span class="pc-lines"><i></i><i></i></span>
+                </div>
+                <div class="pcard pcard-front">
+                  <div class="pc-head">
+                    <span class="ava pc-ava ava-b"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c1-4.5 4.5-7 8-7s7 2.5 8 7z"/></svg></span>
+                    <span class="pc-name"><b>Ravi Teja</b><small>Founder, YStartUps.com</small></span>
+                    <span class="pc-badge">✓ Mutual</span>
+                  </div>
+                  <ul class="pc-links">
+                    <li><span class="pc-ic">◎</span>agenticpirate.com</li>
+                    <li><span class="pc-ic">𝕏</span>x.com/Agenticpirate</li>
+                  </ul>
+                </div>
+                <span class="swap-ic">⇄</span>
+              </div>
+            </div>
+            <p class="cap"><span class="num n4">4</span><span><b>Share socials</b> when you choose: send yours now, or swap only if they share too.</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="goals" class="sec" data-dock="Goals">
+        <div class="sec-head reveal">
+          <h2>What's on your mind <mark>this week?</mark></h2>
+          <p>Tap a goal to start matching with founders who chose the same one.</p>
+        </div>
+        <div class="goals">
+          <button type="button" class="goal" data-intent="feedback"><b>Get product feedback</b><span>Fresh eyes on your landing page, pricing or onboarding.</span><i aria-hidden="true">→</i></button>
+          <button type="button" class="goal" data-intent="cofounder"><b>Find a co-founder</b><span>Meet builders who might fill the gap on your team.</span><i aria-hidden="true">→</i></button>
+          <button type="button" class="goal" data-intent="growth"><b>Growth &amp; marketing</b><span>Swap what's actually working for the first 100 customers.</span><i aria-hidden="true">→</i></button>
+          <button type="button" class="goal" data-intent="brainstorm"><b>Brainstorm ideas</b><span>Pressure-test an idea before you spend six months on it.</span><i aria-hidden="true">→</i></button>
+          <button type="button" class="goal" data-intent="fundraising"><b>Talk fundraising</b><span>Bootstrapping vs raising, from someone in the same spot.</span><i aria-hidden="true">→</i></button>
+          <button type="button" class="goal" data-intent="struggles"><b>Share the hard parts</b><span>Building is lonely. Talk to someone who gets it.</span><i aria-hidden="true">→</i></button>
+        </div>
+      </section>
+
+      <section class="sec why" data-dock="Why PairFounders">
+        <div class="sec-head reveal">
+          <h2>Networking, without the networking</h2>
+          <p>No profiles to polish, no feeds, no DMs left on read.</p>
+        </div>
+        <ul class="facts">
+          <li class="fact reveal">
+            <span class="fact-no" aria-hidden="true">01</span>
+            <span class="fact-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
+            <b>Instant</b>
+            <p>Matched in seconds when founders are online. We show the real count, never fake activity.</p>
+            <span class="fact-proof"><i aria-hidden="true"></i>New pairs every 2 seconds</span>
+          </li>
+          <li class="fact reveal">
+            <span class="fact-no" aria-hidden="true">02</span>
+            <span class="fact-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/><path d="M12 15v2"/></svg></span>
+            <b>Private by default</b>
+            <p>No account. Your IP, email and device are never shown. Chats are deleted when they end.</p>
+            <span class="fact-proof"><i aria-hidden="true"></i>Chats wiped when they end</span>
+          </li>
+          <li class="fact reveal">
+            <span class="fact-no" aria-hidden="true">03</span>
+            <span class="fact-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h13l-3.5-3.5"/><path d="M20 16H7l3.5 3.5"/></svg></span>
+            <b>You control identity</b>
+            <p>Stay anonymous, share your links, or swap only if they share too. Your call, every chat.</p>
+            <span class="fact-proof"><i aria-hidden="true"></i>Nothing shared unless you choose</span>
+          </li>
+          <li class="fact reveal">
+            <span class="fact-no" aria-hidden="true">04</span>
+            <span class="fact-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.2 2.9 7.9 7 9.5 4.1-1.6 7-5.3 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span>
+            <b>Safe</b>
+            <p>Report or block in one tap. 18+ only, with clear <a href="/guidelines">community guidelines</a>.</p>
+            <span class="fact-proof"><i aria-hidden="true"></i>One-tap report &amp; block</span>
+          </li>
+        </ul>
+      </section>
+
+      <section id="faq" class="sec" data-dock="FAQ">
+        <div class="sec-head center reveal">
+          <h2>Have questions? <mark>Here are the answers.</mark></h2>
+        </div>
+        <div class="faq">
+          <div><h3><span class="q-ic" aria-hidden="true">?</span>Do I need an account?</h3><p>No. Click the button and you're in. We keep a random id in your browser so blocks keep working.</p></div>
+          <div><h3><span class="q-ic" aria-hidden="true">?</span>Who will I talk to?</h3><p>Indie hackers, SaaS and AI founders, developers and designers building products. Details are self-reported, not verified.</p></div>
+          <div><h3><span class="q-ic" aria-hidden="true">?</span>What if nobody is online?</h3><p>You'll see an honest count. Keep the tab open and we'll pair you as soon as someone joins. We never fill the queue with bots.</p></div>
+          <div><h3><span class="q-ic" aria-hidden="true">?</span>Is the chat end-to-end encrypted?</h3><p>No. Messages are encrypted in transit (TLS) and held briefly so a dropped connection can catch up, then deleted.</p></div>
+          <div><h3><span class="q-ic" aria-hidden="true">?</span>Does it cost anything?</h3><p>One-to-one matching and chat are free. No card, no trial.</p></div>
+          <div><h3><span class="q-ic" aria-hidden="true">?</span>What happens to my profile links?</h3><p>They stay on your device until you choose to share them in a chat, and only if the other founder shares theirs too.</p></div>
+        </div>
+      </section>
+
+      <section class="final" data-dock="Start">
+        <div class="final-bg" aria-hidden="true"></div>
+        <h2 class="reveal">Your next co-founder is<br><mark>one conversation away.</mark></h2>
+        <div class="hero-cta reveal">
+          <button class="btn btn-primary btn-lg" data-go="setup" type="button">Find a founder <span class="btn-arrow" aria-hidden="true">→</span></button>
+          <a class="btn btn-secondary btn-lg" href="#faq">Read the FAQ</a>
+        </div>
+      </section>
+    </section>
+
+    <!-- Setup -->
+    <section id="v-setup" class="view" hidden>
+      <form id="setup" class="setup">
+        <header class="setup-head">
+          <h1 class="h2">Set up your match</h1>
+          <p class="muted">Pick a goal, add context if you like, then start. Everything except the goal is optional.</p>
+        </header>
+        <div class="setup-main">
+        <h2 class="h3"><span class="step-n">1</span>What brings you here? <span class="opt req">Pick one</span></h2>
+        <div class="chips" data-field="intent" role="radiogroup" aria-label="Intent"></div>
+        <h2 class="h3"><span class="step-n">2</span>What are you building? <span class="opt">Optional</span></h2>
+        <div class="chips" data-field="industry" role="radiogroup" aria-label="Industry"></div>
+        <h2 class="h3"><span class="step-n">3</span>Stage <span class="opt">Optional</span></h2>
+        <div class="chips" data-field="stage" role="radiogroup" aria-label="Stage"></div>
+        </div>
+        <div class="setup-side">
+        <h2 class="h3"><span class="step-n">4</span>Your socials <span class="opt">All optional</span></h2>
+        <p class="muted small socials-note">Skip it and still chat. Saved on this device, shared only when you choose.</p>
+        <div class="fields socials" id="setup-socials"></div>
+        <label class="check" id="age-row"><input type="checkbox" id="age" required> <span>I'm 18 or older and agree to the <a href="/guidelines" target="_blank">community guidelines</a>.</span></label>
+        <div class="row">
+          <button class="cta" type="submit">Start matching</button>
+          <button class="ghost" type="button" data-go="home">Back</button>
+        </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- Past chats: kept in this browser only -->
+    <section id="v-history" class="view" hidden>
+      <div class="history">
+        <div class="history-head">
+          <div>
+            <h1 class="h2">Past chats</h1>
+            <p class="muted">Stored only in this browser. Socials appear for chats where they were shared with you.</p>
+          </div>
+          <button class="ghost" type="button" id="history-clear">Clear history</button>
+        </div>
+        <ol class="history-list" id="history-list"></ol>
+        <div class="history-empty" id="history-empty" hidden>
+          <span class="empty-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#chats"/></svg></span>
+          <p><b>No chats yet</b></p>
+          <p class="muted small">Your conversations and any socials shared with you will show up here.</p>
+        </div>
+        <div class="row"><button class="btn btn-primary" type="button" data-go="setup">Find a founder</button></div>
+      </div>
+    </section>
+
+    <!-- Searching -->
+    <section id="v-search" class="view" hidden>
+      <div class="search">
+        <div class="seek" aria-hidden="true">
+          <span class="seek-sweep"></span>
+          <span class="seek-ring r1"></span><span class="seek-ring r2"></span><span class="seek-ring r3"></span>
+          <span class="seek-ping"></span><span class="seek-ping p2"></span>
+          <span class="seek-core"><svg viewBox="0 0 24 24"><use href="#pair"/></svg></span>
+        </div>
+        <p class="search-timer" id="search-timer" hidden><span class="dot"></span><span id="search-elapsed">0:00</span></p>
+        <h1 class="h2" id="search-title">Finding a founder…</h1>
+        <p class="muted" id="search-status" aria-live="polite">Connecting…</p>
+        <div class="search-panel" id="search-panel" hidden>
+          <p class="search-label">Matching on</p>
+          <ul class="search-chips" id="search-chips"></ul>
+          <p class="search-tip"><span aria-hidden="true">✦</span><span id="search-tip"></span></p>
+        </div>
+        <div class="ts" id="ts" hidden></div>
+        <p class="muted small" id="ts-error" role="alert" hidden></p>
+        <p class="muted small" id="search-hint" hidden>It's quiet right now. Keep this tab open and we'll pair you as soon as someone joins, or try again at a busier time.</p>
+        <button class="ghost" type="button" id="cancel">Cancel</button>
+      </div>
+    </section>
+
+    <!-- Chat -->
+    <section id="v-chat" class="view chat" hidden>
+      <div class="chat-card">
+        <header class="chat-head">
+          <span class="av av-founder"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#founder"/></svg></span>
+          <div class="chat-id">
+            <p class="who">Anonymous founder <span class="flag" id="peer-flag" hidden></span></p>
+            <p class="meta" id="peer-meta"></p>
+          </div>
+          <p class="status" id="peer-status"><span class="dot"></span><span>Connecting</span></p>
+          <button class="snap-btn" type="button" id="snap" aria-label="Copy screenshot of this chat" title="Copy screenshot">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="3.5"/></svg>
+          </button>
+        </header>
+        <div class="log" id="log" role="log" aria-live="polite" aria-label="Conversation">
+          <div class="starter" id="starter"></div>
+        </div>
+        <p class="typing" id="typing" hidden><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Founder is typing</p>
+        <div class="ended" id="ended" hidden>
+          <span class="ended-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></span>
+          <p id="ended-text">Conversation ended.</p>
+          <p class="ended-sub">Messages are deleted from our servers. Export now to keep a copy; socials shared with you are saved in Past chats.</p>
+          <div class="row">
+            <button class="btn btn-primary" type="button" id="again">Find another founder</button>
+            <button class="btn btn-secondary" type="button" data-go="history">Past chats</button>
+          </div>
+          <button class="link-btn ended-export" type="button" id="export-ended">Export this chat (.txt)</button>
+        </div>
+        <form class="composer" id="composer">
+          <label class="sr" for="input">Message</label>
+          <textarea id="input" rows="1" maxlength="2000" placeholder="Message this founder…" autocomplete="off"></textarea>
+          <div class="emoji">
+            <button class="emoji-btn" type="button" id="emoji-btn" aria-label="Add emoji" aria-haspopup="true" aria-expanded="false" aria-controls="emoji-pop">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg>
+            </button>
+            <div class="emoji-pop" id="emoji-pop" role="group" aria-label="Emoji" hidden></div>
+          </div>
+          <button class="send" type="submit" aria-label="Send">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+          </button>
+        </form>
+        <div class="actions" id="actions">
+          <button type="button" id="next" class="btn btn-primary btn-sm">Next founder →</button>
+          <button type="button" id="exchange" class="btn btn-secondary btn-sm">⇄ Share socials</button>
+          <span class="spacer"></span>
+          <details class="more">
+            <summary class="link-btn" aria-label="More actions">More<span aria-hidden="true"> ⋯</span></summary>
+            <div class="more-menu">
+              <button type="button" id="snap-dl" class="link-btn">Save screenshot (.png)</button>
+              <button type="button" id="export" class="link-btn">Export chat (.txt)</button>
+              <button type="button" id="report" class="link-btn">Report</button>
+              <button type="button" id="block" class="link-btn">Block</button>
+              <button type="button" id="end" class="link-btn">End chat</button>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-in">
+      <div>
+        <a class="brand" href="/"><span>PairFounders</span></a>
+        <p>Meet founders. Not strangers.</p>
+      </div>
+      <div class="foot-cols">
+        <div><p class="foot-h">Product</p><a href="/#how">How it works</a><a href="/#goals">Goals</a><a href="/#faq">FAQ</a><a href="/past-chats" data-go="history">Past chats</a></div>
+        <div><p class="foot-h">Legal</p><a href="/guidelines">Guidelines</a><a href="/privacy">Privacy</a></div>
+      </div>
+    </div>
+    <p class="foot-copy">© 2026 PairFounders</p>
+  </footer>
+
+  <div class="dock" id="dock" aria-hidden="true">
+    <span class="dock-brand">PairFounders</span>
+    <span class="dock-sec"><span class="ring"></span><span id="dock-label">Home</span></span>
+    <button type="button" class="dock-cta" data-go="setup" tabindex="-1"><span class="dot"></span>Find a founder</button>
+  </div>
+
+  <dialog id="d-exchange">
+    <form method="dialog" id="card-form">
+      <h2 class="h3">Share your socials</h2>
+      <p class="muted small" id="ex-note">Fill in only what you want to share. <b>Share now</b> sends it straight away. <b>Only if they share too</b> waits until they share theirs. Once shared, it can't be taken back from their screen.</p>
+      <div class="fields" id="card-fields"></div>
+      <div class="row">
+        <button class="cta" value="direct" id="ex-direct">Share now</button>
+        <button class="ghost" value="share" id="ex-share">Only if they share too</button>
+        <button class="ghost" value="cancel" formnovalidate>Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="d-report">
+    <form method="dialog" id="report-form">
+      <h2 class="h3">Report this founder</h2>
+      <label class="field">Reason <select id="reason" required></select></label>
+      <label class="check"><input type="checkbox" id="excerpt"> Include the last 30 messages so a moderator can review them. Kept up to 90 days.</label>
+      <p class="muted small">The conversation ends and you won't be paired with them again on this browser.</p>
+      <div class="row">
+        <button class="danger" value="report">Report and leave</button>
+        <button class="ghost" value="cancel" formnovalidate>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
