@@ -50,7 +50,7 @@ const stolen = open(`/api/lobby?anon=${crypto.randomUUID()}&pass=${passA}`);
 assert.equal(await closeCode(stolen), 4401);
 console.log('✓ a pass only works for the browser it was issued to');
 const la = open(`/api/lobby?anon=${anonA}&pass=${passA}&intent=growth&industry=saas`);
-const lb = open(`/api/lobby?anon=${anonB}&pass=${passB}&intent=growth&stage=mvp`);
+const lb = open(`/api/lobby?anon=${anonB}&pass=${passB}&intent=growth&stage=mvp&name=${encodeURIComponent(' Ada\u202e  Lovelace ')}&brand=Acme`);
 const [ma, mb] = await Promise.all([la.next(is('matched')), lb.next(is('matched'))]);
 assert.equal(ma.room, mb.room);
 assert.notEqual(ma.key, mb.key);
@@ -62,6 +62,8 @@ const ra = await a.next(is('ready'));
 await b.next(is('ready'));
 assert.equal(ra.peer.intent, 'growth');
 assert.equal(ra.peer.stage, 'mvp');
+assert.equal(ra.peer.name, 'Ada Lovelace'); assert.equal(ra.peer.brand, 'Acme');
+console.log('✓ name and startup reach the matched founder, cleaned');
 assert.ok(!JSON.stringify(ra).includes(anonB), 'peer anon id must not leak');
 console.log('✓ both connected, no identifiers leaked');
 

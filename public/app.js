@@ -165,7 +165,7 @@ function chips(field, options) {
   more.update();
   box.append(more);
 }
-const CHIP_LIMIT = { intent: 6, industry: 5, stage: 4 };
+const CHIP_LIMIT = matchMedia('(max-width: 640px)').matches ? { intent: 4, industry: 4, stage: 3 } : { intent: 6, industry: 5, stage: 4 };
 chips('intent', INTENTS); chips('industry', INDUSTRIES); chips('stage', STAGES);
 $('age').checked = !!store.get('adult');
 // Socials entered here are only kept on this device; they prefill the in-chat share.
@@ -241,7 +241,7 @@ function startSearch(attempt = 0) {
   $('search-title').textContent = 'Finding a founder…';
   searchStart ||= Date.now();
   searchPanel();
-  const q = new URLSearchParams({ anon, pass: store.get('pass').v, intent: prefs.intent, industry: prefs.industry, stage: prefs.stage, avoid: avoidList().join(',') });
+  const q = new URLSearchParams({ anon, pass: store.get('pass').v, intent: prefs.intent, industry: prefs.industry, stage: prefs.stage, avoid: avoidList().join(','), ...introOf(savedCard()) });
   const ws = lobby = new WebSocket(wsUrl('/api/lobby?' + q));
   ws.onmessage = (e) => {
     const m = JSON.parse(e.data);
@@ -320,6 +320,7 @@ function openRoom(session) {
   $('log').replaceChildren(starterEl());
   $('ended').hidden = true; $('composer').hidden = false; $('actions').hidden = false;
   $('peer-meta').textContent = '';
+  $('peer-name').textContent = 'Anonymous founder';
   $('peer-flag').hidden = true;
   $('exchange').textContent = '⇄ Share socials';
   setStatus('wait', 'Connecting');
@@ -349,13 +350,14 @@ function onRoomEvent(c, m) {
       const recent = store.get('recent', []).filter((t) => t !== m.peerTag);
       store.set('recent', [...recent, m.peerTag].slice(-20)); // don't re-pair with the same founder right away
       const p = m.peer;
-      $('peer-meta').textContent = [INDUSTRIES[p.industry], STAGES[p.stage], p.intent !== 'any' && INTENTS[p.intent]].filter(Boolean).join(' · ') || 'Founder';
+      $('peer-name').textContent = p.name || 'Anonymous founder';
+      $('peer-meta').textContent = [p.brand && `Founder · ${p.brand}`, INDUSTRIES[p.industry], STAGES[p.stage], p.intent !== 'any' && INTENTS[p.intent]].filter(Boolean).join(' · ') || 'Founder';
       if (p.intent === prefs.intent && p.intent !== 'any') sys(`You both chose “${INTENTS[p.intent]}”.`);
       for (const h of m.history) addMsg(h);
       peerOnline(m.peerOnline);
       const place = countryLabel(p.country);
       $('peer-flag').textContent = place; $('peer-flag').hidden = !place;
-      remember(c.room, { meta: $('peer-meta').textContent, country: p.country || '' });
+      remember(c.room, { meta: $('peer-meta').textContent, country: p.country || '', name: p.name || '' });
       if (m.exchange.card) showCard(m.exchange.card);
       else if (m.shared) showCard(m.shared, true);
       if (!m.exchange.card && m.exchange.theirs && !m.exchange.mine) offerReceived();
@@ -538,7 +540,7 @@ function exportChat() {
   const lines = [
     'PairFounders conversation',
     `Exported ${new Date().toLocaleString()}`,
-    `With: Anonymous founder${meta ? ` (${meta})` : ''}${flag.hidden ? '' : ` · ${flag.textContent.trim()}`}`,
+    `With: ${$('peer-name').textContent}${meta ? ` (${meta})` : ''}${flag.hidden ? '' : ` · ${flag.textContent.trim()}`}`,
     '',
   ];
   for (const m of $('log').querySelectorAll('.msg')) {
@@ -615,7 +617,7 @@ async function chatImage() {
   // who
   const flag = $('peer-flag'), meta = $('peer-meta').textContent;
   ctx.fillStyle = C.ink; ctx.font = '600 14px system-ui, sans-serif';
-  ctx.fillText(`Anonymous founder${flag.hidden ? '' : '  ' + flag.textContent.trim()}`, P + 4, headH + 28);
+  ctx.fillText(`${$('peer-name').textContent}${flag.hidden ? '' : '  ' + flag.textContent.trim()}`, P + 4, headH + 28);
   if (meta) { ctx.fillStyle = C.muted; ctx.font = '13px system-ui, sans-serif'; ctx.textAlign = 'right'; ctx.fillText(meta, W - P - 4, headH + 28); ctx.textAlign = 'left'; }
   // messages
   let y = headH + metaH + 8;
@@ -831,7 +833,7 @@ function renderHistory() {
     const li = document.createElement('li');
     li.className = 'past' + (h.card ? ' has-card' : '');
     const top = document.createElement('div'); top.className = 'past-top';
-    const who = document.createElement('b'); who.textContent = h.card?.name || 'Anonymous founder';
+    const who = document.createElement('b'); who.textContent = h.card?.name || h.name || 'Anonymous founder';
     const when = document.createElement('time'); when.dateTime = new Date(h.at).toISOString();
     when.textContent = new Date(h.at).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
     const place = countryLabel(h.country);
@@ -1119,4 +1121,11 @@ if (window.visualViewport) {
     if (stick) log.scrollTop = log.scrollHeight;
   };
   vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); fit();
+}
+
+// Name and startup the founder chose to show on match: startup name, else the website's domain.
+function introOf(card) {
+  let brand = card.startup || '';
+  if (!brand && card.website) try { brand = new URL(/^https?:\/\//i.test(card.website) ? card.website : 'https://' + card.website).hostname.replace(/^www\./, ''); } catch {}
+  return { name: card.name || '', brand };
 }

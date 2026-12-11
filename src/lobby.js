@@ -23,6 +23,7 @@ export class Lobby extends DurableObject {
       tag: p.get('tag'),
       avoid: p.get('avoid') ? p.get('avoid').split(',') : [],
       intent: p.get('intent'), industry: p.get('industry'), stage: p.get('stage'), country: p.get('country') || '',
+      name: p.get('name') || '', brand: p.get('brand') || '',
       joinedAt: Date.now(), status: 'waiting',
     });
     await this.ctx.storage.setAlarm(Date.now()); // match on the next turn, after the socket is returned
@@ -51,7 +52,7 @@ export class Lobby extends DurableObject {
     setStatus(a, 'reserved'); setStatus(b, 'reserved');
     const room = crypto.randomUUID();
     const keyA = crypto.randomUUID(), keyB = crypto.randomUUID();
-    const profile = (t) => ({ intent: t.intent, industry: t.industry, stage: t.stage, country: t.country || '' });
+    const profile = (t) => ({ intent: t.intent, industry: t.industry, stage: t.stage, country: t.country || '', name: t.name || '', brand: t.brand || '' });
     try {
       const res = await this.env.ROOM.get(this.env.ROOM.idFromName(room)).fetch('https://room/init', {
         method: 'POST',

@@ -1333,7 +1333,6 @@ dialog::backdrop { background: rgb(0 0 0 / .45); backdrop-filter: blur(2px); }
   .setup .chips.open .chip.extra { animation: chip-in .25s ease-out backwards; }
   @keyframes chip-in { from { opacity: 0; transform: translateY(4px); } }
 }
-@media (max-width: 640px) { .setup .chip-more { display: none; } } /* phones swipe through every option instead */
 
 /* ---------- search screen, premium pass ---------- */
 .search { position: relative; isolation: isolate; }
@@ -1469,4 +1468,18 @@ body:has(#v-chat:not([hidden])) { position: fixed; left: 0; right: 0; top: var(-
 @media (max-width: 640px) {
   .composer textarea { font-size: 16px; } /* under 16px iOS zooms in on focus and the page slides sideways */
   body:has(#v-chat:not([hidden]) #input:focus) .chat-card { padding-top: 0; } /* keyboard up: status-bar inset is offscreen anyway */
+}
+
+/* ---------- setup page, phones: calm wrapped chips (no half-cut swipe rows), fewer shown, no footer ---------- */
+@media (max-width: 640px) {
+  .setup .chips, .setup .chips[data-field="intent"] { display: flex; flex-wrap: wrap; gap: 8px; overflow: visible; margin: 0; padding: 0; -webkit-mask-image: none; mask-image: none; }
+  .setup .chip { padding: 8px 14px; font-size: 13.5px; border-radius: 999px; }
+  .setup .chips:not(.open) .chip.extra:not([aria-checked="true"]) { display: none; }
+  .setup .chips.open .chip.extra { animation: chip-in .25s ease-out backwards; }
+  .setup .chip-more { border: 0; padding-inline: 6px; color: var(--muted); font-weight: 500; }
+  .setup .h3 { margin-bottom: 12px; }
+  .setup-main .h3:not(:first-child), .setup-side > .socials-box > summary.h3 { margin-top: 28px; }
+  .setup-head { margin-bottom: 18px; }
+  body:has(#v-setup:not([hidden])) .foot { display: none; }
+  @keyframes chip-in { from { opacity: 0; transform: translateY(4px); } }
 }

@@ -44,3 +44,10 @@ test('industry and stage add to the score', () => {
   assert.ok(score(t('a', { industry: 'saas' }), t('b', { industry: 'saas' }), 0) > base);
   assert.ok(score(t('a', { stage: 'mvp' }), t('b', { stage: 'prelaunch' }), 0) > score(t('a', { stage: 'mvp' }), t('b', { stage: 'scaling' }), 0));
 });
+
+test('label strips control and bidi characters, collapses spaces, caps length', async () => {
+  const { label } = await import('../src/match.js');
+  assert.equal(label('  Ravi‮  Teja\n ', 40), 'Ravi Teja');
+  assert.equal(label('x'.repeat(80), 40).length, 40);
+  assert.equal(label(null, 40), '');
+});

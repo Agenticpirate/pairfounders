@@ -1,5 +1,6 @@
 import { INTENTS, INDUSTRIES, STAGES } from '../public/options.js';
 
+import { label } from './match.js';
 export { Lobby } from './lobby.js';
 export { Room } from './room.js';
 
@@ -38,6 +39,8 @@ export default {
         fwd.searchParams.set('intent', Object.hasOwn(INTENTS, p.get('intent')) ? p.get('intent') : 'any');
         fwd.searchParams.set('industry', Object.hasOwn(INDUSTRIES, p.get('industry')) ? p.get('industry') : '');
         fwd.searchParams.set('stage', Object.hasOwn(STAGES, p.get('stage')) ? p.get('stage') : '');
+        fwd.searchParams.set('name', label(p.get('name'), 40));
+        fwd.searchParams.set('brand', label(p.get('brand'), 60));
         // Country only (from Cloudflare's edge), shown to the matched founder as a flag. XX = unknown, T1 = Tor.
         const cc = request.cf?.country || '';
         fwd.searchParams.set('country', /^[A-Z]{2}$/.test(cc) && cc !== 'XX' && cc !== 'T1' ? cc : '');
@@ -142,3 +145,4 @@ function closeWith(code, reason) {
 function text(body, status) {
   return new Response(body, { status });
 }
+
