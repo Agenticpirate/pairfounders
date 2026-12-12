@@ -51,11 +51,14 @@
         <a href="/#faq">FAQ</a>
       </nav>
       <div class="nav-end">
+        <button class="icon-btn" id="sound" type="button" aria-label="Sound effects" aria-pressed="true" title="Sound effects">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="wave" d="M15.5 9a4.5 4.5 0 0 1 0 6M18.3 6.5a8 8 0 0 1 0 11"/><path class="mute" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+        </button>
         <button class="icon-btn" id="theme" type="button" aria-label="Toggle dark mode">
           <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
           <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
         </button>
-        <button class="btn btn-primary nav-cta" data-go="setup" type="button">Start chatting</button>
+        <button class="btn btn-primary nav-cta" data-start type="button">Start chatting</button>
       </div>
     </div>
   </header>
@@ -94,7 +97,7 @@
         <p class="rotator" id="rotator" aria-hidden="true"><span class="on">Feedback on your pitch deck.</span><span>A second opinion on pricing.</span><span>Leads on grants and credits.</span><span>A co-founder sanity check.</span><span>Advice on your first hire.</span></p>
         <p class="lead reveal">Get paired with another founder in seconds for an honest one-to-one conversation. Feedback, co-founders, growth, or just someone who gets it.</p>
         <div class="hero-cta reveal">
-          <button class="btn btn-primary btn-lg" data-go="setup" type="button">
+          <button class="btn btn-primary btn-lg" data-start type="button">
             Start chatting
             <span class="btn-arrow" aria-hidden="true">→</span>
           </button>
@@ -311,54 +314,12 @@
         <p class="final-eyebrow reveal"><span class="dot"></span>No borders. Just builders.</p>
         <h2 class="reveal">Your next co-founder is<br><mark>one conversation away.</mark></h2>
         <div class="hero-cta reveal">
-          <button class="btn btn-primary btn-lg" data-go="setup" type="button">Start chatting <span class="btn-arrow" aria-hidden="true">→</span></button>
+          <button class="btn btn-primary btn-lg" data-start type="button">Start chatting <span class="btn-arrow" aria-hidden="true">→</span></button>
           <a class="btn btn-secondary btn-lg" href="#faq">Read the FAQ</a>
         </div>
       </section>
     </section>
 
-    <!-- Setup -->
-    <section id="v-setup" class="view" hidden>
-      <form id="setup" class="setup">
-        <header class="setup-head">
-          <svg class="setup-rocket" viewBox="0 0 320 150" aria-hidden="true">
-            <defs><linearGradient id="trail" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="currentColor" stop-opacity="0"/><stop offset="1" stop-color="currentColor" stop-opacity=".9"/></linearGradient></defs>
-            <path class="sr-cloud" d="M30 140c-14 0-22-9-20-19 2-11 14-15 23-11 4-15 19-24 35-19 8-13 30-15 41-3 10-6 25-2 29 9 13-3 25 6 25 18 0 14-12 25-26 25z"/>
-            <path class="sr-cloud sr-cloud2" d="M228 140c-10 0-16-7-14-15 2-8 10-11 17-8 3-11 15-17 26-12 9-7 23-3 26 8 10 0 17 8 15 17-1 6-7 10-13 10z"/>
-            <path class="sr-trail" d="M70 128C140 118 190 92 236 44" fill="none" stroke="url(#trail)" stroke-width="10" stroke-linecap="round"/>
-            <g class="sr-ship" transform="translate(246 34) rotate(42)">
-              <path d="M0-34c13 10 18 28 13 46H-13C-18-6-13-24 0-34z"/>
-              <circle cy="-12" r="6" class="sr-win"/>
-              <path d="M-13 4-24 20l11-3zM13 4l11 16-11-3z"/>
-              <path class="sr-flame" d="M-7 14 0 32 7 14z"/>
-            </g>
-          </svg>
-          <p class="setup-eyebrow">Get paired</p>
-          <h1 class="h2">Set up your <span class="ul">match</span></h1>
-          <p class="muted">Pick a goal, add context if you like, then start. Everything except the goal is optional.</p>
-        </header>
-        <div class="setup-main">
-        <h2 class="h3"><span class="step-n">1</span>What brings you here? <span class="opt req">Pick one</span></h2>
-        <div class="chips" data-field="intent" role="radiogroup" aria-label="Intent"></div>
-        <h2 class="h3"><span class="step-n">2</span>What are you building? <span class="opt">Optional</span></h2>
-        <div class="chips" data-field="industry" role="radiogroup" aria-label="Industry"></div>
-        <h2 class="h3"><span class="step-n">3</span>Stage <span class="opt">Optional</span></h2>
-        <div class="chips" data-field="stage" role="radiogroup" aria-label="Stage"></div>
-        </div>
-        <div class="setup-side">
-        <details class="socials-box" id="socials-box" open>
-        <summary class="h3"><span class="step-n">4</span>Your socials <span class="opt">All optional</span><i class="sb-x" aria-hidden="true"></i></summary>
-        <p class="muted small socials-note">Skip it and still chat. Your name and startup show to your match; links are shared only when you choose.</p>
-        <div class="fields socials" id="setup-socials"></div>
-        </details>
-        <div class="row">
-          <button class="cta" type="submit"><svg class="ic ic-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1zM12 15l-3-3a22 22 0 0 1 2-4A13 13 0 0 1 22 2c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2zM9 12H4s.6-3 2-4c1.6-1 5 0 5 0M12 15v5s3-.6 4-2c1-1.6 0-5 0-5"/></svg>Pair me now <span class="btn-arrow" aria-hidden="true">→</span></button>
-          <button class="ghost" type="button" data-go="home">Back</button>
-          <p class="setup-consent">By continuing, you confirm you're 18+ and agree to the <a href="/guidelines" target="_blank">guidelines</a>.</p>
-        </div>
-        </div>
-      </form>
-    </section>
 
     <!-- Past chats: kept in this browser only -->
     <section id="v-history" class="view" hidden>
@@ -376,7 +337,7 @@
           <p><b>No chats yet</b></p>
           <p class="muted small">Your conversations and any socials shared with you will show up here.</p>
         </div>
-        <div class="row"><button class="btn btn-primary" type="button" data-go="setup">Start chatting</button></div>
+        <div class="row"><button class="btn btn-primary" type="button" data-start>Start chatting</button></div>
       </div>
     </section>
 
@@ -397,20 +358,15 @@
           <p class="search-label">Matching on</p>
           <ul class="search-chips" id="search-chips"></ul>
           <p class="search-tip"><span aria-hidden="true">✦</span><span id="search-tip"></span></p>
-          <div class="search-opener" id="opener">
-            <p class="so-label">Your opener <span>Ready when you're matched</span></p>
-            <p class="so-text" id="opener-text"></p>
-            <div class="so-acts">
-              <button type="button" class="so-use" id="opener-use" aria-pressed="false">Use this</button>
-              <button type="button" class="so-next" id="opener-next">Another idea</button>
-            </div>
-          </div>
         </div>
         <div class="ts" id="ts" hidden></div>
+        <p class="muted small ts-consent">By continuing, you confirm you're 18+ and agree to the <a href="/guidelines" target="_blank">guidelines</a>.</p>
         <p class="muted small" id="ts-error" role="alert" hidden></p>
-        <p class="muted small" id="search-hint" hidden>It's quiet right now. Keep this tab open and we'll pair you as soon as someone joins, or try again at a busier time.</p>
         <button class="search-notify" type="button" id="notify" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span>Notify me when matched</span></button>
-        <button class="ghost search-cancel" type="button" id="cancel">Cancel search</button>
+        <div class="search-actions">
+          <button class="ghost search-cancel" type="button" id="change-match">Change my match</button>
+          <button class="ghost search-cancel" type="button" id="cancel">Cancel</button>
+        </div>
       </div>
     </section>
 
@@ -424,6 +380,9 @@
             <p class="meta" id="peer-meta"></p>
           </div>
           <p class="status" id="peer-status"><span class="dot"></span><span>Connecting</span></p>
+          <button class="snap-btn" type="button" id="prefs-btn" aria-label="Match settings" title="Match settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+          </button>
           <button class="snap-btn" type="button" id="snap" aria-label="Copy screenshot of this chat" title="Copy screenshot">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><rect x="8" y="8" width="8" height="8" rx="1.5"/></svg>
           </button>
@@ -493,6 +452,33 @@
   </footer>
 
 
+  <dialog id="d-prefs" class="prefs-dlg" aria-labelledby="prefs-h">
+    <form method="dialog" id="setup" class="setup">
+      <header class="prefs-head">
+        <h2 class="h3" id="prefs-h">Match settings</h2>
+        <p class="muted small">Applies to your next match.</p>
+      </header>
+      <div class="prefs-body">
+        <div class="setup-main">
+        <h2 class="h3"><span class="step-n">1</span>What brings you here? <span class="opt req">Pick one</span></h2>
+        <div class="chips" data-field="intent" role="radiogroup" aria-label="Intent"></div>
+        <h2 class="h3"><span class="step-n">2</span>What are you building? <span class="opt">Optional</span></h2>
+        <div class="chips" data-field="industry" role="radiogroup" aria-label="Industry"></div>
+        <h2 class="h3"><span class="step-n">3</span>Stage <span class="opt">Optional</span></h2>
+        <div class="chips" data-field="stage" role="radiogroup" aria-label="Stage"></div>
+        </div>
+        <div class="setup-side">
+        <h2 class="h3"><span class="step-n">4</span>You <span class="opt">Optional</span></h2>
+        <p class="muted small socials-note">Your name shows to your match. Links are shared only when you choose.</p>
+        <div class="fields socials" id="setup-socials"></div>
+        </div>
+      </div>
+        <div class="row">
+          <button class="cta" value="next" id="prefs-next">Save &amp; find next founder</button>
+          <button class="ghost" value="save">Done</button>
+        </div>
+    </form>
+  </dialog>
   <dialog id="d-exchange">
     <form method="dialog" id="card-form">
       <h2 class="h3">Share your socials</h2>

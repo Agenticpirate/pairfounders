@@ -1,5 +1,6 @@
 import { INTENTS, INDUSTRIES, STAGES, REPORT_REASONS, CARD_FIELDS, SOCIALS, ICONS, REACTIONS } from './options.js';
 import { face } from './faces.js';
+import { sfx, soundOn, setSound } from './sfx.js';
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -24,9 +25,9 @@ const wsUrl = (path) => `${location.protocol === 'https:' ? 'wss' : 'ws'}://${lo
 
 // ---------- views ----------
 // Each screen has its own address; the worker serves index.html for these paths (src/index.js APP_ROUTES).
-const PATHS = { home: '/', setup: '/start', search: '/searching', chat: '/chat', history: '/past-chats' };
+const PATHS = { home: '/', search: '/searching', chat: '/chat', history: '/past-chats' };
 const TITLES = {
-  home: 'PairFounders: Meet founders. Not strangers.', setup: 'Set up your match · PairFounders',
+  home: 'PairFounders: Meet founders. Not strangers.',
   search: 'Finding a founder… · PairFounders', chat: 'Chat with a founder · PairFounders', history: 'Past chats · PairFounders',
 };
 const viewFor = (path) => Object.keys(PATHS).find((k) => PATHS[k] === (path.replace(/\/+$/, '') || '/')) || 'home';
@@ -42,11 +43,11 @@ function show(name, how = 'push') {
 }
 document.addEventListener('click', (e) => {
   const pick = e.target.closest('[data-intent]');
-  if (pick) { // one-tap start from the home page: returning founders skip setup entirely
+  if (pick) { // one-tap start from the home page
     prefs.intent = pick.dataset.intent;
     store.set('prefs', prefs);
     for (const c of document.querySelectorAll('.chips[data-field="intent"] .chip')) c.setAttribute('aria-checked', String(c.dataset.value === prefs.intent));
-    return store.get('adult') ? startSearch() : show('setup');
+    return startSearch();
   }
   const hashLink = e.target.closest('a[href^="/#"]:not([data-go])');
   if (hashLink && $('v-home').hidden && !e.metaKey && !e.ctrlKey) { // nav links to a home section from another screen
@@ -57,6 +58,8 @@ document.addEventListener('click', (e) => {
     document.getElementById(hashLink.hash.slice(1))?.scrollIntoView();
     return;
   }
+  const start = e.target.closest('[data-start]');
+  if (start) { if (chat) leaveRoom(); return startSearch(); }
   const go = e.target.closest('[data-go]');
   if (!go) return;
   e.preventDefault(); // footer links carry a real href for no-JS, but switch views in place
@@ -64,7 +67,19 @@ document.addEventListener('click', (e) => {
   show(go.dataset.go);
 });
 // Theme switch: the new theme grows as a circle out of the button (View Transitions, circle reveal).
+// Sound toggle (nav): remembered per browser.
+const soundBtn = $('sound');
+const paintSound = () => soundBtn.setAttribute('aria-pressed', String(soundOn()));
+paintSound();
+soundBtn.onclick = () => { setSound(!soundOn()); paintSound(); sfx('tap'); };
+// Hero faces: tap or hover one and it jiggles with a soft pop.
+document.addEventListener('pointerdown', (e) => {
+  const tk = e.target.closest('.crowd .tk-in');
+  if (!tk) return;
+  tk.classList.remove('jiggle'); void tk.offsetWidth; tk.classList.add('jiggle'); sfx('pop');
+});
 $('theme').onclick = (e) => {
+  sfx('tap');
   const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
   const apply = () => { document.documentElement.dataset.theme = t; localStorage.setItem('pf:theme', t); };
   if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return apply();
@@ -182,11 +197,12 @@ $('setup-socials').addEventListener('input', () => saveCardFrom($('setup-socials
     more.onclick = () => { box.classList.remove('few'); more.remove(); box.querySelector('[name=linkedin]').focus(); };
   }
 }
-$('setup').onsubmit = (e) => {
-  e.preventDefault();
+// Match settings live in a dialog opened from the chat header; they apply to the next match.
+$('prefs-btn').onclick = () => { $('d-prefs').returnValue = ''; $('d-prefs').showModal(); };
+$('d-prefs').onclose = () => {
   saveCardFrom($('setup-socials'));
-  store.set('adult', true);
-  startSearch();
+  const v = $('d-prefs').returnValue; // while searching, any save re-queues with the new settings
+  if (v === 'next' || (v === 'save' && !$('v-search').hidden)) { leaveRoom(); startSearch(); }
 };
 
 // ---------- search ----------
@@ -229,7 +245,7 @@ async function humanCheck(then) {
       const res = await fetch('/api/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token, anon }) }).catch(() => null);
       const out = await res?.json().catch(() => null);
       if (!out?.ok) { window.turnstile.reset(tsWidget); return err('That check didn\'t go through. Please try again.'); }
-      store.set('pass', { v: out.pass, exp: out.exp });
+      store.set('pass', { v: out.pass, exp: out.exp }); store.set('adult', true);
       hideCheck();
       then();
     },
@@ -240,7 +256,6 @@ async function humanCheck(then) {
 
 function startSearch(attempt = 0) {
   show('search');
-  $('search-hint').hidden = true;
   if (!passValid()) return humanCheck(() => startSearch());
   hideCheck(); $('ts-error').hidden = true;
   $('search-title').textContent = 'Finding a founder…';
@@ -258,10 +273,8 @@ function startSearch(attempt = 0) {
         : 'Looking for a founder who fits your goal…';
     } else if (m.t === 'matched') {
       lobby = null; searchStart = 0;
-      const opener = chosenOpener();
       openRoom({ room: m.room, key: m.key, since: 0 });
-      if (opener) { input.value = opener; input.style.height = 'auto'; input.style.height = input.scrollHeight + 'px'; input.focus(); }
-      announceMatch();
+      announceMatch(); sfx('chime'); $('v-chat').classList.add('just-matched'); setTimeout(() => $('v-chat').classList.remove('just-matched'), 1600);
     }
   };
   ws.onclose = (e) => {
@@ -277,8 +290,6 @@ function startSearch(attempt = 0) {
     const delay = Math.min(15000, 500 * 2 ** attempt) * (0.5 + Math.random());
     searchTimer = setTimeout(() => startSearch(attempt + 1), delay);
   };
-  clearInterval(startSearch.hint);
-  startSearch.hint = setInterval(() => { if (Date.now() - searchStart > 30000) $('search-hint').hidden = false; }, 1000);
 }
 // What we're matching on (the user's own picks), a live wait timer and a rotating tip.
 const TIPS = [
@@ -287,30 +298,7 @@ const TIPS = [
   'Use “Next founder” any time if it isn\'t a fit. No hard feelings.',
   'Share your socials only if the conversation clicks.',
 ];
-// ---------- while searching: a goal-based opener to send first, and an alert when matched in another tab ----------
-const OPENERS = {
-  any: ['What are you building right now, and what’s the hardest part this week?', 'What’s one thing you wish you’d known before starting?', 'What did you ship most recently? I’d love to hear how it went.'],
-  brainstorm: ['I’m exploring a few ideas. Want to swap one each and poke holes in them?', 'What problem have you personally hit that nobody solves well?'],
-  cofounder: ['What are you building, and what skills are you looking for in a co-founder?', 'What does your ideal co-founder split look like: who does what?'],
-  feedback: ['Can I share my product in one line and get your honest first reaction?', 'Would you trade feedback? I’ll look at yours too.'],
-  growth: ['What’s the one channel that actually brought you users so far?', 'How did you get your first 100 users?'],
-  collab: ['What are you working on? Maybe there’s a way our projects overlap.', 'Open to collaborating on something small this month?'],
-  fundraising: ['Are you raising now? I’m curious how the conversations are going.', 'Bootstrapping or raising? What made you choose?'],
-  struggles: ['Rough week here. How are you holding up with the founder grind?', 'What’s the hardest part of building alone for you?'],
-  tech: ['What’s your stack, and is there a choice you’d undo?', 'Stuck on anything technical right now? Happy to think it through.'],
-  customers: ['Who is your ideal customer? Maybe I am one, or know one.', 'How do you find people to talk to about your product?'],
-};
-let openerPick = 0, openerUsed = false;
-function showOpener() {
-  const list = OPENERS[prefs.intent] || OPENERS.any;
-  $('opener-text').textContent = `“${list[openerPick % list.length]}”`;
-  $('opener-use').textContent = openerUsed ? '✓ Ready to send' : 'Use this';
-  $('opener-use').setAttribute('aria-pressed', String(openerUsed));
-}
-$('opener-next').onclick = () => { openerPick++; openerUsed = false; showOpener(); };
-$('opener-use').onclick = () => { openerUsed = !openerUsed; showOpener(); };
-const chosenOpener = () => (openerUsed ? (OPENERS[prefs.intent] || OPENERS.any)[openerPick % (OPENERS[prefs.intent] || OPENERS.any).length] : '');
-
+// ---------- while searching: an alert when matched in another tab ----------
 const canNotify = 'Notification' in window;
 function showNotify() {
   const b = $('notify');
@@ -330,7 +318,7 @@ function announceMatch() {
 }
 
 function searchPanel() {
-  openerPick = Math.floor(Math.random() * 3); openerUsed = false; showOpener(); showNotify();
+  showNotify();
   const chip = (k, v) => {
     const li = document.createElement('li'); const b = document.createElement('b'); const s = document.createElement('span');
     li.dataset.k = k; b.textContent = k; s.textContent = v; s.classList.toggle('any', v === 'Any'); li.append(b, s); return li;
@@ -344,8 +332,11 @@ function searchPanel() {
   const tick = () => {
     const s = Math.floor((Date.now() - searchStart) / 1000);
     $('search-elapsed').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-    if (s % 6 === 0 || !$('search-tip').textContent) {
-      $('search-tip').textContent = TIPS[tip++ % TIPS.length];
+    const quiet = s >= 30; // shown in the tip slot so nothing on the screen shifts
+    const el = $('search-tip');
+    if (quiet ? el.dataset.quiet !== '1' : s % 6 === 0 || !el.textContent) {
+      el.dataset.quiet = quiet ? '1' : '';
+      $('search-tip').textContent = quiet ? 'Quiet right now. Keep this tab open and we\'ll pair you as soon as someone joins.' : TIPS[tip++ % TIPS.length];
       $('search-tip').animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 400, easing: 'ease-out' });
     }
   };
@@ -356,11 +347,12 @@ $('seek-faces').innerHTML = [5, 12, 23, 31, 44, 57].map((n) => `<i><svg viewBox=
 function stopSearch() {
   clearInterval(searchPanel.t); $('search-panel').hidden = true; $('search-timer').hidden = true;
   hideCheck();
-  clearTimeout(searchTimer); clearInterval(startSearch.hint);
+  clearTimeout(searchTimer);
   const ws = lobby; lobby = null; searchStart = 0;
   ws?.close(1000);
 }
-$('cancel').onclick = () => show('home');
+$('cancel').onclick = () => show('home'); // leaving the search view stops the search
+$('change-match').onclick = () => $('prefs-btn').click();
 
 // ---------- chat ----------
 let chat = null; // { room, key, since, ws, peerTag, ended, pending: Map, attempt }
@@ -369,7 +361,7 @@ let replyTo = null; // the message being answered, while the reply bar shows
 function openRoom(session) {
   chat = { ...session, pending: new Map(), attempt: 0, ended: false };
   sessionStorage.setItem('pf:room', JSON.stringify({ room: chat.room, key: chat.key }));
-  show('chat', 'replace'); // back from a chat goes to setup, not to the finished search
+  show('chat', 'replace'); // back from a chat skips the finished search
   $('typing').hidden = true; $('log').replaceChildren(starterEl(), $('typing'));
   $('ended').hidden = true; $('composer').hidden = false; $('actions').hidden = false;
   $('peer-meta').textContent = '';
@@ -407,7 +399,7 @@ function onRoomEvent(c, m) {
       $('peer-name').textContent = p.name || 'Anonymous founder';
       $('peer-meta').textContent = [p.brand && `Founder · ${p.brand}`, INDUSTRIES[p.industry], STAGES[p.stage], p.intent !== 'any' && INTENTS[p.intent]].filter(Boolean).join(' · ') || 'Founder';
       if (p.intent === prefs.intent && p.intent !== 'any') sys(`You both chose “${INTENTS[p.intent]}”.`);
-      for (const h of m.history) addMsg(h);
+      for (const h of m.history) addMsg(h, false);
       peerOnline(m.peerOnline);
       const place = countryLabel(p.country);
       c.place = place; $('peer-flag').textContent = place; revealPlace(); // stays hidden until you've both talked
@@ -419,9 +411,9 @@ function onRoomEvent(c, m) {
       for (const p of c.pending.values()) send({ t: 'msg', id: p.id, text: p.text, re: p.re?.seq }); // resend unacked after reconnect
       break;
     }
-    case 'msg': c.since = Math.max(c.since, m.seq); if (!m.mine) $('typing').hidden = true; addMsg(m); break;
+    case 'msg': c.since = Math.max(c.since, m.seq); if (!m.mine) { $('typing').hidden = true; if (!document.querySelector(`.msg[data-seq="${Number(m.seq)}"]`)) sfx('pop'); } addMsg(m); break;
     case 'peer': peerOnline(m.online); break;
-    case 'react': { const el = document.querySelector(`.msg[data-seq="${Number(m.seq)}"]`); if (el) setReacts(el, m.r); break; }
+    case 'react': { const el = document.querySelector(`.msg[data-seq="${Number(m.seq)}"]`); if (el) { if (m.r.peer && m.r.peer !== el.dataset.peer) sfx('tap'); el.dataset.peer = m.r.peer || ''; setReacts(el, m.r); } break; }
     case 'typing': { const log = $('log'), stick = log.scrollHeight - log.scrollTop - log.clientHeight < 80; $('typing').hidden = !m.on; if (stick) log.scrollTop = log.scrollHeight; } clearTimeout(c.typingT); if (m.on) c.typingT = setTimeout(() => { $('typing').hidden = true; }, 6000); break;
     case 'offer_sent': clearPrompts('.nudge-bar'); sys('Profile offer sent. It will be revealed only if they share too.'); break;
     case 'offer_received': offerReceived(); break;
@@ -491,7 +483,7 @@ function founderAvatar() {
   return span;
 }
 
-function addMsg(m) {
+function addMsg(m, fresh = true) { // fresh: arrived just now (springs in), not replayed history
   const existing = document.querySelector(`.msg[data-id="${CSS.escape(m.id)}"]`);
   if (existing) { // ack for our own optimistic bubble, or a duplicate after resync
     existing.classList.remove('pending', 'failed');
@@ -503,7 +495,7 @@ function addMsg(m) {
   const from = m.mine ? 'me' : 'peer';
   const prev = [...$('log').querySelectorAll('.msg')].pop();
   const el = document.createElement('div');
-  el.className = 'msg' + (m.mine ? ' mine' : '') + (m.seq ? '' : ' pending');
+  el.className = 'msg' + (m.mine ? ' mine' : '') + (m.seq ? '' : ' pending') + (fresh ? ' fresh' : '');
   el.dataset.id = m.id; el.dataset.from = from; el.dataset.ts = ts;
   if (m.seq) el.dataset.seq = m.seq;
   // Group consecutive messages from the same person within 2 minutes under one name/time row.
@@ -574,7 +566,7 @@ $('composer').onsubmit = (e) => {
   const m = { id: crypto.randomUUID(), text, mine: true, re: replyTo };
   chat.pending.set(m.id, m);
   addMsg(m);
-  send({ t: 'msg', id: m.id, text, re: replyTo?.seq });
+  send({ t: 'msg', id: m.id, text, re: replyTo?.seq }); sfx('send');
   cancelReply();
   send({ t: 'typing', on: false }); input.lastTyping = 0;
   input.value = ''; input.style.height = 'auto';
@@ -754,7 +746,7 @@ document.addEventListener('click', (e) => {
   if (menu && (!menu.contains(e.target) || e.target.closest('.more-menu button'))) menu.open = false;
 });
 $('end').onclick = () => send({ t: 'leave' }) || endedUI('You ended the conversation.');
-$('next').onclick = () => { leaveRoom(); startSearch(); };
+$('next').onclick = () => { sfx('leave'); leaveRoom(); startSearch(); };
 $('again').onclick = () => { leaveRoom(); startSearch(); };
 $('block').onclick = () => {
   if (!chat?.peerTag || !confirm('Block this founder? The conversation ends and you won\'t be paired again on this browser.')) return;
@@ -1170,9 +1162,9 @@ setInterval(() => send({ t: 'ping' }), 25000); // keeps idle connections through
 const saved = JSON.parse(sessionStorage.getItem('pf:room') || 'null');
 if (saved) openRoom({ ...saved, since: 0 }); // refresh restores the conversation within the reconnect window
 else {
-  // A search or chat can't be resumed from a bare URL, so those land on setup / home.
+  // A search or chat can't be resumed from a bare URL, so those land on home.
   const v = viewFor(location.pathname);
-  show(v === 'search' ? 'setup' : v === 'chat' ? 'home' : v, 'replace');
+  show(v === 'search' || v === 'chat' ? 'home' : v, 'replace');
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
 // Back / forward buttons move between screens; leaving the chat screen this way ends the chat, like any other nav.
@@ -1180,7 +1172,7 @@ addEventListener('popstate', () => {
   const v = viewFor(location.pathname);
   if (chat && v !== 'chat') leaveRoom();
   if (v === 'chat' && chat) return show('chat', 'none');
-  show(v === 'search' ? 'setup' : v === 'chat' ? 'home' : v, 'replace');
+  show(v === 'search' || v === 'chat' ? 'home' : v, 'replace');
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 });
 
@@ -1250,7 +1242,7 @@ function closeMenu() {
 }
 function sendReact(e) {
   const el = menu.target; closeMenu();
-  if (el) send({ t: 'react', seq: Number(el.dataset.seq), emoji: el.dataset.me === e ? '' : e });
+  if (el) { sfx('tap'); send({ t: 'react', seq: Number(el.dataset.seq), emoji: el.dataset.me === e ? '' : e }); }
 }
 function setReacts(el, r) {
   el.dataset.me = r.me || '';

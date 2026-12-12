@@ -10,7 +10,7 @@ const PRESENCE_TTL = 15;
 const REPORT_RETENTION_MS = 90 * 864e5;
 const PASS_TTL_MS = 6 * 3600e3; // how long one human check lets a browser keep matching
 
-const APP_ROUTES = new Set(['/start', '/searching', '/chat', '/past-chats']);
+const APP_ROUTES = new Set(['/searching', '/chat', '/past-chats']);
 
 export default {
   async fetch(request, env, ctx) {
@@ -63,11 +63,11 @@ export default {
 
     if (url.pathname.startsWith('/api/')) return text('Not found', 404);
     // App screens are one page: serve index.html at their own addresses (public/app.js PATHS). Anything else stays a real 404.
+    if (url.pathname === '/start') return Response.redirect(new URL('/', url), 301); // the setup page moved into the chat
     if (APP_ROUTES.has(url.pathname)) {
       const asset = await env.ASSETS.fetch(new Request(new URL('/', url), request));
       const res = new Response(asset.body, asset); // copy so headers are mutable
-      // Live app screens are not pages to index; /start stays indexable as the entry point.
-      if (url.pathname !== '/start') res.headers.set('X-Robots-Tag', 'noindex');
+      res.headers.set('X-Robots-Tag', 'noindex'); // live app screens are not pages to index
       return res;
     }
     return env.ASSETS.fetch(request);

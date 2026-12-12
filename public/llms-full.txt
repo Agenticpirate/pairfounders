@@ -26,7 +26,7 @@ Just have a conversation; Brainstorm startup ideas; Find a co-founder; Get produ
 
 ## Pages
 - [Home](https://pairfounders.com/): what PairFounders is, how it works, goals and FAQ
-- [Start chatting](https://pairfounders.com/start): pick a goal and get paired
+- [Start chatting](https://pairfounders.com/): tap Start chatting to get paired; change your goal in the chat's match settings
 - [Community guidelines](https://pairfounders.com/guidelines): what to talk about and what is not allowed
 - [Privacy](https://pairfounders.com/privacy): what is stored and for how long
 - [Full text for LLMs](https://pairfounders.com/llms-full.txt)
