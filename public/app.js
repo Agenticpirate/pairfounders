@@ -172,11 +172,15 @@ chips('intent', INTENTS); chips('industry', INDUSTRIES); chips('stage', STAGES);
 // Socials entered here are only kept on this device; they prefill the in-chat share.
 buildCardFields($('setup-socials'), ['name', ...SOCIALS]);
 $('setup-socials').addEventListener('input', () => saveCardFrom($('setup-socials')));
-// Phones start with the socials folded so the whole form fits one screen; open if any are already saved.
+// Phones show just Name and X up front (the rest behind "+3 more") so the form still fits one screen.
 {
-  const phone = matchMedia('(max-width: 640px)');
-  if (phone.matches && !Object.keys(savedCard()).length) $('socials-box').open = false;
-  phone.addEventListener('change', () => { if (!phone.matches) $('socials-box').open = true; }); // larger screens can't fold it
+  const phone = matchMedia('(max-width: 640px)'), card = savedCard();
+  if (phone.matches && !['linkedin', 'github', 'website'].some((f) => card[f])) {
+    const box = $('setup-socials'), more = document.createElement('button');
+    more.type = 'button'; more.className = 'chip chip-more socials-more'; more.textContent = '+3 more';
+    box.classList.add('few'); box.append(more);
+    more.onclick = () => { box.classList.remove('few'); more.remove(); box.querySelector('[name=linkedin]').focus(); };
+  }
 }
 $('setup').onsubmit = (e) => {
   e.preventDefault();
@@ -523,7 +527,8 @@ function addMsg(m) {
   bubble.append(txt, tm);
   const row = document.createElement('div'); row.className = 'brow';
   const wrap = document.createElement('div'); wrap.className = 'bwrap';
-  if (m.re) bubble.prepend(quoteEl(m.re));
+  // iMessage-style reply: the quoted message sits above the bubble as a faded mini-bubble, joined by a curved line.
+  if (m.re) { wrap.classList.add('has-q'); wrap.append(quoteEl(m.re)); }
   wrap.append(bubble); row.append(wrap);
   {
     const rb = document.createElement('button');
@@ -1326,3 +1331,8 @@ const endSwipe = () => {
 };
 $('log').addEventListener('pointerup', endSwipe);
 $('log').addEventListener('pointercancel', endSwipe);
+
+// FAQ: a click anywhere outside the list closes the open answer (opening another closes it via <details name>).
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.faq')) document.querySelector('.faq details[open]')?.removeAttribute('open');
+});

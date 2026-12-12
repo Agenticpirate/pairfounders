@@ -1763,3 +1763,76 @@ body:has(#v-chat:not([hidden])) { position: fixed; left: 0; right: 0; top: var(-
   .search .h2 { font-size: 24px; }
   .search-panel { padding: 12px; }
 }
+
+/* setup (phone): Name and X shown up front; LinkedIn, GitHub, Website behind "+3 more" */
+.fields.socials.few > .field:nth-of-type(n+3) { display: none; }
+.socials-more { justify-self: start; margin: 2px 0 0 4px; }
+
+/* setup: "Optional" badges as a pinned amber pill, distinct from the lime "Pick one" */
+:root { --amber: #B45309; }
+[data-theme="dark"] { --amber: #FBBF24; }
+.setup .h3 .opt:not(.req) { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border: 1px solid color-mix(in srgb, var(--amber) 45%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--amber) 12%, transparent); color: var(--amber); font: 700 10.5px var(--font); letter-spacing: .06em; text-transform: uppercase; }
+.setup .h3 .opt:not(.req)::before { display: block; content: ""; width: 5px; height: 5px; border: 0; border-radius: 50%; background: currentColor; box-shadow: 0 0 6px currentColor; }
+@media (max-width: 640px) { .setup .h3 .opt:not(.req) { padding: 2px 8px; font-size: 9.5px; } }
+
+/* ---------- light/dark review pass ---------- */
+/* light: small lime accents on ivory were too faint to read; use the deep olive for text-sized marks */
+:root:not([data-theme="dark"]) :is(.setup .chip-more, .socials-more) { color: var(--olive); }
+:root:not([data-theme="dark"]) :is(.nav-links a + a::before, .search-timer .dot) { background: var(--olive); }
+:root:not([data-theme="dark"]) :is(.search-tip > span:first-child, .search-notify svg) { color: var(--olive); }
+:root:not([data-theme="dark"]) .search-timer { color: var(--ink); }
+/* topics strip: a longer fade so topics don't look cut off where they slide under the label */
+.topics-bar .purpose-marquee { -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 88%, transparent); }
+@media (max-width: 640px) { .topics-bar .purpose-marquee { -webkit-mask-image: linear-gradient(90deg, transparent, #000 24%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 24%, #000 82%, transparent); } }
+
+/* ---------- chat replies, iMessage style: faded quoted bubble above, joined by a curved thread line ---------- */
+.msg .bwrap.has-q { display: flex; flex-direction: column; align-items: flex-start; }
+.msg.mine .bwrap.has-q { align-items: flex-end; }
+.bwrap.has-q > .quote { position: relative; display: block; width: auto; max-width: min(260px, 100%); margin: 0 0 4px; padding: 6px 11px; border: 1px solid var(--line); border-radius: 15px; background: var(--sunken); color: var(--muted); opacity: .92; cursor: pointer; transition: opacity .15s; }
+.msg.mine .bwrap.has-q > .quote { transform-origin: bottom right; background: color-mix(in srgb, var(--lime) 22%, var(--sunken)); border-color: color-mix(in srgb, var(--lime-deep) 30%, transparent); }
+.bwrap.has-q > .quote:hover { opacity: 1; }
+.bwrap.has-q > .quote b { display: block; margin-bottom: 1px; font-size: 11px; font-weight: 600; letter-spacing: .01em; color: var(--muted); }
+.bwrap.has-q > .quote span { font-size: 13.5px; line-height: 1.35; opacity: 1; color: color-mix(in srgb, var(--ink) 70%, transparent); }
+/* the curved thread line from the quote down into the reply bubble */
+.bwrap.has-q > .quote::after { content: ""; position: absolute; top: 50%; width: 12px; height: calc(50% + 12px); border: 1.5px solid color-mix(in srgb, var(--muted) 45%, transparent); pointer-events: none; }
+.msg:not(.mine) .bwrap.has-q > .quote::after { left: -9px; border-right: 0; border-bottom: 0; border-radius: 10px 0 0 0; }
+.msg.mine .bwrap.has-q > .quote::after { right: -9px; border-left: 0; border-bottom: 0; border-radius: 0 10px 0 0; }
+.msg:not(.mine) .bwrap.has-q { padding-left: 10px; }
+.msg.mine .bwrap.has-q { padding-right: 10px; }
+.msg:not(.mine) .bwrap.has-q > .bubble { margin-left: -10px; }
+.msg.mine .bwrap.has-q > .bubble { margin-right: -10px; }
+
+/* ---------- FAQ: dashed-line accordion (two fixed columns; one open at a time; nothing jumps across columns) ---------- */
+.faq { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 0 28px; }
+.faq-col { display: flex; flex-direction: column; min-width: 0; }
+.faq details { position: relative; border-radius: 0; background: none; box-shadow: none; transition: background-color .25s, box-shadow .25s; }
+.faq details + details { border-top: 1px dashed color-mix(in srgb, var(--ink) 14%, transparent); }
+.faq details:hover { box-shadow: none; background: color-mix(in srgb, var(--ink) 2.5%, transparent); }
+.faq summary { padding: 18px 16px; }
+.faq summary h3 { font-size: 15.5px; font-weight: 600; }
+.faq .q-ic { opacity: .9; }
+/* active item: soft card, ring, and four dashed guide lines that run past its edges and fade out */
+.faq details[open] { z-index: 1; border-radius: 14px; border-top-color: transparent; background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 18px 40px -24px rgb(0 0 0 / .35); }
+.faq details[open] + details { border-top-color: transparent; }
+.faq details[open]::before, .faq details[open]::after { content: ""; position: absolute; pointer-events: none; animation: faq-lines .45s ease-out both; }
+.faq details[open]::before { inset: -1px -28px; border-block: 1px dashed color-mix(in srgb, var(--lime-deep) 70%, var(--line));
+  -webkit-mask: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent); mask: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent); }
+.faq details[open]::after { inset: -22px -1px; border-inline: 1px dashed color-mix(in srgb, var(--lime-deep) 70%, var(--line));
+  -webkit-mask: linear-gradient(180deg, transparent, #000 22px, #000 calc(100% - 22px), transparent); mask: linear-gradient(180deg, transparent, #000 22px, #000 calc(100% - 22px), transparent); }
+@keyframes faq-lines { from { opacity: 0; scale: .97; } }
+/* smooth height where the browser supports animating details */
+.faq details::details-content { block-size: 0; overflow: hidden; transition: block-size .35s cubic-bezier(.2, .8, .2, 1), content-visibility .35s allow-discrete; }
+.faq details[open]::details-content { block-size: auto; }
+@supports (interpolate-size: allow-keywords) { .faq { interpolate-size: allow-keywords; } .faq details p { animation: none; } }
+.faq details p { padding: 0 18px 18px 54px; }
+@media (max-width: 760px) {
+  .faq { grid-template-columns: 1fr; }
+  .faq-col + .faq-col > details:first-child { border-top: 1px dashed color-mix(in srgb, var(--ink) 14%, transparent); }
+  .faq details[open]::before { inset-inline: -14px; }
+  .faq summary { padding: 16px 12px; }
+  .faq details p { padding: 0 14px 16px 48px; }
+}
+
+/* setup: Back is a quiet text link so "Pair me now" is the only button that pulls the eye */
+.setup .row .ghost { flex: none; padding: 0 12px; border: 0; background: none; box-shadow: none; color: var(--muted); font-weight: 600; text-decoration: underline transparent; text-underline-offset: 4px; transition: color .15s, text-decoration-color .15s; }
+.setup .row .ghost:hover { color: var(--ink); text-decoration-color: currentColor; background: none; }

@@ -60,7 +60,7 @@
           <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
           <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
         </button>
-        <button class="btn btn-primary nav-cta" data-go="setup" type="button">Find a founder</button>
+        <button class="btn btn-primary nav-cta" data-go="setup" type="button">Start chatting</button>
       </div>
     </div>
   </header>
@@ -100,7 +100,7 @@
         <p class="lead reveal">Get paired with another founder in seconds for an honest one-to-one conversation. Feedback, co-founders, growth, or just someone who gets it.</p>
         <div class="hero-cta reveal">
           <button class="btn btn-primary btn-lg" data-go="setup" type="button">
-            Find a founder
+            Start chatting
             <span class="btn-arrow" aria-hidden="true">→</span>
           </button>
           <a class="btn btn-secondary btn-lg" href="#how"><span class="play-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7.5v9l7.5-4.5z"/></svg></span>See how it works</a>
@@ -267,7 +267,7 @@
             <span class="fact-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
             <b>Instant</b>
             <p>Matched in seconds when founders are online. No queue, no waiting list.</p>
-            <span class="fact-proof"><i aria-hidden="true"></i>New pairs every 2 seconds</span>
+            <span class="fact-proof"><i aria-hidden="true"></i>Paired in seconds</span>
           </li>
           <li class="fact reveal">
             <span class="fact-no" aria-hidden="true">02</span>
@@ -298,12 +298,16 @@
           <h2>Have questions? <mark>Here are the answers.</mark></h2>
         </div>
         <div class="faq">
-          <details><summary><h3><span class="q-ic" aria-hidden="true">?</span>Do I need an account?</h3><i class="faq-x" aria-hidden="true"></i></summary><p>No. Click the button and you're in. We keep a random id in your browser so blocks keep working.</p></details>
-          <details><summary><h3><span class="q-ic" aria-hidden="true">?</span>Who will I talk to?</h3><i class="faq-x" aria-hidden="true"></i></summary><p>Indie hackers, SaaS and AI founders, developers and designers building products. Details are self-reported, not verified.</p></details>
-          <details><summary><h3><span class="q-ic" aria-hidden="true">?</span>What if nobody is online?</h3><i class="faq-x" aria-hidden="true"></i></summary><p>Keep the tab open and we'll pair you as soon as a founder who fits joins. We never fill the queue with bots or fake founders.</p></details>
-          <details><summary><h3><span class="q-ic" aria-hidden="true">?</span>Is the chat end-to-end encrypted?</h3><i class="faq-x" aria-hidden="true"></i></summary><p>No. Messages are encrypted in transit (TLS) and held briefly so a dropped connection can catch up, then deleted.</p></details>
-          <details><summary><h3><span class="q-ic" aria-hidden="true">?</span>Does it cost anything?</h3><i class="faq-x" aria-hidden="true"></i></summary><p>One-to-one matching and chat are free. No card, no trial.</p></details>
-          <details><summary><h3><span class="q-ic" aria-hidden="true">?</span>What happens to my profile links?</h3><i class="faq-x" aria-hidden="true"></i></summary><p>They stay on your device until you choose to share them in a chat, and only if the other founder shares theirs too.</p></details>
+          <div class="faq-col">
+            <details name="faq"><summary><h3><span class="q-ic" aria-hidden="true">?</span>Do I need an account?</h3><i class="faq-x" aria-hidden="true"></i></summary><p>No. Click the button and you're in. We keep a random id in your browser so blocks keep working.</p></details>
+            <details name="faq"><summary><h3><span class="q-ic" aria-hidden="true">?</span>What if nobody is online?</h3><i class="faq-x" aria-hidden="true"></i></summary><p>Keep the tab open and we'll pair you as soon as a founder who fits joins. We never fill the queue with bots or fake founders.</p></details>
+            <details name="faq"><summary><h3><span class="q-ic" aria-hidden="true">?</span>Does it cost anything?</h3><i class="faq-x" aria-hidden="true"></i></summary><p>One-to-one matching and chat are free. No card, no trial.</p></details>
+          </div>
+          <div class="faq-col">
+            <details name="faq"><summary><h3><span class="q-ic" aria-hidden="true">?</span>Who will I talk to?</h3><i class="faq-x" aria-hidden="true"></i></summary><p>Indie hackers, SaaS and AI founders, developers and designers building products. Details are self-reported, not verified.</p></details>
+            <details name="faq"><summary><h3><span class="q-ic" aria-hidden="true">?</span>Is the chat end-to-end encrypted?</h3><i class="faq-x" aria-hidden="true"></i></summary><p>No. Messages are encrypted in transit (TLS) and held briefly so a dropped connection can catch up, then deleted.</p></details>
+            <details name="faq"><summary><h3><span class="q-ic" aria-hidden="true">?</span>What happens to my profile links?</h3><i class="faq-x" aria-hidden="true"></i></summary><p>They stay on your device until you choose to share them in a chat, and only if the other founder shares theirs too.</p></details>
+          </div>
         </div>
       </section>
 
@@ -312,7 +316,7 @@
         <p class="final-eyebrow reveal"><span class="dot"></span>No borders. Just builders.</p>
         <h2 class="reveal">Your next co-founder is<br><mark>one conversation away.</mark></h2>
         <div class="hero-cta reveal">
-          <button class="btn btn-primary btn-lg" data-go="setup" type="button">Find a founder <span class="btn-arrow" aria-hidden="true">→</span></button>
+          <button class="btn btn-primary btn-lg" data-go="setup" type="button">Start chatting <span class="btn-arrow" aria-hidden="true">→</span></button>
           <a class="btn btn-secondary btn-lg" href="#faq">Read the FAQ</a>
         </div>
       </section>
@@ -353,9 +357,9 @@
         <div class="fields socials" id="setup-socials"></div>
         </details>
         <div class="row">
-          <button class="cta" type="submit"><svg class="ic ic-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1zM12 15l-3-3a22 22 0 0 1 2-4A13 13 0 0 1 22 2c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2zM9 12H4s.6-3 2-4c1.6-1 5 0 5 0M12 15v5s3-.6 4-2c1-1.6 0-5 0-5"/></svg>Start matching <span class="btn-arrow" aria-hidden="true">→</span></button>
+          <button class="cta" type="submit"><svg class="ic ic-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1zM12 15l-3-3a22 22 0 0 1 2-4A13 13 0 0 1 22 2c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2zM9 12H4s.6-3 2-4c1.6-1 5 0 5 0M12 15v5s3-.6 4-2c1-1.6 0-5 0-5"/></svg>Pair me now <span class="btn-arrow" aria-hidden="true">→</span></button>
           <button class="ghost" type="button" data-go="home">Back</button>
-          <p class="setup-consent">By starting, you confirm you're 18+ and agree to the <a href="/guidelines" target="_blank">guidelines</a>.</p>
+          <p class="setup-consent">By continuing, you confirm you're 18+ and agree to the <a href="/guidelines" target="_blank">guidelines</a>.</p>
         </div>
         </div>
       </form>
@@ -377,7 +381,7 @@
           <p><b>No chats yet</b></p>
           <p class="muted small">Your conversations and any socials shared with you will show up here.</p>
         </div>
-        <div class="row"><button class="btn btn-primary" type="button" data-go="setup">Find a founder</button></div>
+        <div class="row"><button class="btn btn-primary" type="button" data-go="setup">Start chatting</button></div>
       </div>
     </section>
 
