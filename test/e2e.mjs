@@ -125,6 +125,22 @@ const [gift] = await Promise.all([a.next(is('shared')), b2.next(is('share_sent')
 assert.deepEqual(gift.card, { linkedin: 'https://linkedin.com/in/bo' });
 console.log('✓ one-way share delivered at once, unsafe URL dropped');
 
+const clip = { t: 'voice', mime: 'audio/webm;codecs=opus', audio: Buffer.from('fake opus bytes').toString('base64'), dur: 3.2, peaks: [1, 5, 9, 4] };
+a.json({ ...clip, id: 'v0' });
+assert.equal((await a.next(is('error'))).code, 'voice_locked'); // b has sent only 1 message so far
+for (const id of ['b3', 'b4']) { b2.json({ t: 'msg', id, text: id }); await a.next((m) => m.id === id); await b2.next((m) => m.id === id); }
+for (const id of ['a5', 'a6']) { a.json({ t: 'msg', id, text: id }); await a.next((m) => m.id === id); await b2.next((m) => m.id === id); }
+a.json({ ...clip, id: 'v1' });
+const [va, vb] = await Promise.all([a.next((m) => m.id === 'v1'), b2.next((m) => m.id === 'v1')]);
+assert.equal(vb.kind, 'voice'); assert.equal(vb.audio, clip.audio); assert.deepEqual(vb.peaks, clip.peaks); assert.equal(va.mine, true);
+b2.json({ t: 'getvoice', seq: vb.seq });
+assert.equal((await b2.next(is('voicedata'))).audio, clip.audio);
+a.json({ ...clip, id: 'v2', mime: 'text/html' });
+assert.equal((await a.next(is('error'))).code, 'bad_voice');
+a.json({ ...clip, id: 'v3', audio: 'not base64!' });
+assert.equal((await a.next(is('error'))).code, 'bad_voice');
+console.log('✓ voice: locked until a back-and-forth, then relayed with audio, fetchable later, bad clips refused');
+
 b2.json({ t: 'report', reason: 'spam', includeExcerpt: true });
 await b2.next(is('reported'));
 assert.equal((await a.next(is('ended'))).by, 'peer');

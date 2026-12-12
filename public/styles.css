@@ -967,7 +967,7 @@ dialog::backdrop { background: rgb(0 0 0 / .45); backdrop-filter: blur(2px); }
   .card.offer .cta { flex: 1 1 100%; }
   .card.offer .ghost { flex: 1 1 auto; white-space: nowrap; padding-inline: 14px; }
   /* search screen stands alone, like an app's loading state */
-  body:has(#v-search:not([hidden])) .foot { display: none; }
+
 
   /* Dialogs become bottom sheets */
   dialog { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: 20px 20px 0 0; border-bottom: 0; padding: 22px 20px max(22px, env(safe-area-inset-bottom)); max-height: 88dvh; overflow-y: auto; }
@@ -1972,3 +1972,179 @@ body:has(#v-search:not([hidden])) main { flex: 1; min-height: 0; display: flex; 
 }
 @media (min-width: 641px) { .search-panel { width: min(540px, 100%); } }
 .search-tip { display: block; } .search-tip > span:first-child { margin-right: 6px; } .search-tip > span:last-child { text-wrap: pretty; }
+
+/* ---------- voice messages ---------- */
+.mic-btn { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border: 0; border-radius: 9px; background: none; color: var(--muted); cursor: pointer; transition: color .15s, background .15s; }
+.mic-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.mic-btn:hover { color: var(--ink); background: var(--surface); }
+.mic-btn.locked { opacity: .4; }
+.mic-btn.locked:hover { background: none; color: var(--muted); }
+/* hide the send arrow while the box is empty: mic is the action then, like WhatsApp */
+.composer:has(#input:placeholder-shown) > .send { display: none; }
+.composer:not(:has(#input:placeholder-shown)) .mic-btn { display: none; }
+/* recording bar replaces the text box */
+.rec { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; height: 34px; animation: react-pop .18s ease-out; }
+.rec[hidden] { display: none; }
+.rec-x { display: grid; place-items: center; width: 34px; height: 34px; flex: none; margin-left: -8px; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; }
+.rec-x:hover { color: #E5484D; background: color-mix(in srgb, #E5484D 12%, transparent); }
+.rec-x svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.rec-dot { width: 9px; height: 9px; flex: none; border-radius: 50%; background: #E5484D; box-shadow: 0 0 0 0 rgb(229 72 77 / .5); animation: rec-pulse 1.2s ease-out infinite; }
+@keyframes rec-pulse { 70% { box-shadow: 0 0 0 7px rgb(229 72 77 / 0); } 100% { box-shadow: 0 0 0 0 rgb(229 72 77 / 0); } }
+.rec-time { flex: none; font: 600 13px/1 var(--mono, ui-monospace, monospace); font-variant-numeric: tabular-nums; color: var(--ink); min-width: 38px; }
+.rec.ending .rec-time { color: #F5A524; }
+.rec-wave { flex: 1; min-width: 0; height: 24px; display: flex; align-items: center; gap: 2px; overflow: hidden; }
+.rec-wave i { flex: 1; max-width: 4px; height: calc(var(--h, .12) * 100%); border-radius: 2px; background: var(--lime-deep); transition: height .1s linear; }
+[data-theme="dark"] .rec-wave i { background: var(--lime); }
+.rec-note { flex: none; max-width: 40%; font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rec-note:empty { display: none; }
+.rec-send { flex: none; }
+/* voice bubble */
+.msg.is-voice .bubble { min-width: 220px; }
+.voice { display: flex; align-items: center; gap: 10px; padding: 2px 0; }
+.v-play { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--ink); color: var(--bg); cursor: pointer; transition: transform .15s; }
+.v-play:active { transform: scale(.92); }
+.v-play svg { width: 15px; height: 15px; fill: currentColor; grid-area: 1 / 1; }
+.v-play .i-pause, .voice.playing .v-play .i-play { display: none; }
+.voice.playing .v-play .i-pause { display: block; }
+.voice.loading .v-play { opacity: .6; animation: blink 1s ease-in-out infinite; }
+.msg.mine .v-play { background: #171A15; color: var(--lime); }
+.v-wave { flex: 1; min-width: 96px; height: 26px; display: flex; align-items: center; gap: 2px; cursor: pointer; }
+.v-wave i { flex: 1; max-width: 3px; min-width: 2px; height: calc(var(--h, .3) * 100%); border-radius: 2px; background: currentColor; opacity: .35; transition: opacity .15s; }
+.v-wave i.on { opacity: 1; }
+.v-dur { flex: none; font-size: 11.5px; font-variant-numeric: tabular-nums; opacity: .75; min-width: 30px; }
+.v-speed { flex: none; padding: 2px 7px; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: 999px; background: none; color: inherit; font: 700 10.5px var(--font); cursor: pointer; opacity: .8; }
+.v-speed:hover { opacity: 1; }
+.msg.is-voice .bubble .t { margin-top: 2px; }
+@media (max-width: 640px) {
+  .msg.is-voice .bubble { min-width: 0; width: min(270px, 72vw); }
+  .rec-note { display: none; }
+  .mic-btn { width: 36px; height: 36px; }
+}
+@media (prefers-reduced-motion: reduce) { .rec-dot, .voice.loading .v-play { animation: none; } }
+
+/* ---------- app feel on phones: no tap flash, no double-tap zoom, no pull-to-refresh bounce ---------- */
+html { -webkit-tap-highlight-color: transparent; }
+button, a, .chip, [role="button"] { touch-action: manipulation; }
+button, .chip { -webkit-user-select: none; user-select: none; }
+@media (max-width: 640px) { html, body { overscroll-behavior-y: none; } }
+/* opened from the home screen: respect the notch and home bar */
+@media (display-mode: standalone) {
+  .nav { padding-top: max(10px, env(safe-area-inset-top)); }
+  .foot { padding-bottom: max(22px, env(safe-area-inset-bottom)); }
+  body:has(#v-chat:not([hidden])) .chat-card { padding-top: env(safe-area-inset-top); }
+}
+
+/* ---------- WhatsApp-style composer: text pill + one round button (mic when empty, send when typing) ---------- */
+.composer { position: relative; display: flex; align-items: flex-end; gap: 8px; padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+.composer:focus-within { box-shadow: none; }
+.composer .pill { flex: 1; min-width: 0; display: flex; align-items: flex-end; gap: 2px; min-height: 46px; box-sizing: border-box; padding: 5px 5px 5px 16px; background: var(--sunken); border: 1px solid var(--line); border-radius: 24px; transition: border-color .15s, box-shadow .15s; }
+.composer .pill:focus-within { border-color: color-mix(in srgb, var(--lime-deep) 55%, var(--line)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lime) 18%, transparent); }
+.composer .pill textarea { padding: 8px 0; line-height: 1.35; }
+.composer .emoji-btn { width: 34px; height: 34px; border-radius: 50%; }
+.composer > .send, .composer > .mic-btn { flex: none; width: 46px; height: 46px; border: 0; border-radius: 50%; background: var(--lime); color: #171A15; display: grid; place-items: center; box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--lime) 80%, transparent); transition: transform .15s, opacity .15s; }
+.composer > .send:active, .composer > .mic-btn:active { transform: scale(.92); }
+.composer > .send svg, .composer > .mic-btn svg { width: 21px; height: 21px; fill: none; stroke: #171A15; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.composer > .send svg { fill: #171A15; stroke-width: 1.5; translate: -1px 1px; }
+.composer > .mic-btn { touch-action: none; -webkit-touch-callout: none; }
+.composer > .mic-btn.locked { opacity: .45; box-shadow: none; }
+.composer > .mic-btn:hover { background: var(--lime); color: #171A15; }
+/* recording: the pill becomes the recording bar */
+.composer.recording > .pill, .composer.recording > .send { display: none; }
+.composer.rec-locked > .mic-btn { display: none; }
+.rec { flex: 1; min-width: 0; height: 46px; box-sizing: border-box; padding: 0 5px 0 8px; gap: 10px; background: var(--sunken); border: 1px solid var(--line); border-radius: 24px; }
+.rec-x { margin-left: 0; }
+.rec-send { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--lime); cursor: pointer; }
+.rec-send svg { width: 17px; height: 17px; fill: #171A15; translate: -1px 1px; }
+.rec-slide { display: none; align-items: center; gap: 4px; margin-left: auto; padding-right: 8px; font-size: 13px; color: var(--muted); opacity: calc(1 - var(--slide, 0) * .8); translate: calc(var(--slide, 0) * -24px) 0; animation: slide-hint 1.6s ease-in-out infinite; }
+.rec-slide svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes slide-hint { 50% { transform: translateX(-4px); } }
+.rec.hold .rec-slide { display: inline-flex; }
+.rec.hold .rec-x, .rec.hold .rec-send, .rec.hold .rec-wave, .rec.hold .rec-note { display: none; }
+/* holding: the mic grows under the finger and follows it */
+.composer.recording:not(.rec-locked) > .mic-btn { position: relative; z-index: 3; scale: 1.45; translate: var(--dx, 0) var(--dy, 0); background: #E5484D; box-shadow: 0 0 0 8px rgb(229 72 77 / .18); transition: scale .18s cubic-bezier(.34, 1.56, .64, 1), background .15s; }
+.composer.recording:not(.rec-locked) > .mic-btn svg { stroke: #fff; }
+.rec-lock { display: none; position: absolute; right: 7px; bottom: 74px; z-index: 2; flex-direction: column; align-items: center; gap: 2px; width: 32px; padding: 8px 0 6px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 8px 20px -8px rgb(0 0 0 / .5); color: var(--muted); translate: 0 calc(var(--lift, 0) * -10px); }
+.rec-lock svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.rec-lock .up { width: 14px; height: 14px; animation: lock-hint 1.2s ease-in-out infinite; }
+@keyframes lock-hint { 50% { translate: 0 -3px; opacity: .5; } }
+.composer.recording:not(.rec-locked):has(.rec.hold) > .rec-lock { display: flex; }
+/* voice bubble: play button, waveform with playhead, time underneath */
+.voice { gap: 10px; }
+.v-track { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.v-wave { position: relative; flex: none; min-width: 120px; height: 24px; }
+.v-wave::after { content: ""; position: absolute; top: 50%; left: calc(var(--p, 0) * 100%); width: 11px; height: 11px; translate: -50% -50%; border-radius: 50%; background: currentColor; box-shadow: 0 1px 4px rgb(0 0 0 / .3); opacity: 0; transition: opacity .15s; }
+.voice.started .v-wave::after { opacity: 1; }
+.msg:not(.mine) .v-wave::after { background: var(--lime-deep); }
+[data-theme="dark"] .msg:not(.mine) .v-wave::after, [data-theme="dark"] .msg:not(.mine) .v-wave i.on { background: var(--lime); }
+.v-meta { display: flex; justify-content: space-between; font-size: 11px; opacity: .75; }
+.v-dur { min-width: 0; font-size: 11px; }
+.v-play { width: 38px; height: 38px; }
+.msg.is-voice .bubble { min-width: 240px; padding-bottom: 6px; }
+.msg.is-voice .bubble .t { float: none; display: block; text-align: right; margin: -16px 0 0; }
+@media (max-width: 640px) {
+  .composer { margin: 8px 8px 0 !important; }
+  .msg.is-voice .bubble { min-width: 0; width: min(280px, 74vw); }
+}
+
+/* ---------- recording bar, WhatsApp layout: [trash] (dot time ···waveform) [pause] [send] ---------- */
+.rec { padding: 0; gap: 8px; background: none; border: 0; border-radius: 0; }
+.rec-pill { flex: 1; min-width: 0; height: 46px; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 0 16px; background: var(--sunken); border: 1px solid var(--line); border-radius: 24px; }
+.rec-round { display: grid; place-items: center; flex: none; width: 46px; height: 46px; margin: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--sunken); color: var(--ink); cursor: pointer; transition: transform .15s, color .15s, background .15s; }
+.rec-round:active { transform: scale(.92); }
+.rec-round svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.rec-x.rec-round:hover { color: #E5484D; background: var(--sunken); }
+.rec-pause .i-pause { fill: currentColor; stroke: none; }
+.rec-pause .i-mic, .rec.paused .rec-pause .i-pause { display: none; }
+.rec.paused .rec-pause .i-mic { display: block; }
+.rec.paused .rec-pause { color: #E5484D; }
+.rec.paused .rec-dot { animation: none; opacity: .45; }
+.rec.paused .rec-time { color: var(--muted); }
+.composer .rec-send { width: 46px; height: 46px; box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--lime) 80%, transparent); }
+.composer .rec-send svg { width: 20px; height: 20px; }
+.rec-wave { justify-content: flex-end; gap: 2px; height: 26px; }
+.rec-wave i { flex: none; width: 2.5px; max-width: none; height: max(2.5px, calc(var(--h, 0) * 100%)); border-radius: 2px; background: var(--muted); opacity: .9; transition: height .1s linear; }
+[data-theme="dark"] .rec-wave i { background: color-mix(in srgb, var(--ink) 70%, transparent); }
+/* holding (not locked): only the pill shows, the mic sits under the finger */
+.rec.hold .rec-round, .rec.hold .rec-send, .rec.hold .rec-wave, .rec.hold .rec-note { display: none; }
+@media (max-width: 640px) {
+  .rec { gap: 6px; }
+  .rec-pill { padding: 0 12px; gap: 8px; }
+  .rec-round, .composer .rec-send { width: 42px; height: 42px; }
+}
+
+/* ---------- header: lime hover pills on desktop, glass menu sheet on phones ---------- */
+.nav-bar { box-shadow: var(--shadow), inset 0 1px 0 rgb(255 255 255 / .05); }
+.nav-links { gap: 2px; }
+.nav-links a { padding: 7px 13px; border-radius: 999px; transition: color .15s, background .15s; }
+.nav-links a + a::before { left: -3px; }
+.nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--ink); background: color-mix(in srgb, var(--lime) 14%, transparent); }
+.icon-btn { cursor: pointer; transition: background .15s, border-color .15s, transform .15s; }
+.icon-btn:hover { border-color: color-mix(in srgb, var(--lime-deep) 45%, var(--line)); }
+.icon-btn:active { transform: scale(.94); }
+.nav-menu { display: none; position: relative; }
+.nav-menu > summary { list-style: none; }
+.nav-menu > summary::-webkit-details-marker { display: none; }
+.menu-btn svg { width: 18px; height: 18px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; overflow: visible; }
+.menu-btn path { transform-box: fill-box; transform-origin: center; transition: transform .28s cubic-bezier(.34, 1.56, .64, 1); }
+.nav-menu[open] .l1 { transform: translateY(3px) rotate(45deg); }
+.nav-menu[open] .l2 { transform: translateY(-3px) rotate(-45deg); }
+.nav-menu[open] > .menu-btn { background: color-mix(in srgb, var(--lime) 18%, var(--surface)); border-color: color-mix(in srgb, var(--lime-deep) 50%, var(--line)); }
+.nav-sheet { position: absolute; right: -5px; top: calc(100% + 12px); width: min(280px, calc(100vw - 20px)); padding: 6px; display: flex; flex-direction: column; background: color-mix(in srgb, var(--surface) 97%, transparent); backdrop-filter: blur(28px) saturate(1.6); -webkit-backdrop-filter: blur(28px) saturate(1.6); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 24px 48px -16px rgb(0 0 0 / .45), inset 0 1px 0 rgb(255 255 255 / .05); transform-origin: top right; animation: sheet-in .22s cubic-bezier(.2, .9, .3, 1.2); }
+@keyframes sheet-in { from { opacity: 0; transform: translateY(-6px) scale(.96); } }
+.nav-sheet a { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-radius: 11px; color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 500; }
+.nav-sheet a::after { content: "›"; color: var(--muted); font-size: 18px; line-height: 1; }
+.nav-sheet a:hover, .nav-sheet a:active, .nav-sheet a[aria-current="page"] { background: color-mix(in srgb, var(--lime) 14%, transparent); }
+.nav-sheet a:nth-child(5) { margin-top: 5px; padding-top: 15px; border-top: 1px dashed var(--rail); border-radius: 0 0 11px 11px; } /* legal links under a divider */
+.sheet-toggles { display: flex; flex-direction: column; margin-top: 5px; padding-top: 5px; border-top: 1px dashed var(--rail); }
+.sheet-toggles button { display: flex; align-items: center; justify-content: space-between; padding: 11px 14px; border: 0; border-radius: 11px; background: none; color: var(--ink); font: 500 15px var(--font); cursor: pointer; }
+.sheet-toggles button:active { background: color-mix(in srgb, var(--lime) 14%, transparent); }
+.sw { position: relative; width: 38px; height: 22px; border-radius: 999px; background: var(--rail); transition: background .2s; }
+.sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / .3); transition: translate .22s cubic-bezier(.34, 1.56, .64, 1); }
+[aria-pressed="true"] > .sw { background: var(--lime); }
+[aria-pressed="true"] > .sw::after { translate: 16px 0; }
+@media (max-width: 680px) {
+  .nav-menu { display: block; }
+  .nav-end #sound, .nav-end #theme { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .nav-sheet { animation: none; } .menu-btn path { transition: none; } }
+:root:not([data-theme="dark"]) .nav-sheet { background: rgb(255 255 255 / .98); border-color: rgb(23 26 21 / .08); box-shadow: 0 24px 48px -18px rgb(23 26 21 / .25); }

@@ -4,11 +4,38 @@
   "description": "Meet founders. Not strangers.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F8F9F4",
-  "theme_color": "#171A15",
+  "background_color": "#101210",
+  "theme_color": "#101210",
   "icons": [
-    { "src": "/icon-dark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+    {
+      "src": "/icon-dark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "/",
+  "scope": "/",
+  "orientation": "portrait",
+  "categories": [
+    "business",
+    "social",
+    "productivity"
   ]
 }

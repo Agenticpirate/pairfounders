@@ -27,19 +27,19 @@
   <script src="/theme.js"></script>
 </head>
 <body>
-  <header class="nav"><div class="nav-bar"><a class="brand" href="/"><img class="mark" src="/logo.svg" alt=""><span>PairFounders</span></a><div class="nav-end"><a class="btn btn-primary nav-cta" href="/">Start chatting</a></div></div></header>
+  <header class="nav"><div class="nav-bar"><a class="brand" href="/"><img class="mark" src="/logo.svg" alt=""><span>PairFounders</span></a><nav class="nav-links" aria-label="Main"><a href="/#how">How it works</a><a href="/#goals">Goals</a><a href="/#faq">FAQ</a><a href="/past-chats">Past chats</a></nav><div class="nav-end"><a class="btn btn-primary nav-cta" href="/">Start chatting</a><details class="nav-menu"><summary class="icon-btn menu-btn" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M5 9h14"/><path class="l2" d="M5 15h14"/></svg></summary><div class="nav-sheet" role="menu"><a href="/#how">How it works</a><a href="/#goals">Goals</a><a href="/#faq">FAQ</a><a href="/past-chats">Past chats</a><a href="/guidelines">Guidelines</a><a href="/privacy" aria-current="page">Privacy</a></div></details></div></div></header>
   <main><article class="doc">
     <h1 class="h2">Privacy</h1>
     <p>Draft for legal review. Short version: we keep as little as we can.</p>
     <h2>What we store</h2>
     <ul>
       <li><b>In your browser:</b> a random id (so blocks work), your theme, your matching preferences, the socials you entered (to prefill sharing), a list of your past chats with any socials both of you agreed to exchange, and hashes of founders you blocked. None of this leaves your device unless you share it in a chat. Clear past chats any time from the Past chats page.</li>
-      <li><b>During a conversation:</b> up to the last 200 messages, held only so a dropped connection can catch up. Everything is deleted when the conversation ends, or about a minute after both founders leave.</li>
-      <li><b>Reports:</b> the reason, an anonymous hash of each founder, and, only if you tick the box, the last 30 messages. Kept for 90 days, then deleted automatically.</li>
+      <li><b>During a conversation:</b> up to the last 200 messages, including any voice messages, held only so a dropped connection can catch up. Everything is deleted when the conversation ends, or about a minute after both founders leave.</li>
+      <li><b>Reports:</b> the reason, an anonymous hash of each founder, and, only if you tick the box, the last 30 messages plus up to 3 voice messages from the reported founder, so audio abuse can be reviewed. Kept for 90 days, then deleted automatically.</li>
       <li><b>Site-wide totals:</b> we count conversations, messages and the countries founders join from, as anonymous totals shown on the home page. Only numbers and two-letter country codes are kept, never message content or anything that identifies you.</li>
     </ul>
     <h2>What the other founder sees</h2>
-    <p>The intent, industry and stage you picked, your messages and reactions, and, if you entered them on the setup page, your name and startup (or your website’s domain). Your country and its flag appear only after you have both exchanged a few messages. Your country comes from Cloudflare's network when you connect; we never see or store your IP address for this, and nothing more precise than the country is shown. Your socials are shown only when you choose to share them, either straight away or only once the other founder shares theirs. Once shown, we cannot remove them from their screen.</p>
+    <p>The intent, industry and stage you picked, your messages, voice messages and reactions, and, if you entered them in match settings, your name and startup (or your website’s domain). Your country and its flag appear only after you have both exchanged a few messages. Your country comes from Cloudflare's network when you connect; we never see or store your IP address for this, and nothing more precise than the country is shown. Your socials are shown only when you choose to share them, either straight away or only once the other founder shares theirs. Once shown, we cannot remove them from their screen.</p>
     <h2>Analytics</h2>
     <p>We use Cloudflare Web Analytics and CrispStats to count page views, referrers and page load speed. Neither sets cookies, tracks you across sites or sees chat content. CrispStats receives your approximate location (country, region and city) and your IP address through our server, to count visits; it does not tie them to a name or account.</p>
     <h2>What we never do</h2>
@@ -47,6 +47,18 @@
     <h2>Your controls</h2>
     <p>Clear this site’s data in your browser to reset your id and preferences. There is no account to delete.</p>
   </article></main>
-  <footer class="foot"><div class="foot-in"><span>© 2026 PairFounders</span><div class="foot-cols"><div><a href="/guidelines">Guidelines</a></div><div><a href="/privacy">Privacy</a></div></div></div></footer>
+  <footer class="foot">
+    <div class="foot-in">
+      <div>
+        <a class="brand" href="/"><img class="mark" src="/logo.svg" alt=""><span>PairFounders</span></a>
+        <p>Meet founders. Not strangers.</p>
+      </div>
+      <div class="foot-cols">
+        <div><p class="foot-h">Product</p><a href="/#how">How it works</a><a href="/#goals">Goals</a><a href="/#faq">FAQ</a><a href="/past-chats">Past chats</a></div>
+        <div><p class="foot-h">Legal</p><a href="/guidelines">Guidelines</a><a href="/privacy" aria-current="page">Privacy</a></div>
+      </div>
+    </div>
+    <p class="foot-copy">© 2026 PairFounders</p>
+  </footer>
 </body>
 </html>

@@ -1,5 +1,5 @@
 import { DurableObject } from 'cloudflare:workers';
-import { REPORT_REASONS, CARD_FIELDS, REACTIONS } from '../public/options.js';
+import { REPORT_REASONS, CARD_FIELDS, REACTIONS, UNLOCK, VOICE } from '../public/options.js';
 
 const RECONNECT_WINDOW_MS = 60_000; // a seat offline longer than this ends the room
 const CHECK_MS = 15_000;
@@ -8,6 +8,9 @@ const MAX_TEXT = 2000;
 const MAX_FRAME = 8192;
 const RATE = { n: 8, perMs: 10_000 };
 const MAX_OFFERS = 3;
+const MAX_VOICE_FRAME = VOICE.maxB64 + 4096;
+const VOICE_MIME = /^audio\/(webm|mp4|ogg)(;\s*codecs=[\w.\-"]+)?$/;
+const B64 = /^[A-Za-z0-9+/]+={0,2}$/;
 
 const pad = (n) => String(n).padStart(10, '0');
 
@@ -18,6 +21,7 @@ export class Room extends DurableObject {
     super(ctx, env);
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('{"t":"ping"}', '{"t":"pong"}')); // keepalives don't wake the object
     this.sent = new Map(); // seat -> recent send timestamps (in-memory rate limit; resets only if the room hibernates idle)
+    this.voiced = new Map(); // seat -> recent voice clip timestamps
   }
 
   async fetch(request) {
@@ -71,7 +75,8 @@ export class Room extends DurableObject {
 
   async webSocketMessage(ws, raw) {
     const key = this.ctx.getTags(ws)[0];
-    if (typeof raw !== 'string' || raw.length > MAX_FRAME) return this.err(ws, 'too_large');
+    // Voice frames carry a base64 clip, so they get a bigger (still capped) size; everything else stays small.
+    if (typeof raw !== 'string' || raw.length > (raw.startsWith('{"t":"voice"') ? MAX_VOICE_FRAME : MAX_FRAME)) return this.err(ws, 'too_large');
     let msg;
     try { msg = JSON.parse(raw); } catch { return this.err(ws, 'bad_json'); }
     if (!msg || typeof msg.t !== 'string') return this.err(ws, 'bad_event');
@@ -98,12 +103,45 @@ export class Room extends DurableObject {
         const m = { seq, id, from: key, text, ts: Date.now() };
         if (Number.isInteger(msg.re) && msg.re > 0 && msg.re < seq) { // a reply: keep a short quote so it survives the original being trimmed
           const o = await st.get('m:' + pad(msg.re));
-          if (o) m.re = { seq: o.seq, from: o.from, text: o.text.slice(0, 140) };
+          if (o) m.re = { seq: o.seq, from: o.from, text: label(o).slice(0, 140) };
         }
-        await st.put({ seq, ['m:' + pad(seq)]: m, [`id:${key}:${id}`]: seq });
+        await st.put({ seq, ['m:' + pad(seq)]: m, [`id:${key}:${id}`]: seq, ['n:' + key]: ((await st.get('n:' + key)) || 0) + 1 });
         if (seq > HISTORY) await st.delete('m:' + pad(seq - HISTORY));
         for (const k of Object.keys(seats)) this.toSeat(k, view(m, k));
         return;
+      }
+
+      case 'voice': { // a recorded clip; same ordering, dedupe and reply rules as text
+        const id = typeof msg.id === 'string' && msg.id.length <= 64 ? msg.id : null;
+        const dur = Number(msg.dur), peaks = msg.peaks;
+        const ok = id && typeof msg.audio === 'string' && msg.audio.length <= VOICE.maxB64 && B64.test(msg.audio)
+          && typeof msg.mime === 'string' && VOICE_MIME.test(msg.mime) && dur >= 0.5 && dur <= VOICE.maxSec + 1
+          && Array.isArray(peaks) && peaks.length <= 64 && peaks.every((p) => Number.isInteger(p) && p >= 0 && p <= 9);
+        if (!ok) return this.err(ws, 'bad_voice', id);
+        const dup = await st.get(`id:${key}:${id}`);
+        if (dup) { const m = await st.get('m:' + pad(dup)); if (m) ws.send(JSON.stringify(view(m, key))); return; }
+        const mine = (await st.get('n:' + key)) || 0, theirs = (await st.get('n:' + peerKey)) || 0; // messages sent per founder
+        if (mine < UNLOCK.each || theirs < UNLOCK.each || mine + theirs < UNLOCK.total) return this.err(ws, 'voice_locked', id);
+        const now = Date.now(), recent = (this.voiced.get(key) || []).filter((t) => now - t < 60_000);
+        if (recent.length >= VOICE.perMin || !this.allow(key)) return this.err(ws, 'rate_limited', id);
+        this.voiced.set(key, [...recent, now]);
+        const seq = (await st.get('seq')) + 1;
+        const m = { seq, id, from: key, kind: 'voice', audio: msg.audio, mime: msg.mime, dur: Math.round(dur * 10) / 10, peaks, ts: now };
+        if (Number.isInteger(msg.re) && msg.re > 0 && msg.re < seq) {
+          const o = await st.get('m:' + pad(msg.re));
+          if (o) m.re = { seq: o.seq, from: o.from, text: label(o).slice(0, 140) };
+        }
+        await st.put({ seq, ['m:' + pad(seq)]: m, [`id:${key}:${id}`]: seq, ['n:' + key]: mine + 1 });
+        if (seq > HISTORY) await st.delete('m:' + pad(seq - HISTORY));
+        for (const k of Object.keys(seats)) this.toSeat(k, view(m, k, true));
+        return;
+      }
+
+      case 'getvoice': { // history arrives without audio (keeps the resync frame small); fetched when played
+        const seq = Number.isInteger(msg.seq) ? msg.seq : 0;
+        const m = seq > 0 && await st.get('m:' + pad(seq));
+        if (!m || m.kind !== 'voice') return this.err(ws, 'bad_voice');
+        return ws.send(JSON.stringify({ t: 'voicedata', seq, audio: m.audio, mime: m.mime }));
       }
 
       case 'react': { // one emoji per founder per message; '' clears it
@@ -172,7 +210,10 @@ export class Room extends DurableObject {
         let excerpt = null;
         if (msg.includeExcerpt === true) { // taken from the server's copy, so reporters can't fabricate it
           const last = [...(await st.list({ prefix: 'm:', reverse: true, limit: 30 })).values()].reverse();
-          excerpt = JSON.stringify(last.map((m) => ({ who: m.from === key ? 'reporter' : 'reported', text: m.text, ts: m.ts })));
+          // The reported founder's last 3 voice clips are kept with the report so audio abuse can be reviewed.
+          const keep = new Set(last.filter((m) => m.kind === 'voice' && m.from === peerKey).slice(-3).map((m) => m.seq));
+          excerpt = JSON.stringify(last.map((m) => ({ who: m.from === key ? 'reporter' : 'reported', text: label(m), ts: m.ts,
+            ...(keep.has(m.seq) ? { voice: { mime: m.mime, audio: m.audio } } : {}) })));
         }
         await this.env.DB.prepare(
           'INSERT INTO reports (created_at, room, reporter_tag, reported_tag, reason, excerpt) VALUES (?, ?, ?, ?, ?, ?)'
@@ -253,10 +294,14 @@ export class Room extends DurableObject {
   }
 }
 
-function view(m, seat) {
-  return { t: 'msg', seq: m.seq, id: m.id, mine: m.from === seat, text: m.text, ts: m.ts, r: reacts(m, seat),
+// withAudio: live delivery carries the clip; history and re-acks leave it out (fetched with getvoice when played).
+function view(m, seat, withAudio = false) {
+  const v = { t: 'msg', seq: m.seq, id: m.id, mine: m.from === seat, text: m.text, ts: m.ts, r: reacts(m, seat),
     re: m.re ? { seq: m.re.seq, mine: m.re.from === seat, text: m.re.text } : null };
+  if (m.kind === 'voice') Object.assign(v, { kind: 'voice', mime: m.mime, dur: m.dur, peaks: m.peaks, audio: withAudio ? m.audio : null });
+  return v;
 }
+const label = (m) => m.kind === 'voice' ? `🎤 Voice message (${Math.round(m.dur)}s)` : m.text;
 
 function reacts(m, seat) {
   const r = m.r || {};

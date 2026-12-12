@@ -26,6 +26,10 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
   <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="PairFounders">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="stylesheet" href="/styles.css">
   <script
     defer
@@ -45,11 +49,7 @@
         <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo-tile"/></svg>
         <span>PairFounders</span>
       </a>
-      <nav class="nav-links" aria-label="Main">
-        <a href="/#how">How it works</a>
-        <a href="/#goals">Goals</a>
-        <a href="/#faq">FAQ</a>
-      </nav>
+      <nav class="nav-links" aria-label="Main"><a href="/#how">How it works</a><a href="/#goals">Goals</a><a href="/#faq">FAQ</a><a href="/past-chats" data-go="history">Past chats</a></nav>
       <div class="nav-end">
         <button class="icon-btn" id="sound" type="button" aria-label="Sound effects" aria-pressed="true" title="Sound effects">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="wave" d="M15.5 9a4.5 4.5 0 0 1 0 6M18.3 6.5a8 8 0 0 1 0 11"/><path class="mute" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
@@ -59,6 +59,7 @@
           <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
         </button>
         <button class="btn btn-primary nav-cta" data-start type="button">Start chatting</button>
+        <details class="nav-menu"><summary class="icon-btn menu-btn" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M5 9h14"/><path class="l2" d="M5 15h14"/></svg></summary><div class="nav-sheet" role="menu"><a href="/#how">How it works</a><a href="/#goals">Goals</a><a href="/#faq">FAQ</a><a href="/past-chats" data-go="history">Past chats</a><a href="/guidelines">Guidelines</a><a href="/privacy">Privacy</a><div class="sheet-toggles"><button type="button" data-proxy="sound"><span>Sounds</span><i class="sw" aria-hidden="true"></i></button><button type="button" data-proxy="theme"><span>Dark mode</span><i class="sw" aria-hidden="true"></i></button></div></div></details>
       </div>
     </div>
   </header>
@@ -406,16 +407,34 @@
           <button type="button" class="reply-x" id="reply-x" aria-label="Cancel reply"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
         </div>
         <form class="composer" id="composer">
-          <label class="sr" for="input">Message</label>
-          <textarea id="input" rows="1" maxlength="2000" placeholder="Message this founder…" autocomplete="off"></textarea>
-          <div class="emoji">
-            <button class="emoji-btn" type="button" id="emoji-btn" aria-label="Add emoji" aria-haspopup="true" aria-expanded="false" aria-controls="emoji-pop">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg>
-            </button>
-            <div class="emoji-pop" id="emoji-pop" role="group" aria-label="Emoji" hidden></div>
+          <div class="pill">
+            <label class="sr" for="input">Message</label>
+            <textarea id="input" rows="1" maxlength="2000" placeholder="Message" autocomplete="off"></textarea>
+            <div class="emoji">
+              <button class="emoji-btn" type="button" id="emoji-btn" aria-label="Add emoji" aria-haspopup="true" aria-expanded="false" aria-controls="emoji-pop">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg>
+              </button>
+              <div class="emoji-pop" id="emoji-pop" role="group" aria-label="Emoji" hidden></div>
+            </div>
           </div>
+          <div class="rec" id="rec" hidden>
+            <button class="rec-x rec-round" type="button" id="rec-x" aria-label="Delete recording"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button>
+            <div class="rec-pill">
+              <span class="rec-dot" aria-hidden="true"></span>
+              <span class="rec-time" id="rec-time" aria-live="off">0:00</span>
+              <span class="rec-wave" id="rec-wave" aria-hidden="true"></span>
+              <span class="rec-slide" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Slide to cancel</span>
+              <span class="rec-note" id="rec-note"></span>
+            </div>
+            <button class="rec-pause rec-round" type="button" id="rec-pause" aria-label="Pause recording"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg><svg class="i-mic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
+            <button class="rec-send" type="button" id="rec-send" aria-label="Send voice message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5z"/></svg></button>
+          </div>
+          <span class="rec-lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 0 1 6 0v3"/></svg><svg class="up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></span>
+          <button class="mic-btn locked" type="button" id="mic" aria-label="Hold to record a voice message" title="Voice messages unlock after a few messages each">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>
+          </button>
           <button class="send" type="submit" aria-label="Send">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5z"/></svg>
           </button>
         </form>
         <div class="actions" id="actions">

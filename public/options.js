@@ -53,3 +53,8 @@ export const ICONS = {
 // Quick reactions on a message (WhatsApp-style); the server accepts only these.
 export const REACTIONS = ['👍', '❤️', '😂', '😮', '🙏', '🔥'];
 
+
+// Shown/allowed only after a real back-and-forth: country reveal and voice messages (the server enforces voice).
+export const UNLOCK = { total: 8, each: 3 };
+// Voice messages: 1-minute clips, a few per minute, capped size (≈24 kbps Opus fits well under this).
+export const VOICE = { maxSec: 60, perMin: 5, maxB64: 240_000, bars: 32 };

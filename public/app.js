@@ -1,4 +1,4 @@
-import { INTENTS, INDUSTRIES, STAGES, REPORT_REASONS, CARD_FIELDS, SOCIALS, ICONS, REACTIONS } from './options.js';
+import { INTENTS, INDUSTRIES, STAGES, REPORT_REASONS, CARD_FIELDS, SOCIALS, ICONS, REACTIONS , UNLOCK, VOICE } from './options.js';
 import { face } from './faces.js';
 import { sfx, soundOn, setSound } from './sfx.js';
 
@@ -78,6 +78,19 @@ document.addEventListener('pointerdown', (e) => {
   if (!tk) return;
   tk.classList.remove('jiggle'); void tk.offsetWidth; tk.classList.add('jiggle'); sfx('pop');
 });
+// phone header menu: close on a pick, a tap outside or Esc; its toggles drive the real nav buttons
+const navMenu = document.querySelector('.nav-menu');
+const syncSheet = () => {
+  for (const b of navMenu.querySelectorAll('[data-proxy]')) b.setAttribute('aria-pressed', b.dataset.proxy === 'theme' ? document.documentElement.dataset.theme === 'dark' : $('sound').getAttribute('aria-pressed'));
+};
+navMenu.addEventListener('toggle', syncSheet);
+navMenu.addEventListener('click', (e) => {
+  const p = e.target.closest('[data-proxy]');
+  if (p) { $(p.dataset.proxy).click(); setTimeout(syncSheet, 50); return; }
+  if (e.target.closest('a, [data-go]')) navMenu.open = false;
+});
+document.addEventListener('click', (e) => { if (e.isTrusted && navMenu.open && !navMenu.contains(e.target)) navMenu.open = false; }); // isTrusted: the sheet's own proxied clicks don't count as outside
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && navMenu.open) { navMenu.open = false; navMenu.querySelector('summary').focus(); } });
 $('theme').onclick = (e) => {
   sfx('tap');
   const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -408,7 +421,7 @@ function onRoomEvent(c, m) {
       else if (m.shared) showCard(m.shared, true);
       if (!m.exchange.card && m.exchange.theirs && !m.exchange.mine) offerReceived();
       else if (!m.exchange.card && !m.exchange.mine && !m.gave && !c.nudged) socialsNudge(c);
-      for (const p of c.pending.values()) send({ t: 'msg', id: p.id, text: p.text, re: p.re?.seq }); // resend unacked after reconnect
+      for (const p of c.pending.values()) send(p.kind === 'voice' ? voiceFrame(p) : { t: 'msg', id: p.id, text: p.text, re: p.re?.seq }); // resend unacked after reconnect
       break;
     }
     case 'msg': c.since = Math.max(c.since, m.seq); if (!m.mine) { $('typing').hidden = true; if (!document.querySelector(`.msg[data-seq="${Number(m.seq)}"]`)) sfx('pop'); } addMsg(m); break;
@@ -428,7 +441,10 @@ function onRoomEvent(c, m) {
       endedUI(m.by === 'you' ? 'You ended the conversation.'
         : m.reason === 'timeout' ? 'The founder disconnected.' : 'The founder left the conversation.');
       break;
+    case 'voicedata': gotVoice(m); break;
     case 'error':
+      if (m.code === 'voice_locked') { toast('Voice messages unlock once you\'ve both sent a few messages.'); if (m.id) failMsg(m.id); break; }
+      if (m.code === 'bad_voice') { toast('That voice message couldn\'t be sent.'); if (m.id) failMsg(m.id); break; }
       if (m.code === 'rate_limited' && m.id) { toast('Slow down a little.'); failMsg(m.id); }
       else if (m.code === 'too_many_offers') toast('You can offer a profile exchange 3 times per conversation.');
       else if (m.code === 'ended') endedUI('This conversation has ended.');
@@ -513,7 +529,8 @@ function addMsg(m, fresh = true) { // fresh: arrived just now (springs in), not 
   const bubble = document.createElement('div');
   bubble.className = 'bubble';
   const txt = document.createElement('span'); txt.className = 'txt';
-  txt.textContent = m.text; // plain text only: never HTML
+  txt.textContent = m.kind === 'voice' ? `🎤 Voice message (${Math.round(m.dur)}s)` : m.text; // plain text only: never HTML
+  if (m.kind === 'voice') { el.classList.add('is-voice'); txt.classList.add('sr'); bubble.append(voiceEl(m)); }
   const tm = document.createElement('time'); tm.className = 't'; tm.setAttribute('aria-hidden', 'true');
   tm.textContent = new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   bubble.append(txt, tm);
@@ -531,16 +548,15 @@ function addMsg(m, fresh = true) { // fresh: arrived just now (springs in), not 
   el.append(row);
   if (m.r) setReacts(el, m.r);
   appendLog(el);
-  revealPlace();
+  revealPlace(); updateMic();
 }
-// Country shows only after a real back-and-forth (8 messages, at least 3 from each side), so nobody skips founders by region.
-const PLACE_AFTER = { total: 8, each: 3 };
+// Country shows only after a real back-and-forth (UNLOCK: 8 messages, at least 3 from each side), so nobody skips founders by region.
 function revealPlace() {
   const flag = $('peer-flag');
   if (!chat?.place || !flag.hidden) return;
   const n = (from) => $('log').querySelectorAll(`.msg[data-from="${from}"]`).length;
   const me = n('me'), peer = n('peer');
-  if (me < PLACE_AFTER.each || peer < PLACE_AFTER.each || me + peer < PLACE_AFTER.total) return;
+  if (me < UNLOCK.each || peer < UNLOCK.each || me + peer < UNLOCK.total) return;
   flag.hidden = false;
   sys(`This founder is joining from ${chat.place}.`);
 }
@@ -573,6 +589,7 @@ $('composer').onsubmit = (e) => {
 };
 
 function endedUI(text) {
+  stopRec(false);
   if (!chat) return;
   chat.ended = true;
   clearTimeout(chat.retry);
@@ -585,6 +602,7 @@ function endedUI(text) {
 }
 
 function leaveRoom() {
+  stopRec(false); stopPlaying();
   if (!chat) return;
   if (!chat.ended) send({ t: 'leave' });
   clearTimeout(chat.retry);
@@ -1159,6 +1177,218 @@ document.addEventListener('visibilitychange', () => { // mobile tabs get suspend
 });
 setInterval(() => send({ t: 'ping' }), 25000); // keeps idle connections through proxies
 
+// ---------- voice messages: tap the mic, talk (up to a minute), send; clips play inline with a waveform ----------
+// Unlocks after a real back-and-forth (UNLOCK, enforced by the server too). Audio stays in the room and is wiped with it.
+const VOICE_MIME = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/ogg;codecs=opus'].find((t) => window.MediaRecorder?.isTypeSupported?.(t));
+const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+let rec = null; // the recording in progress
+function voiceUnlocked() {
+  const n = (from) => $('log').querySelectorAll(`.msg[data-from="${from}"]`).length;
+  const me = n('me'), peer = n('peer');
+  return me >= UNLOCK.each && peer >= UNLOCK.each && me + peer >= UNLOCK.total;
+}
+function updateMic() {
+  const on = voiceUnlocked();
+  $('mic').classList.toggle('locked', !on);
+  $('mic').title = on ? 'Record a voice message' : 'Voice messages unlock after a few messages each';
+}
+// WhatsApp-style: hold the mic and talk, release to send; slide left to cancel, slide up to lock (hands-free).
+// A mouse click starts hands-free right away, like WhatsApp Web.
+const micBtn = $('mic');
+let hold = null; // the finger on the mic: { x, y, t }
+function lockedHint() { if (!chat.micHint) { chat.micHint = true; sys('Voice messages unlock once you\'ve both sent a few messages.'); } }
+micBtn.addEventListener('pointerdown', (e) => {
+  if (e.button > 0 || !chat || chat.ended || rec) return;
+  e.preventDefault();
+  if (!voiceUnlocked()) return lockedHint();
+  if (e.pointerType === 'mouse') return startRec(true);
+  try { micBtn.setPointerCapture(e.pointerId); } catch {} // keeps moves coming while the finger slides off the button
+  hold = { x: e.clientX, y: e.clientY, t: performance.now() };
+  startRec(false);
+});
+micBtn.addEventListener('pointermove', (e) => {
+  if (!hold || !rec || rec.locked) return;
+  const dx = Math.max(-140, Math.min(0, e.clientX - hold.x)), dy = Math.max(-90, Math.min(0, e.clientY - hold.y));
+  const slideX = Math.abs(dx) > Math.abs(dy); // one direction at a time
+  micBtn.style.setProperty('--dx', `${slideX ? dx : 0}px`); micBtn.style.setProperty('--dy', `${slideX ? 0 : dy}px`);
+  $('rec').style.setProperty('--slide', (slideX ? -dx / 110 : 0).toFixed(2));
+  $('composer').style.setProperty('--lift', (slideX ? 0 : -dy / 70).toFixed(2));
+  if (slideX && dx <= -110) { resetHold(); stopRec(false); sfx('leave'); navigator.vibrate?.(20); }
+  else if (!slideX && dy <= -70) { resetHold(); lockRec(); }
+});
+function resetHold() {
+  hold = null;
+  for (const [el, k] of [[micBtn, '--dx'], [micBtn, '--dy'], [$('rec'), '--slide'], [$('composer'), '--lift']]) el.style.removeProperty(k);
+}
+const endHold = (e) => {
+  if (!hold) return;
+  const quick = performance.now() - hold.t < 350;
+  resetHold();
+  if (!rec || rec.locked) return; // still waiting for the mic (handled in startRec), or locked hands-free
+  if (quick || e.type === 'pointercancel') { stopRec(false); if (quick) toast('Hold to record, release to send'); return; }
+  stopRec(true);
+};
+micBtn.addEventListener('pointerup', endHold);
+micBtn.addEventListener('pointercancel', endHold);
+micBtn.addEventListener('contextmenu', (e) => e.preventDefault()); // long-press shouldn't open the phone's menu
+function lockRec() {
+  if (!rec) return;
+  rec.locked = true;
+  $('rec').classList.remove('hold'); $('composer').classList.add('rec-locked');
+  sfx('tap'); navigator.vibrate?.(10);
+}
+async function startRec(locked) {
+  if (!VOICE_MIME || !navigator.mediaDevices?.getUserMedia) { hold = null; return toast('Voice messages aren\'t supported in this browser.'); }
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
+  catch { hold = null; return toast('Microphone access is blocked. Allow it in your browser to send voice messages.'); }
+  if ((!locked && !hold) || !chat || chat.ended || rec) { // finger lifted while the browser asked for the mic
+    stream.getTracks().forEach((t) => t.stop());
+    if (!locked) toast('Hold to record, release to send');
+    return;
+  }
+  let mr, ac;
+  try {
+    mr = new MediaRecorder(stream, { mimeType: VOICE_MIME, audioBitsPerSecond: 24000 });
+    mr.start(250);
+    ac = new AudioContext();
+  } catch { // a failed start must not leave the mic stuck
+    stream.getTracks().forEach((t) => t.stop()); ac?.close(); hold = null; resetHold();
+    return toast('Couldn\'t start recording. Try again.');
+  }
+  const an = ac.createAnalyser(), buf = new Uint8Array(256);
+  an.fftSize = 256; ac.createMediaStreamSource(stream).connect(an);
+  rec = { mr, stream, ac, chunks: [], levels: [], start: performance.now(), send: false, locked };
+  mr.ondataavailable = (e) => { if (e.data.size) rec?.chunks.push(e.data); };
+  mr.onstop = finishRec;
+  sfx('tap'); navigator.vibrate?.(15);
+  $('composer').classList.add('recording'); $('composer').classList.toggle('rec-locked', locked);
+  $('rec').hidden = false; $('rec').classList.toggle('hold', !locked); $('rec-time').textContent = '0:00';
+  const bars = $('rec-wave'), N = 60; bars.replaceChildren(...Array.from({ length: N }, () => document.createElement('i'))); // empty bars draw as dots
+  $('rec').classList.remove('paused');
+  const first = !localStorage.getItem('pf:voice-note');
+  $('rec-note').textContent = first ? 'Heads-up: your voice may identify you.' : '';
+  if (first) { localStorage.setItem('pf:voice-note', '1'); toast('Heads-up: your voice may identify you.'); }
+  rec.tick = setInterval(() => {
+    if (rec.pausedAt) return; // paused: time and waveform hold still
+    an.getByteTimeDomainData(buf);
+    let peak = 0; for (const v of buf) peak = Math.max(peak, Math.abs(v - 128) / 128);
+    rec.levels.push(peak);
+    const recent = rec.levels.slice(-N), pad = N - recent.length; // newest on the right, like WhatsApp
+    for (let i = 0; i < N; i++) bars.children[i].style.setProperty('--h', i < pad ? 0 : Math.min(1, recent[i - pad] * 2.2).toFixed(2));
+    const s = recElapsed();
+    $('rec-time').textContent = s >= VOICE.maxSec - 10 ? `0:${String(Math.max(0, Math.ceil(VOICE.maxSec - s))).padStart(2, '0')} left` : fmt(s);
+    $('rec').classList.toggle('ending', s >= VOICE.maxSec - 10);
+    if (s >= VOICE.maxSec) { resetHold(); stopRec(true); } // the limit sends it, nothing is lost
+  }, 100);
+}
+function stopRec(send) {
+  if (!rec || rec.stopping) return;
+  rec.stopping = true; rec.send = send; rec.dur = recElapsed();
+  clearInterval(rec.tick);
+  if (rec.mr.state !== 'inactive') rec.mr.stop(); else finishRec();
+}
+$('rec-x').onclick = () => stopRec(false);
+$('rec-send').onclick = () => stopRec(true);
+const recElapsed = () => ((rec.pausedAt || performance.now()) - rec.start) / 1000;
+$('rec-pause').onclick = () => {
+  if (!rec || rec.stopping) return;
+  if (rec.pausedAt) { rec.start += performance.now() - rec.pausedAt; rec.pausedAt = 0; rec.mr.resume(); }
+  else { rec.pausedAt = performance.now(); rec.mr.pause(); }
+  const p = !!rec.pausedAt;
+  $('rec').classList.toggle('paused', p);
+  $('rec-pause').setAttribute('aria-label', p ? 'Resume recording' : 'Pause recording');
+  sfx('tap');
+};
+async function finishRec() {
+  const r = rec; rec = null;
+  if (!r) return;
+  r.stream.getTracks().forEach((t) => t.stop()); r.ac.close();
+  $('composer').classList.remove('recording', 'rec-locked'); $('rec').hidden = true; $('rec').classList.remove('ending', 'hold');
+  if (!r.send || r.dur < 0.7 || !chat || chat.ended) return;
+  const blob = new Blob(r.chunks, { type: r.mr.mimeType || VOICE_MIME });
+  const audio = await new Promise((ok) => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result).split(',')[1] || ''); fr.readAsDataURL(blob); });
+  if (audio.length > VOICE.maxB64) return toast('That voice message is too long to send.');
+  // 32 bars, 0–9, scaled to the loudest moment so quiet speakers still get a visible shape.
+  const max = Math.max(0.01, ...r.levels), per = Math.max(1, r.levels.length / VOICE.bars);
+  const peaks = Array.from({ length: VOICE.bars }, (_, i) => {
+    const part = r.levels.slice(Math.floor(i * per), Math.floor((i + 1) * per));
+    return Math.round(9 * Math.max(0, ...part) / max);
+  });
+  const m = { id: crypto.randomUUID(), kind: 'voice', audio, mime: (r.mr.mimeType || VOICE_MIME).replace(/\s+/g, ''), dur: Math.min(VOICE.maxSec, r.dur), peaks, mine: true, re: replyTo };
+  chat.pending.set(m.id, m);
+  addMsg(m);
+  send(voiceFrame(m)); sfx('send');
+  cancelReply();
+}
+const voiceFrame = (m) => ({ t: 'voice', id: m.id, audio: m.audio, mime: m.mime, dur: m.dur, peaks: m.peaks, re: m.re?.seq });
+
+// Playback: one shared player; history clips are fetched from the room the first time they're played.
+const player = new Audio();
+let playing = null; // the .voice element now playing
+function voiceEl(m) {
+  const v = document.createElement('div'); v.className = 'voice';
+  if (m.audio) v.dataset.src = `data:${m.mime};base64,${m.audio}`;
+  v.dataset.dur = m.dur;
+  const play = document.createElement('button'); play.type = 'button'; play.className = 'v-play'; play.setAttribute('aria-label', 'Play voice message');
+  play.innerHTML = '<svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg>'; // static markup
+  const wave = document.createElement('span'); wave.className = 'v-wave'; wave.setAttribute('aria-hidden', 'true');
+  for (const p of m.peaks || []) { const i = document.createElement('i'); i.style.setProperty('--h', (0.18 + 0.82 * p / 9).toFixed(2)); wave.append(i); }
+  const dur = document.createElement('span'); dur.className = 'v-dur'; dur.textContent = fmt(m.dur);
+  const meta = document.createElement('span'); meta.className = 'v-meta'; meta.append(dur);
+  const track = document.createElement('span'); track.className = 'v-track'; track.append(wave, meta);
+  v.append(play, track);
+  return v;
+}
+function stopPlaying() {
+  if (!playing) return;
+  player.pause(); playing.classList.remove('playing');
+  playing.querySelector('.v-dur').textContent = fmt(Number(playing.dataset.dur));
+  for (const i of playing.querySelectorAll('.v-wave i')) i.classList.remove('on');
+  playing.style.setProperty('--p', 0); playing.classList.remove('started');
+  playing = null;
+}
+function playVoice(v) {
+  if (playing === v) return stopPlaying();
+  stopPlaying();
+  if (!v.dataset.src) { // history clip: ask the room for the audio, then play
+    v.classList.add('loading');
+    send({ t: 'getvoice', seq: Number(v.closest('.msg').dataset.seq) });
+    return;
+  }
+  playing = v; v.classList.add('playing', 'started');
+  player.src = v.dataset.src;
+  const seek = Number(v.dataset.seek || 0); delete v.dataset.seek;
+  if (seek) player.addEventListener('loadedmetadata', () => { player.currentTime = seek * (Number(v.dataset.dur) || player.duration); }, { once: true });
+  player.play().catch(() => { toast('This voice message can\'t play in this browser.'); stopPlaying(); });
+}
+player.ontimeupdate = () => {
+  if (!playing) return;
+  const total = Number(playing.dataset.dur) || player.duration || 1, at = player.currentTime;
+  playing.querySelector('.v-dur').textContent = fmt(Math.max(0, total - at));
+  const bars = playing.querySelectorAll('.v-wave i'), upTo = Math.round(bars.length * Math.min(1, at / total));
+  bars.forEach((b, i) => b.classList.toggle('on', i < upTo));
+  playing.style.setProperty('--p', Math.min(1, at / total).toFixed(3));
+};
+player.onended = stopPlaying;
+function gotVoice(m) {
+  const v = document.querySelector(`.msg[data-seq="${Number(m.seq)}"] .voice`);
+  if (!v) return;
+  v.dataset.src = `data:${m.mime};base64,${m.audio}`; v.classList.remove('loading');
+  playVoice(v);
+}
+$('log').addEventListener('click', (e) => {
+  const v = e.target.closest('.voice');
+  if (!v) return;
+  e.stopImmediatePropagation(); // voice controls don't open the message menu
+  const wave = e.target.closest('.v-wave');
+  if (wave) { // tap the waveform to jump there, like WhatsApp
+    const r = wave.getBoundingClientRect(), f = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+    if (playing === v) player.currentTime = f * (Number(v.dataset.dur) || player.duration);
+    else { v.dataset.seek = f; playVoice(v); }
+  } else if (e.target.closest('.v-play')) playVoice(v);
+}, true);
+
 const saved = JSON.parse(sessionStorage.getItem('pf:room') || 'null');
 if (saved) openRoom({ ...saved, since: 0 }); // refresh restores the conversation within the reconnect window
 else {
@@ -1219,7 +1449,7 @@ for (const e of REACTIONS) {
 const acts = document.createElement('div'); acts.className = 'menu-acts';
 for (const [label, fn] of [['Reply', () => startReply(menu.target)], ['Copy', () => navigator.clipboard?.writeText(menu.target.querySelector('.txt').textContent)]]) {
   const b = document.createElement('button');
-  b.type = 'button'; b.textContent = label;
+  b.type = 'button'; b.textContent = label; b.dataset.act = label;
   b.onclick = (ev) => { ev.stopPropagation(); const t = menu.target; closeMenu(); if (t) fn(); };
   acts.append(b);
 }
@@ -1231,6 +1461,7 @@ function openMenu(msgEl) {
   msgEl.classList.add('menu-target'); $('log').classList.add('menu-open');
   msgEl.querySelector('.bwrap').append(menu);
   for (const b of reactBar.children) b.classList.toggle('on', b.textContent === msgEl.dataset.me);
+  acts.querySelector('[data-act="Copy"]').hidden = msgEl.classList.contains('is-voice');
   menu.classList.toggle('below', msgEl.offsetTop - $('log').scrollTop < 80); // no room above: open downwards
   menu.hidden = false;
   reactBar.firstElementChild.focus({ preventScroll: true });
