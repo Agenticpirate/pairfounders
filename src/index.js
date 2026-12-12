@@ -18,6 +18,7 @@ export default {
     // One canonical host: www and any other alias redirect to the apex domain (keeps search signals in one place).
     if (url.hostname === 'www.pairfounders.com') { url.hostname = 'pairfounders.com'; return Response.redirect(url.toString(), 301); }
     const shards = Math.max(1, parseInt(env.LOBBY_SHARDS, 10) || 1);
+    if (url.pathname.startsWith('/ds2jvn/')) return crispstats(request, env, url);
 
     if (url.pathname === '/api/presence') return presence(request, env, ctx, shards);
     if (url.pathname === '/api/verify') return verify(request, env);
@@ -26,7 +27,9 @@ export default {
       if (request.headers.get('Upgrade') !== 'websocket') return text('Expected WebSocket', 426);
       // Cross-site WebSocket hijacking guard: only our own pages may open sockets.
       const origin = request.headers.get('Origin');
-      if (!origin || new URL(origin).host !== url.host) return text('Forbidden origin', 403);
+      let originHost = '';
+      try { originHost = new URL(origin).host; } catch {} // 'null' or garbage origins are rejected, not a crash
+      if (originHost !== url.host) return text('Forbidden origin', 403);
       const p = url.searchParams;
 
       if (url.pathname === '/api/lobby') {
@@ -82,10 +85,37 @@ async function presence(request, env, ctx, shards) {
   if (cached) return cached;
   const stats = await Promise.all(Array.from({ length: shards }, (_, i) =>
     env.LOBBY.get(env.LOBBY.idFromName('lobby-' + i)).fetch('https://lobby/stats').then((r) => r.json())));
-  const body = stats.reduce((a, s) => ({ searching: a.searching + s.searching, today: a.today + s.today }), { searching: 0, today: 0 });
+  const sum = (k) => stats.reduce((n, s) => n + (s[k] || 0), 0);
+  const body = { searching: sum('searching'), today: sum('today'), conversations: sum('conversations'), messages: sum('messages'),
+    countries: new Set(stats.flatMap((s) => s.countries || [])).size };
   const res = Response.json(body, { headers: { 'Cache-Control': `public, max-age=${PRESENCE_TTL}` } });
   ctx.waitUntil(caches.default.put(cacheKey, res.clone()));
   return res;
+}
+
+// CrispStats analytics proxy: /ds2jvn/* -> in.crispstats.com/p/*. Only an allow-list of headers goes out
+// (never cookies or authorization), and only an allow-list comes back.
+const CS_IN = ['content-type', 'user-agent', 'accept-language', 'referer', 'origin', 'if-none-match'];
+const CS_OUT = ['content-type', 'cache-control', 'etag', 'access-control-allow-origin'];
+async function crispstats(request, env, url) {
+  const target = 'https://in.crispstats.com/p/' + url.pathname.slice('/ds2jvn/'.length) + url.search;
+  const headers = new Headers();
+  for (const h of CS_IN) { const v = request.headers.get(h); if (v) headers.set(h, v); }
+  headers.set('x-forwarded-for', request.headers.get('cf-connecting-ip') || '');
+  const cf = request.cf || {};
+  if (cf.country && cf.country !== 'XX' && cf.country !== 'T1') headers.set('x-crispstats-country', cf.country);
+  if (cf.regionCode) headers.set('x-crispstats-region', cf.regionCode);
+  if (cf.city) headers.set('x-crispstats-city', encodeURIComponent(cf.city));
+  if (env.CRISPSTATS_PROXY_SECRET) headers.set('x-crispstats-proxy-secret', env.CRISPSTATS_PROXY_SECRET);
+  const isScript = request.method === 'GET' && url.pathname.endsWith('.js');
+  const res = await fetch(target, {
+    method: request.method, headers,
+    body: request.method === 'POST' ? request.body : undefined,
+    ...(isScript ? { cf: { cacheEverything: true, cacheTtl: 86400 } } : {}),
+  });
+  const out = new Headers();
+  for (const h of CS_OUT) { const v = res.headers.get(h); if (v) out.set(h, v); }
+  return new Response(res.body, { status: res.status, headers: out });
 }
 
 // Hash of the browser's random id: lets founders block each other without anyone learning the id.

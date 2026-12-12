@@ -14,7 +14,14 @@ export class Lobby extends DurableObject {
   async fetch(request) {
     const url = new URL(request.url);
     if (url.pathname === '/stats') {
-      return Response.json({ searching: this.tickets('waiting').length, today: await this.today() });
+      const t = (await this.ctx.storage.get('totals')) || {};
+      return Response.json({ searching: this.tickets('waiting').length, today: await this.today(),
+        conversations: t.conversations || 0, messages: t.messages || 0, countries: t.countries || [] });
+    }
+    if (url.pathname === '/tally') { // a room reports its message count once, as it is deleted
+      const n = Number(await request.text());
+      if (Number.isInteger(n) && n > 0 && n <= 100_000) await this.addTotals({ messages: n });
+      return new Response(null, { status: 204 });
     }
     const p = url.searchParams;
     const [client, server] = Object.values(new WebSocketPair());
@@ -71,6 +78,15 @@ export class Lobby extends DurableObject {
       try { t.ws.close(1000, 'matched'); } catch {}
     }
     await this.bumpToday();
+    await this.addTotals({ conversations: 1, countries: [a.country, b.country] });
+  }
+
+  // All-time real totals: conversations, messages and the countries founders joined from (codes only).
+  async addTotals({ conversations = 0, messages = 0, countries = [] }) {
+    const t = (await this.ctx.storage.get('totals')) || { conversations: 0, messages: 0, countries: [] };
+    t.conversations += conversations; t.messages += messages;
+    for (const c of countries) if (/^[A-Z]{2}$/.test(c || '') && !t.countries.includes(c)) t.countries.push(c);
+    await this.ctx.storage.put('totals', t);
   }
 
   async today() {

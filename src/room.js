@@ -225,6 +225,11 @@ export class Room extends DurableObject {
   }
 
   async wipe() {
+    const sent = await this.ctx.storage.get('seq'); // only the count leaves the room, never content
+    if (sent > 0) {
+      try { await this.env.LOBBY.get(this.env.LOBBY.idFromName('lobby-0')).fetch('https://lobby/tally', { method: 'POST', body: String(sent) }); }
+      catch (err) { console.error('tally failed', String(err)); }
+    }
     await this.ctx.storage.deleteAlarm();
     await this.ctx.storage.deleteAll();
   }

@@ -2,7 +2,7 @@
   "name": "pairfounders",
   "main": "src/index.js",
   "compatibility_date": "2025-11-01",
-  "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/api/*", "/start", "/searching", "/chat", "/past-chats"] },
+  "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/api/*", "/ds2jvn/*", "/start", "/searching", "/chat", "/past-chats"] },
   "durable_objects": {
     "bindings": [
       { "name": "LOBBY", "class_name": "Lobby" },

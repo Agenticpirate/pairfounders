@@ -1,4 +1,4 @@
-import { INTENTS, INDUSTRIES, STAGES, REPORT_REASONS, CARD_FIELDS, SOCIALS, ICONS, REACTIONS, shownToday } from './options.js';
+import { INTENTS, INDUSTRIES, STAGES, REPORT_REASONS, CARD_FIELDS, SOCIALS, ICONS, REACTIONS } from './options.js';
 import { face } from './faces.js';
 
 const $ = (id) => document.getElementById(id);
@@ -82,15 +82,18 @@ function toast(text) {
   clearTimeout(toast.t); toast.t = setTimeout(() => { el.hidden = true; }, 3200);
 }
 
-// ---------- presence: homepage shows the daily display count (see shownToday), ticking while the page is open ----------
-let presenceTick;
+// ---------- presence: real all-time totals from the server (countries, conversations, messages) ----------
+const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 });
 async function loadPresence() {
   const el = $('presence'), label = el.lastElementChild;
-  let real = 0;
-  try { ({ today: real } = await (await fetch('/api/presence')).json()); } catch {}
-  el.classList.remove('quiet');
-  const show = () => { label.textContent = `${shownToday(Date.now(), real).toLocaleString('en-US')} conversations started today`; };
-  show(); clearInterval(presenceTick); presenceTick = setInterval(show, 4000);
+  let s = {};
+  try { s = await (await fetch('/api/presence')).json(); } catch {}
+  const part = (n, one, many) => (n > 0 ? `${compact.format(n)} ${n === 1 ? one : many}` : '');
+  const text = [part(s.countries, 'country', 'countries'), part(s.conversations, 'conversation', 'conversations'), part(s.messages, 'message', 'messages')]
+    .filter(Boolean).join(' · ');
+  // Real totals only once they're impressive; until then a true value line (no usage claims).
+  label.textContent = s.countries >= 10 && s.conversations >= 100 ? text : 'Now live · Early founders shape what’s next';
+  el.classList.remove('quiet'); // green: the site is live
 }
 
 // ---------- setup ----------
@@ -164,9 +167,8 @@ function chips(field, options) {
   more.update();
   box.append(more);
 }
-const CHIP_LIMIT = matchMedia('(max-width: 640px)').matches ? { intent: 4, industry: 4, stage: 3 } : { intent: 6, industry: 5, stage: 4 };
+const CHIP_LIMIT = matchMedia('(max-width: 640px)').matches ? { intent: 4, industry: 2, stage: 2 } : { intent: 6, industry: 5, stage: 4 };
 chips('intent', INTENTS); chips('industry', INDUSTRIES); chips('stage', STAGES);
-$('age').checked = !!store.get('adult');
 // Socials entered here are only kept on this device; they prefill the in-chat share.
 buildCardFields($('setup-socials'), ['name', ...SOCIALS]);
 $('setup-socials').addEventListener('input', () => saveCardFrom($('setup-socials')));
@@ -245,13 +247,17 @@ function startSearch(attempt = 0) {
   ws.onmessage = (e) => {
     const m = JSON.parse(e.data);
     if (m.t === 'waiting') {
+      // Small real counts read as "nobody's here" and make people leave, so only show the number once it's meaningful.
       const others = m.searching - 1;
-      $('search-status').textContent = others > 0
-        ? `${others} other founder${others === 1 ? '' : 's'} searching. Looking for a good fit…`
-        : 'You\'re the only founder searching right now.';
+      $('search-status').textContent = others >= 5
+        ? `${others} other founders searching. Looking for a good fit…`
+        : 'Looking for a founder who fits your goal…';
     } else if (m.t === 'matched') {
       lobby = null; searchStart = 0;
+      const opener = chosenOpener();
       openRoom({ room: m.room, key: m.key, since: 0 });
+      if (opener) { input.value = opener; input.style.height = 'auto'; input.style.height = input.scrollHeight + 'px'; input.focus(); }
+      announceMatch();
     }
   };
   ws.onclose = (e) => {
@@ -277,7 +283,50 @@ const TIPS = [
   'Use “Next founder” any time if it isn\'t a fit. No hard feelings.',
   'Share your socials only if the conversation clicks.',
 ];
+// ---------- while searching: a goal-based opener to send first, and an alert when matched in another tab ----------
+const OPENERS = {
+  any: ['What are you building right now, and what’s the hardest part this week?', 'What’s one thing you wish you’d known before starting?', 'What did you ship most recently? I’d love to hear how it went.'],
+  brainstorm: ['I’m exploring a few ideas. Want to swap one each and poke holes in them?', 'What problem have you personally hit that nobody solves well?'],
+  cofounder: ['What are you building, and what skills are you looking for in a co-founder?', 'What does your ideal co-founder split look like: who does what?'],
+  feedback: ['Can I share my product in one line and get your honest first reaction?', 'Would you trade feedback? I’ll look at yours too.'],
+  growth: ['What’s the one channel that actually brought you users so far?', 'How did you get your first 100 users?'],
+  collab: ['What are you working on? Maybe there’s a way our projects overlap.', 'Open to collaborating on something small this month?'],
+  fundraising: ['Are you raising now? I’m curious how the conversations are going.', 'Bootstrapping or raising? What made you choose?'],
+  struggles: ['Rough week here. How are you holding up with the founder grind?', 'What’s the hardest part of building alone for you?'],
+  tech: ['What’s your stack, and is there a choice you’d undo?', 'Stuck on anything technical right now? Happy to think it through.'],
+  customers: ['Who is your ideal customer? Maybe I am one, or know one.', 'How do you find people to talk to about your product?'],
+};
+let openerPick = 0, openerUsed = false;
+function showOpener() {
+  const list = OPENERS[prefs.intent] || OPENERS.any;
+  $('opener-text').textContent = `“${list[openerPick % list.length]}”`;
+  $('opener-use').textContent = openerUsed ? '✓ Ready to send' : 'Use this';
+  $('opener-use').setAttribute('aria-pressed', String(openerUsed));
+}
+$('opener-next').onclick = () => { openerPick++; openerUsed = false; showOpener(); };
+$('opener-use').onclick = () => { openerUsed = !openerUsed; showOpener(); };
+const chosenOpener = () => (openerUsed ? (OPENERS[prefs.intent] || OPENERS.any)[openerPick % (OPENERS[prefs.intent] || OPENERS.any).length] : '');
+
+const canNotify = 'Notification' in window;
+function showNotify() {
+  const b = $('notify');
+  b.hidden = !canNotify || Notification.permission === 'denied';
+  const on = canNotify && Notification.permission === 'granted';
+  b.disabled = on; b.lastElementChild.textContent = on ? 'We’ll notify you when matched' : 'Notify me when matched';
+}
+$('notify').onclick = async () => { await Notification.requestPermission(); showNotify(); };
+function announceMatch() {
+  if (!document.hidden) return;
+  document.title = '👋 Founder found! · PairFounders';
+  document.addEventListener('visibilitychange', () => { document.title = TITLES.chat; }, { once: true });
+  if (canNotify && Notification.permission === 'granted') {
+    const n = new Notification('Founder found', { body: 'Your chat is ready on PairFounders.', icon: '/icon-192.png', tag: 'pf-match' });
+    n.onclick = () => { window.focus(); n.close(); };
+  }
+}
+
 function searchPanel() {
+  openerPick = Math.floor(Math.random() * 3); openerUsed = false; showOpener(); showNotify();
   const chip = (k, v) => {
     const li = document.createElement('li'); const b = document.createElement('b'); const s = document.createElement('span');
     li.dataset.k = k; b.textContent = k; s.textContent = v; s.classList.toggle('any', v === 'Any'); li.append(b, s); return li;

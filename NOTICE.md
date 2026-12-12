@@ -21,7 +21,7 @@ Copyright © 2026 PairFounders. All rights reserved. These files are published s
 | `public/styles.css` | Visual design: layout, colour system, typography, motion |
 | `public/index.html`, `public/guidelines.html`, `public/privacy.html` | Page markup, structure and copy |
 | `public/faces.js` | Founder illustration system |
-| `public/*.svg`, `public/manifest.webmanifest` | Logos, icons, favicon, social image |
+| `public/*.svg`, `public/*.png`, `public/*.jpg`, `public/favicon.ico`, `public/manifest.webmanifest` | Logos, icons, favicons, social images |
 | `docs/` images | Screenshots |
 
 ## Name and logo
