@@ -15,6 +15,7 @@ const APP_ROUTES = new Set(['/searching', '/chat', '/past-chats']);
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (!url.pathname.startsWith('/api/') && !url.pathname.startsWith('/ds2jvn/')) reportAiCrawler(request, url, ctx);
     // One canonical host: www and any other alias redirect to the apex domain (keeps search signals in one place).
     if (url.hostname === 'www.pairfounders.com') { url.hostname = 'pairfounders.com'; return Response.redirect(url.toString(), 301); }
     const shards = Math.max(1, parseInt(env.LOBBY_SHARDS, 10) || 1);
@@ -91,6 +92,19 @@ async function presence(request, env, ctx, shards) {
   const res = Response.json(body, { headers: { 'Cache-Control': `public, max-age=${PRESENCE_TTL}` } });
   ctx.waitUntil(caches.default.put(cacheKey, res.clone()));
   return res;
+}
+
+// AI crawlers don't run JavaScript, so their visits are reported from here.
+const AI_CRAWLERS = /GPTBot|OAI-SearchBot|ChatGPT-User|ClaudeBot|Claude-SearchBot|Claude-User|PerplexityBot|Perplexity-User|Google-Extended|GoogleOther|Applebot-Extended|Amazonbot|Bytespider|CCBot|meta-externalagent|meta-externalfetcher|MistralAI-User|DuckAssistBot|cohere-ai|YouBot/i;
+function reportAiCrawler(request, url, ctx) {
+  const ua = request.headers.get('user-agent') || '';
+  if (!AI_CRAWLERS.test(ua)) return;
+  // Sends only the User-Agent and the path: no address, no query string, no cookies.
+  ctx.waitUntil(fetch('https://in.crispstats.com/bot', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ k: 'cs_pk_515ddfcbd8a1436280d40040', ua, path: url.pathname }),
+  }).then(() => undefined, () => undefined));
 }
 
 // CrispStats analytics proxy: /ds2jvn/* -> in.crispstats.com/p/*. Only an allow-list of headers goes out
