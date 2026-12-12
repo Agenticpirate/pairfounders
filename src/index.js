@@ -10,7 +10,7 @@ const PRESENCE_TTL = 15;
 const REPORT_RETENTION_MS = 90 * 864e5;
 const PASS_TTL_MS = 6 * 3600e3; // how long one human check lets a browser keep matching
 
-const APP_ROUTES = new Set(['/searching', '/chat', '/past-chats']);
+const APP_ROUTES = new Set(['/x', '/searching', '/chat', '/past-chats']);
 
 export default {
   async fetch(request, env, ctx) {
