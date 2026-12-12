@@ -77,6 +77,9 @@ const got = await b.next((m) => m.t === 'msg' && m.id === 'm1');
 assert.equal(echo.mine, true); assert.equal(got.mine, false); assert.equal(got.seq, 1);
 a.json({ t: 'msg', id: 'm1', text: 'Getting the first 100 customers?' }); // client retry of the same id
 assert.equal((await a.next((m) => m.t === 'msg' && m.id === 'm1')).seq, 1);
+b.json({ t: 'msg', id: 'mL', text: 'check spam.com' });
+await b.next((m) => m.t === 'error' && m.code === 'no_links' && m.id === 'mL');
+console.log('✓ links in chat refused');
 b.json({ t: 'msg', id: 'm2', text: 'Same here!' });
 assert.equal((await b.next((m) => m.id === 'm2')).seq, 2);
 console.log('✓ ordered delivery, ack, duplicate suppressed');

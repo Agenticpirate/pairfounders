@@ -65,13 +65,13 @@ export default {
     if (url.pathname.startsWith('/api/')) return text('Not found', 404);
     // App screens are one page: serve index.html at their own addresses (public/app.js PATHS). Anything else stays a real 404.
     if (url.pathname === '/start') return Response.redirect(new URL('/', url), 301); // the setup page moved into the chat
+    if (url.pathname.startsWith('/v/')) return versioned(request, env, url);
     if (APP_ROUTES.has(url.pathname)) {
-      const asset = await env.ASSETS.fetch(new Request(new URL('/', url), request));
-      const res = new Response(asset.body, asset); // copy so headers are mutable
+      const res = await page(request, env, new URL('/', url));
       res.headers.set('X-Robots-Tag', 'noindex'); // live app screens are not pages to index
       return res;
     }
-    return env.ASSETS.fetch(request);
+    return page(request, env, url);
   },
 
   async scheduled(_event, env) {
@@ -95,6 +95,33 @@ async function presence(request, env, ctx, shards) {
 }
 
 // AI crawlers don't run JavaScript, so their visits are reported from here.
+// Fast repeat visits: pages point their CSS/JS at /v/<deploy id>/..., which is cached for a year,
+// so a returning phone only downloads the small HTML. A new deploy changes the id, so nothing goes stale.
+const ASSET_FILE = /^\/v\/([\w-]{1,64})(\/[\w-]+\.(?:js|css))$/;
+const deployId = (env) => env.CF_VERSION_METADATA?.id || 'dev';
+
+async function versioned(request, env, url) {
+  const m = ASSET_FILE.exec(url.pathname);
+  if (!m) return text('Not found', 404);
+  const asset = await env.ASSETS.fetch(new Request(new URL(m[2], url), request));
+  const res = new Response(asset.body, asset);
+  // An old id (a page loaded before a deploy) still gets the file, just not cached for long.
+  if (asset.ok && m[1] === deployId(env)) res.headers.set('Cache-Control', 'public, max-age=31536000, immutable');
+  return res;
+}
+
+async function page(request, env, url) {
+  const h = new Headers(request.headers);
+  h.delete('if-none-match'); h.delete('if-modified-since'); // the page must carry the current deploy id, never a 304 of an older one
+  const asset = await env.ASSETS.fetch(new Request(url, { method: request.method, headers: h }));
+  if (!(asset.headers.get('content-type') || '').startsWith('text/html')) return new Response(asset.body, asset);
+  const v = '/v/' + deployId(env);
+  const local = (a) => ({ element(el) { const u = el.getAttribute(a); if (/^\/[\w-]+\.(?:js|css)$/.test(u)) el.setAttribute(a, v + u); } });
+  const out = new Response(new HTMLRewriter().on('link[href]', local('href')).on('script[src]', local('src')).transform(asset).body, asset);
+  out.headers.delete('etag');
+  return out;
+}
+
 const AI_CRAWLERS = /GPTBot|OAI-SearchBot|ChatGPT-User|ClaudeBot|Claude-SearchBot|Claude-User|PerplexityBot|Perplexity-User|Google-Extended|GoogleOther|Applebot-Extended|Amazonbot|Bytespider|CCBot|meta-externalagent|meta-externalfetcher|MistralAI-User|DuckAssistBot|cohere-ai|YouBot/i;
 function reportAiCrawler(request, url, ctx) {
   const ua = request.headers.get('user-agent') || '';

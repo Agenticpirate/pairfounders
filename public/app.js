@@ -1,4 +1,4 @@
-import { INTENTS, INDUSTRIES, STAGES, REPORT_REASONS, CARD_FIELDS, SOCIALS, ICONS, REACTIONS , UNLOCK, VOICE } from './options.js';
+import { INTENTS, INDUSTRIES, STAGES, REPORT_REASONS, CARD_FIELDS, SOCIALS, ICONS, REACTIONS , UNLOCK, VOICE, LINK } from './options.js';
 import { face } from './faces.js';
 import { sfx, soundOn, setSound } from './sfx.js';
 
@@ -35,7 +35,16 @@ const viewFor = (path) => Object.keys(PATHS).find((k) => PATHS[k] === (path.repl
 function show(name, how = 'push') {
   if (how !== 'none' && location.pathname !== PATHS[name]) history[how === 'replace' ? 'replaceState' : 'pushState'](null, '', PATHS[name]);
   document.title = TITLES[name];
-  for (const v of document.querySelectorAll('.view')) v.hidden = v.id !== 'v-' + name;
+  // Searching is the chat window in a waiting state, not a screen of its own: one tap lands you in the chat.
+  const id = name === 'search' ? 'chat' : name;
+  for (const v of document.querySelectorAll('.view')) v.hidden = v.id !== 'v-' + id;
+  $('v-chat').classList.toggle('searching', name === 'search');
+  $('input').disabled = name === 'search';
+  if (name === 'search') {
+    $('ended').hidden = true; $('composer').hidden = false; $('reply-to').hidden = true; $('typing').hidden = true;
+    $('peer-name').textContent = 'New chat'; $('peer-meta').textContent = 'Anonymous · founders only'; $('peer-flag').hidden = true;
+    setStatus('wait', 'Searching');
+  }
   if (name !== 'search') stopSearch();
   if (name === 'home') loadPresence();
   if (name === 'history') renderHistory();
@@ -215,11 +224,12 @@ $('prefs-btn').onclick = () => { $('d-prefs').returnValue = ''; $('d-prefs').sho
 $('d-prefs').onclose = () => {
   saveCardFrom($('setup-socials'));
   const v = $('d-prefs').returnValue; // while searching, any save re-queues with the new settings
-  if (v === 'next' || (v === 'save' && !$('v-search').hidden)) { leaveRoom(); startSearch(); }
+  if (v === 'next' || (v === 'save' && searching())) { leaveRoom(); startSearch(); }
 };
 
 // ---------- search ----------
 let lobby = null, searchStart = 0, searchTimer = 0;
+const searching = () => !$('v-chat').hidden && $('v-chat').classList.contains('searching');
 const avoidList = () => [...new Set([...store.get('blocked', []), ...store.get('recent', [])])].slice(-100);
 
 // ---------- human check (Cloudflare Turnstile) ----------
@@ -248,7 +258,7 @@ async function humanCheck(then) {
     if (!sitekey) return err('Verification is not set up on this server yet.');
     await loadTurnstile();
   } catch { return err('Could not load the check. Check your connection and try again.'); }
-  if ($('v-search').hidden) return; // cancelled while loading
+  if (!searching()) return; // cancelled while loading
   hideCheck(); $('ts').hidden = false;
   tsWidget = window.turnstile.render('#ts', {
     sitekey,
@@ -444,6 +454,7 @@ function onRoomEvent(c, m) {
     case 'voicedata': gotVoice(m); break;
     case 'error':
       if (m.code === 'voice_locked') { toast('Voice messages unlock once you\'ve both sent a few messages.'); if (m.id) failMsg(m.id); break; }
+      if (m.code === 'no_links') { toast('Links aren\'t allowed in chat.'); if (m.id) failMsg(m.id); break; }
       if (m.code === 'bad_voice') { toast('That voice message couldn\'t be sent.'); if (m.id) failMsg(m.id); break; }
       if (m.code === 'rate_limited' && m.id) { toast('Slow down a little.'); failMsg(m.id); }
       else if (m.code === 'too_many_offers') toast('You can offer a profile exchange 3 times per conversation.');
@@ -579,6 +590,7 @@ $('composer').onsubmit = (e) => {
   e.preventDefault();
   const text = input.value.trim();
   if (!text || !chat || chat.ended) return;
+  if (LINK.test(text)) return toast('Links aren\'t allowed in chat. Use Share socials to swap profiles.');
   const m = { id: crypto.randomUUID(), text, mine: true, re: replyTo };
   chat.pending.set(m.id, m);
   addMsg(m);

@@ -1,5 +1,5 @@
 import { DurableObject } from 'cloudflare:workers';
-import { REPORT_REASONS, CARD_FIELDS, REACTIONS, UNLOCK, VOICE } from '../public/options.js';
+import { REPORT_REASONS, CARD_FIELDS, REACTIONS, UNLOCK, VOICE, LINK } from '../public/options.js';
 
 const RECONNECT_WINDOW_MS = 60_000; // a seat offline longer than this ends the room
 const CHECK_MS = 15_000;
@@ -92,6 +92,7 @@ export class Room extends DurableObject {
         const text = typeof msg.text === 'string' ? msg.text.trim() : '';
         const id = typeof msg.id === 'string' && msg.id.length <= 64 ? msg.id : null;
         if (!id || !text || text.length > MAX_TEXT) return this.err(ws, 'bad_message', id);
+        if (LINK.test(text)) return this.err(ws, 'no_links', id);
         const dup = await st.get(`id:${key}:${id}`);
         if (dup) { // retry after reconnect: re-ack, don't re-deliver
           const m = await st.get('m:' + pad(dup));

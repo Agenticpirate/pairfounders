@@ -40,6 +40,9 @@
   ></script>
   <script src="/theme.js"></script>
   <script type="module" src="/app.js"></script>
+  <link rel="modulepreload" href="/options.js">
+  <link rel="modulepreload" href="/faces.js">
+  <link rel="modulepreload" href="/sfx.js">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -342,35 +345,6 @@
       </div>
     </section>
 
-    <!-- Searching -->
-    <section id="v-search" class="view" hidden>
-      <div class="search">
-        <div class="seek" aria-hidden="true">
-          <span class="seek-sweep"></span>
-          <span class="seek-ring r1"></span><span class="seek-ring r2"></span><span class="seek-ring r3"></span>
-          <span class="seek-ping"></span><span class="seek-ping p2"></span>
-          <span class="seek-faces" id="seek-faces"></span>
-          <span class="seek-core"><svg viewBox="0 0 24 24"><use href="#pair"/></svg></span>
-        </div>
-        <p class="search-timer" id="search-timer" hidden><span class="dot"></span><span id="search-elapsed">0:00</span></p>
-        <h1 class="h2" id="search-title">Finding a founder…</h1>
-        <p class="muted" id="search-status" aria-live="polite">Connecting…</p>
-        <div class="search-panel" id="search-panel" hidden>
-          <p class="search-label">Matching on</p>
-          <ul class="search-chips" id="search-chips"></ul>
-          <p class="search-tip"><span aria-hidden="true">✦</span><span id="search-tip"></span></p>
-        </div>
-        <div class="ts" id="ts" hidden></div>
-        <p class="muted small ts-consent">By continuing, you confirm you're 18+ and agree to the <a href="/guidelines" target="_blank">guidelines</a>.</p>
-        <p class="muted small" id="ts-error" role="alert" hidden></p>
-        <button class="search-notify" type="button" id="notify" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span>Notify me when matched</span></button>
-        <div class="search-actions">
-          <button class="ghost search-cancel" type="button" id="change-match">Change my match</button>
-          <button class="ghost search-cancel" type="button" id="cancel">Cancel</button>
-        </div>
-      </div>
-    </section>
-
     <!-- Chat -->
     <section id="v-chat" class="view chat" hidden>
       <div class="chat-card">
@@ -391,6 +365,31 @@
         <div class="log" id="log" role="log" aria-live="polite" aria-label="Conversation">
           <div class="starter" id="starter"></div>
           <p class="typing" id="typing" hidden><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="sr">Founder is typing</span></p>
+        </div>
+        <div class="search" id="waiting">
+          <div class="seek" aria-hidden="true">
+            <span class="seek-sweep"></span>
+            <span class="seek-ring r1"></span><span class="seek-ring r2"></span><span class="seek-ring r3"></span>
+            <span class="seek-ping"></span><span class="seek-ping p2"></span>
+            <span class="seek-faces" id="seek-faces"></span>
+            <span class="seek-core"><svg viewBox="0 0 24 24"><use href="#pair"/></svg></span>
+          </div>
+          <p class="search-timer" id="search-timer" hidden><span class="dot"></span><span id="search-elapsed">0:00</span></p>
+          <h2 class="h2" id="search-title">Finding a founder…</h2>
+          <p class="muted" id="search-status" aria-live="polite">Connecting…</p>
+          <div class="search-panel" id="search-panel" hidden>
+            <p class="search-label">Matching on</p>
+            <ul class="search-chips" id="search-chips"></ul>
+            <p class="search-tip"><span aria-hidden="true">✦</span><span id="search-tip"></span></p>
+          </div>
+          <div class="ts" id="ts" hidden></div>
+          <p class="muted small ts-consent">By continuing, you confirm you're 18+ and agree to the <a href="/guidelines" target="_blank">guidelines</a>.</p>
+          <p class="muted small" id="ts-error" role="alert" hidden></p>
+          <button class="search-notify" type="button" id="notify" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span>Notify me when matched</span></button>
+          <div class="search-actions">
+            <button class="ghost search-cancel" type="button" id="change-match">Change my match</button>
+            <button class="ghost search-cancel" type="button" id="cancel">Cancel</button>
+          </div>
         </div>
         <div class="ended" id="ended" hidden>
           <span class="ended-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></span>

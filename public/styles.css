@@ -1887,11 +1887,6 @@ dialog.prefs-dlg[open] { display: flex; }
 .prefs-dlg .step-n { display: none !important; } .prefs-dlg .setup .h3::before { content: none !important; display: none !important; } .prefs-dlg .setup .setup-side { border-radius: 0 !important; border-left: 0 !important; border-right: 0 !important; border-bottom: 0 !important; } .prefs-dlg .setup .row .cta { flex: 1 1 auto !important; width: auto !important; }
 
 /* ---------- search screen: a fixed app screen; nothing shifts as parts appear ---------- */
-html:has(#v-search:not([hidden])), body:has(#v-search:not([hidden])) { overflow: hidden; overscroll-behavior: none; }
-body:has(#v-search:not([hidden])) { position: fixed; inset: 0; height: 100dvh; min-height: 0; display: flex; flex-direction: column; }
-body:has(#v-search:not([hidden])) main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-#v-search { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
-#v-search::-webkit-scrollbar { display: none; }
 .search { min-height: 100%; box-sizing: border-box; justify-content: flex-start; padding: clamp(16px, 5vh, 56px) 20px max(24px, env(safe-area-inset-bottom)); }
 /* parts that appear later keep their space from the start */
 .search-timer[hidden], .search-panel[hidden] { display: revert; visibility: hidden; }
@@ -2148,3 +2143,17 @@ button, .chip { -webkit-user-select: none; user-select: none; }
 }
 @media (prefers-reduced-motion: reduce) { .nav-sheet { animation: none; } .menu-btn path { transition: none; } }
 :root:not([data-theme="dark"]) .nav-sheet { background: rgb(255 255 255 / .98); border-color: rgb(23 26 21 / .08); box-shadow: 0 24px 48px -18px rgb(23 26 21 / .25); }
+
+/* ---------- waiting inside the chat window (no separate search screen) ---------- */
+#waiting { display: none; }
+#v-chat.searching #waiting { display: flex; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; background: var(--sunken); padding: 16px var(--chat-x) 12px; justify-content: center; }
+#v-chat.searching #waiting::-webkit-scrollbar { display: none; }
+#v-chat.searching :is(.log, .ended, .reply-to, .actions, #snap) { display: none !important; }
+#v-chat.searching .composer { opacity: .45; pointer-events: none; }
+#v-chat.searching #peer-status .dot { animation: blink 1.2s ease-in-out infinite; }
+#v-chat.searching .seek { width: 150px; height: 150px; margin-bottom: 6px; }
+#v-chat.searching .seek-ring.r2 { inset: 20px; } #v-chat.searching :is(.seek-ring.r3, .seek-ping) { inset: 40px; }
+#v-chat.searching .seek-core { width: 52px; height: 52px; } #v-chat.searching .seek-core svg { width: 26px; height: 26px; }
+#v-chat.searching .search-panel { margin-top: 14px; }
+#v-chat.searching .search::before { display: none; }
+@media (max-width: 640px) { #v-chat.searching .seek { width: 130px; height: 130px; } #v-chat.searching .seek-faces i { width: 24px; height: 24px; margin: -12px; } }

@@ -58,3 +58,7 @@ export const REACTIONS = ['👍', '❤️', '😂', '😮', '🙏', '🔥'];
 export const UNLOCK = { total: 8, each: 3 };
 // Voice messages: 1-minute clips, a few per minute, capped size (≈24 kbps Opus fits well under this).
 export const VOICE = { maxSec: 60, perMin: 5, maxB64: 240_000, bars: 32 };
+
+// Links in chat text are refused (spam); socials go through the share card instead.
+// shortcut: common TLDs only, extend the list if spammers use others.
+export const LINK = /(https?:\/\/|www\.)\S|\b[a-z0-9-]+\.(com|net|org|io|ai|co|app|dev|me|ly|gg|xyz|in|us|uk|link|site|to|so|sh|tv|biz|info|live|store|shop|online|page|ru|cn|tk)\b/i;

@@ -51,3 +51,9 @@ test('label strips control and bidi characters, collapses spaces, caps length', 
   assert.equal(label('x'.repeat(80), 40).length, 40);
   assert.equal(label(null, 40), '');
 });
+
+test('chat link filter catches links, not ordinary text', async () => {
+  const { LINK } = await import('../public/options.js');
+  for (const s of ['see https://x.co/a', 'www.spam.biz', 'go to mysite.com now', 'DM me on t.me/foo', 'Buy.AI']) assert.ok(LINK.test(s), s);
+  for (const s of ['e.g. this', 'version 3.5 shipped', 'Hi. How are you?', 'end of sentence.Next', 'i.e. no']) assert.ok(!LINK.test(s), s);
+});

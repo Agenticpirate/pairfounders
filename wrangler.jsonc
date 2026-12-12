@@ -2,7 +2,7 @@
   "name": "pairfounders",
   "main": "src/index.js",
   "compatibility_date": "2025-11-01",
-  "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/", "/guidelines", "/privacy", "/llms.txt", "/llms-full.txt", "/api/*", "/ds2jvn/*", "/start", "/x", "/searching", "/chat", "/past-chats"] },
+  "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/", "/guidelines", "/privacy", "/llms.txt", "/llms-full.txt", "/api/*", "/ds2jvn/*", "/start", "/x", "/searching", "/chat", "/past-chats", "/v/*"] },
   "durable_objects": {
     "bindings": [
       { "name": "LOBBY", "class_name": "Lobby" },
@@ -21,5 +21,6 @@
   "workers_dev": true,
   "triggers": { "crons": ["17 3 * * *"] },
   "vars": { "LOBBY_SHARDS": "1", "TURNSTILE_SITEKEY": "0x4AAAAAAGrPYa4JPwBhw-77" }, // public key; the secret lives in `wrangler secret put TURNSTILE_SECRET`
+  "version_metadata": { "binding": "CF_VERSION_METADATA" }, // deploy id: versions asset URLs so they can be cached for a year
   "observability": { "enabled": true }
 }
