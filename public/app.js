@@ -370,7 +370,7 @@ function openRoom(session) {
   chat = { ...session, pending: new Map(), attempt: 0, ended: false };
   sessionStorage.setItem('pf:room', JSON.stringify({ room: chat.room, key: chat.key }));
   show('chat', 'replace'); // back from a chat goes to setup, not to the finished search
-  $('log').replaceChildren(starterEl());
+  $('typing').hidden = true; $('log').replaceChildren(starterEl(), $('typing'));
   $('ended').hidden = true; $('composer').hidden = false; $('actions').hidden = false;
   $('peer-meta').textContent = '';
   $('peer-name').textContent = 'Anonymous founder';
@@ -422,7 +422,7 @@ function onRoomEvent(c, m) {
     case 'msg': c.since = Math.max(c.since, m.seq); if (!m.mine) $('typing').hidden = true; addMsg(m); break;
     case 'peer': peerOnline(m.online); break;
     case 'react': { const el = document.querySelector(`.msg[data-seq="${Number(m.seq)}"]`); if (el) setReacts(el, m.r); break; }
-    case 'typing': $('typing').hidden = !m.on; clearTimeout(c.typingT); if (m.on) c.typingT = setTimeout(() => { $('typing').hidden = true; }, 6000); break;
+    case 'typing': { const log = $('log'), stick = log.scrollHeight - log.scrollTop - log.clientHeight < 80; $('typing').hidden = !m.on; if (stick) log.scrollTop = log.scrollHeight; } clearTimeout(c.typingT); if (m.on) c.typingT = setTimeout(() => { $('typing').hidden = true; }, 6000); break;
     case 'offer_sent': clearPrompts('.nudge-bar'); sys('Profile offer sent. It will be revealed only if they share too.'); break;
     case 'offer_received': offerReceived(); break;
     case 'shared': showCard(m.card, true); break;
@@ -561,7 +561,8 @@ const input = $('input');
 input.addEventListener('input', () => {
   input.style.height = 'auto'; input.style.height = input.scrollHeight + 'px';
   const now = Date.now();
-  if (now - (input.lastTyping || 0) > 2500) { input.lastTyping = now; send({ t: 'typing', on: true }); }
+  if (!input.value.trim()) { if (input.lastTyping) { input.lastTyping = 0; send({ t: 'typing', on: false }); } }
+  else if (now - (input.lastTyping || 0) > 2500) { input.lastTyping = now; send({ t: 'typing', on: true }); }
 });
 input.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('composer').requestSubmit(); }
