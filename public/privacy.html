@@ -27,19 +27,27 @@
 </head>
 <body>
   <header class="nav"><div class="nav-bar"><a class="brand" href="/"><img class="mark" src="/logo.svg" alt=""><span>PairFounders</span></a><nav class="nav-links" aria-label="Main"><a href="/#how">How it works</a><a href="/#goals">Goals</a><a href="/#faq">FAQ</a><a href="/past-chats">Past chats</a></nav><div class="nav-end"><a class="btn btn-primary nav-cta" href="/">Start chatting</a><details class="nav-menu"><summary class="icon-btn menu-btn" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M5 9h14"/><path class="l2" d="M5 15h14"/></svg></summary><div class="nav-sheet" role="menu"><a href="/#how">How it works</a><a href="/#goals">Goals</a><a href="/#faq">FAQ</a><a href="/past-chats">Past chats</a><a href="/guidelines">Guidelines</a><a href="/privacy" aria-current="page">Privacy</a></div></details></div></div></header>
-  <main><article class="doc">
-    <h1 class="h2">Privacy</h1>
-    <p>Draft for legal review. Short version: we keep as little as we can, set no tracking cookies and never sell your data.</p>
-    <h2>What we store</h2>
-    <ul>
+  <main><article class="doc tp tl">
+    <nav class="crumbs muted small" aria-label="Breadcrumb"><a href="/">PairFounders</a> / <span>Privacy</span></nav>
+    <header class="tg-hero">
+      <p class="tp-eyebrow"><span class="tp-dot" aria-hidden="true"></span>Privacy · plain English</p>
+      <h1 class="tp-title"><mark>Privacy</mark></h1>
+      <p class="tg-lead">Draft for legal review. Short version: we keep as little as we can, set no tracking cookies and never sell your data.</p>
+      <ul class="tg-stats" aria-label="At a glance"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>No tracking cookies</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Never sold</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Chats deleted when they end</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"/></svg>3 min read</li></ul>
+    </header>
+    <div class="tl-body">
+      <nav class="tl-toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#what-we-store">What we store</a></li><li><a href="#what-the-other-founder-sees">What the other founder sees</a></li><li><a href="#cookies">Cookies and similar storage</a></li><li><a href="#what-we-never-do">What we never do</a></li><li><a href="#your-controls-and-rights">Your controls and rights</a></li></ol></nav>
+      <div class="tl-content">
+    <h2 id="what-we-store"><span class="tl-n" aria-hidden="true">01</span>What we store</h2>
+    <ul class="tl-list">
       <li><b>In your browser:</b> a random id (so blocks work), your theme, your matching preferences, the socials you entered (to prefill sharing), a list of your past chats with any socials both of you agreed to exchange, and hashes of founders you blocked. None of this leaves your device unless you share it in a chat. Clear past chats any time from the Past chats page.</li>
       <li><b>During a conversation:</b> up to the last 200 messages, including any voice messages, held only so a dropped connection can catch up. Everything is deleted when the conversation ends, or about a minute after both founders leave.</li>
       <li><b>Reports:</b> the reason, an anonymous hash of each founder, and, only if you tick the box, the last 30 messages plus up to 3 voice messages from the reported founder, so audio abuse can be reviewed. Kept for 90 days, then deleted automatically.</li>
       <li><b>Site-wide totals:</b> we count conversations, messages and the countries founders join from, as anonymous totals shown on the home page. Only numbers and two-letter country codes are kept, never message content or anything that identifies you.</li>
     </ul>
-    <h2>What the other founder sees</h2>
+    <h2 id="what-the-other-founder-sees"><span class="tl-n" aria-hidden="true">02</span>What the other founder sees</h2>
     <p>The intent, industry and stage you picked, your messages, voice messages and reactions, and, if you entered them in match settings, your name and startup (or your website’s domain). Your country and its flag appear only after you have both exchanged a few messages. Your country comes from Cloudflare's network when you connect; we never see or store your IP address for this, and nothing more precise than the country is shown. Your socials are shown only when you choose to share them, either straight away or only once the other founder shares theirs. Once shown, we cannot remove them from their screen.</p>
-    <h2 id="cookies">Cookies and similar storage</h2>
+    <h2 id="cookies"><span class="tl-n" aria-hidden="true">03</span>Cookies and similar storage</h2>
     <p>PairFounders sets no cookies of its own, and no advertising or cross-site tracking cookies at all.</p>
     <div class="table-wrap"><table><thead><tr><th scope="col">What</th><th scope="col">Why</th><th scope="col">Consent</th></tr></thead><tbody>
       <tr><td>Browser storage (localStorage and sessionStorage, keys starting <code>pf:</code>)</td><td>Your random id for blocks, theme, sound, match settings, socials you entered, past chats, the current chat for reconnecting, and your privacy choice</td><td>Not needed: strictly necessary for features you ask for. Stays on your device.</td></tr>
@@ -47,22 +55,24 @@
       <tr><td>CrispStats analytics</td><td>Counts page views, referrers and page speed. Sets no cookies. Receives your approximate location (country, region, city) and IP address through our server, and does not tie them to a name or account.</td><td>Optional. See below.</td></tr>
     </tbody></table></div>
     <h3>When analytics runs</h3>
-    <ul>
+    <ul class="tl-list">
       <li><b>EU/EEA, UK, Switzerland, India, Brazil, Canada and everywhere outside the US:</b> only after you choose Accept. Until then, no analytics request is sent.</li>
       <li><b>United States:</b> on by default, and you can opt out at any time. We honour the Global Privacy Control (GPC) signal from your browser as an opt-out.</li>
       <li>Change your mind any time with <button type="button" class="foot-consent" data-consent>Cookie settings</button>, also at the bottom of every page. We ask again after 12 months.</li>
     </ul>
-    <h2>What we never do</h2>
-    <ul><li>Show your IP address, email or device to anyone.</li><li>Sell or share your personal information, as “sell” and “share” are defined in US state privacy laws such as the CCPA/CPRA. There is no advertising on PairFounders.</li><li>Send chat content to analytics or advertisers.</li><li>Claim end-to-end encryption. Chats are encrypted in transit (TLS) only.</li></ul>
-    <h2>Your controls and rights</h2>
+    <h2 id="what-we-never-do"><span class="tl-n" aria-hidden="true">04</span>What we never do</h2>
+    <ul class="tl-list tl-no"><li>Show your IP address, email or device to anyone.</li><li>Sell or share your personal information, as “sell” and “share” are defined in US state privacy laws such as the CCPA/CPRA. There is no advertising on PairFounders.</li><li>Send chat content to analytics or advertisers.</li><li>Claim end-to-end encryption. Chats are encrypted in transit (TLS) only.</li></ul>
+    <h2 id="your-controls-and-rights"><span class="tl-n" aria-hidden="true">05</span>Your controls and rights</h2>
     <p>Clear this site’s data in your browser to reset your id, preferences and privacy choice. There is no account to delete.</p>
-    <ul>
+    <ul class="tl-list tl-yes">
       <li><b>EU/EEA and UK (GDPR):</b> you can ask to access, correct or erase your data, to restrict or object to processing, and to withdraw consent at any time. You can also complain to your local data protection authority. Analytics runs on your consent; safety reports run on our legitimate interest in keeping the community safe.</li>
       <li><b>US states (CCPA/CPRA and similar laws):</b> you can ask to know, delete or correct your information, and to opt out of sale or sharing. We do neither, and we will not treat you differently for using these rights.</li>
       <li><b>India (DPDP Act), Brazil (LGPD) and elsewhere:</b> the same requests are open to you wherever you live.</li>
       <li>Because there are no accounts, we usually hold nothing that identifies you. Reports are tied only to anonymous hashes.</li>
     </ul>
-    <p class="muted small">Last updated 19 December 2026.</p>
+        <p class="muted small">Last updated 19 December 2026.</p>
+      </div>
+    </div>
   </article></main>
   <footer class="foot">
     <div class="foot-in">
