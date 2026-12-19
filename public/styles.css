@@ -2092,10 +2092,17 @@ button, .chip { -webkit-user-select: none; user-select: none; }
 
 /* ---------- header: lime hover pills on desktop, glass menu sheet on phones ---------- */
 .nav-bar { box-shadow: var(--shadow), inset 0 1px 0 rgb(255 255 255 / .05); }
-.nav-links { gap: 2px; }
-.nav-links a { padding: 7px 13px; border-radius: 999px; transition: color .15s, background .15s; }
-.nav-links a + a::before { left: -3px; }
-.nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--ink); background: color-mix(in srgb, var(--lime) 14%, transparent); }
+/* links: a fixed-height pill (short words like "FAQ" stay a capsule, not a blob), dots sit centred in the gap */
+.nav-links { gap: 14px; }
+.nav-links a { display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border-radius: 999px; line-height: 1; letter-spacing: -.005em;
+  border: 1px solid transparent; transition: color .2s, background .2s, border-color .2s, box-shadow .2s; }
+.nav-links a + a::before { left: -9px; width: 3px; height: 3px; margin-top: -1.5px; opacity: .55; }
+.nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--ink);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--lime) 13%, transparent), color-mix(in srgb, var(--lime) 6%, transparent));
+  border-color: color-mix(in srgb, var(--lime) 22%, transparent); box-shadow: inset 0 1px 0 rgb(255 255 255 / .06); }
+.nav-links a:focus-visible { outline: 2px solid color-mix(in srgb, var(--lime) 60%, transparent); outline-offset: 2px; }
+:root:not([data-theme="dark"]) .nav-links a:hover, :root:not([data-theme="dark"]) .nav-links a[aria-current="page"] {
+  background: color-mix(in srgb, var(--lime) 22%, var(--surface)); border-color: color-mix(in srgb, var(--lime-deep) 40%, transparent); box-shadow: none; }
 .icon-btn { cursor: pointer; transition: background .15s, border-color .15s, transform .15s; }
 .icon-btn:hover { border-color: color-mix(in srgb, var(--lime-deep) 45%, var(--line)); }
 .icon-btn:active { transform: scale(.94); }
@@ -2179,3 +2186,4 @@ body:has(#v-chat:not([hidden])) .consent { bottom: auto; top: 80px; } /* keep th
 /* live activity line under topic-page buttons (public/live.js) */
 .live-line { margin: -6px 0 18px; color: var(--lime-deep); font-weight: 600; }
 .guide-list li { margin-bottom: 14px; }
+:root:not([data-theme="dark"]) .nav-links a + a::before { opacity: .8; }
