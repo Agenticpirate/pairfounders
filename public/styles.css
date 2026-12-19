@@ -2449,3 +2449,13 @@ body:has(#v-chat:not([hidden])) .consent { bottom: auto; top: 80px; } /* keep th
   .tl-toc ol { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 560px) { .tl-grid, .tl-toc ol { grid-template-columns: 1fr; } .tl-list > li { font-size: 14px; } }
+/* about: compact maker card, one row (logo, text, link chips) */
+.ta-maker { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px 16px; padding: 14px 16px; border-radius: 16px; }
+.ta-logo { grid-row: auto; width: 40px; height: 40px; border-radius: 11px; }
+.ta-maker p { font-size: 14px; line-height: 1.5; }
+.ta-links { flex-wrap: nowrap; gap: 6px; margin: 0; }
+.ta-chip { height: 32px; padding: 0 12px 0 5px; gap: 7px; font-size: 13px; white-space: nowrap; }
+.ta-chip i { width: 22px; height: 22px; }
+.ta-chip i svg { width: 11px; height: 11px; }
+@media (max-width: 860px) { .ta-maker { grid-template-columns: auto minmax(0, 1fr); } .ta-links { grid-column: 1 / -1; flex-wrap: wrap; } }
+@media (max-width: 520px) { .ta-maker { grid-template-columns: auto minmax(0, 1fr); align-items: start; } }
