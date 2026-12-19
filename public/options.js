@@ -10,6 +10,7 @@ export const INTENTS = {
   struggles: 'Share founder struggles',
   tech: 'Exchange technical knowledge',
   customers: 'Find potential customers',
+  dating: 'Meet a founder to date', // 18+, opt-in: only ever paired with founders who chose it too (src/match.js canPair)
 };
 
 export const INDUSTRIES = {
@@ -27,7 +28,7 @@ export const STAGES = {
 export const REPORT_REASONS = {
   spam: 'Spam', harassment: 'Harassment', sexual: 'Sexual content', scam: 'Scam or fraud',
   impersonation: 'Impersonation', promotion: 'Unwanted promotion', threats: 'Threats',
-  doxxing: 'Sharing private information', other: 'Other inappropriate behavior',
+  doxxing: 'Sharing private information', romantic: 'Unwanted romantic approach', other: 'Other inappropriate behavior',
 };
 
 export const CARD_FIELDS = {

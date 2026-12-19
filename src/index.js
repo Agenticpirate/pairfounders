@@ -117,7 +117,9 @@ async function page(request, env, url) {
   if (!(asset.headers.get('content-type') || '').startsWith('text/html')) return new Response(asset.body, asset);
   const v = '/v/' + deployId(env);
   const local = (a) => ({ element(el) { const u = el.getAttribute(a); if (/^\/[\w-]+\.(?:js|css)$/.test(u)) el.setAttribute(a, v + u); } });
-  const out = new Response(new HTMLRewriter().on('link[href]', local('href')).on('script[src]', local('src')).transform(asset).body, asset);
+  const cc = request.cf?.country || ''; // read by public/consent.js: decides opt-in vs opt-out analytics by region
+  const out = new Response(new HTMLRewriter().on('html', { element(el) { el.setAttribute('data-cc', cc); } })
+    .on('link[href]', local('href')).on('script[src]', local('src')).transform(asset).body, asset);
   out.headers.delete('etag');
   return out;
 }

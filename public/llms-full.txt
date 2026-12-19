@@ -6,7 +6,7 @@
 - Anonymous one-to-one chat for founders, indie hackers, SaaS and AI builders, developers and designers.
 - Matching by goal, industry and stage; adjacent stages count as a partial match.
 - Free: matching and chat cost nothing. No card, no trial.
-- Not a dating site or a random chat app. Conversations are about building.
+- Not a random chat app. Conversations are about building; dating is allowed only in the opt-in, 18+ “Meet a founder to date” goal, which only pairs founders who both chose it.
 - Runs on Cloudflare Workers and Durable Objects.
 
 ## How it works
@@ -16,7 +16,7 @@
 4. Share socials when you choose: send yours now, or swap only if they share too.
 
 ## Goals you can match on
-Just have a conversation; Brainstorm startup ideas; Find a co-founder; Get product feedback; Growth & marketing; Find collaborators; Discuss fundraising; Share founder struggles; Exchange technical knowledge; Find potential customers.
+Just have a conversation; Brainstorm startup ideas; Find a co-founder; Get product feedback; Growth & marketing; Find collaborators; Discuss fundraising; Share founder struggles; Exchange technical knowledge; Find potential customers; Meet a founder to date (18+, opt-in, same-goal only).
 
 ## Privacy in short
 - No accounts. A random id in your browser makes blocking work.
@@ -27,6 +27,12 @@ Just have a conversation; Brainstorm startup ideas; Find a co-founder; Get produ
 ## Pages
 - [Home](https://pairfounders.com/): what PairFounders is, how it works, goals and FAQ
 - [Start chatting](https://pairfounders.com/): tap Start chatting to get paired; change your goal in the chat's match settings
+- [Get feedback on your SaaS](https://pairfounders.com/feedback): honest product, landing page and idea feedback from another founder, and other places to get it
+- [Find a co-founder](https://pairfounders.com/find-a-cofounder): how to find a co-founder (including a technical one) and how matching options compare
+- [Pitch deck feedback](https://pairfounders.com/pitch-deck-feedback): free pitch deck feedback from founders, with a slide checklist
+- [Fundraising](https://pairfounders.com/fundraising): talk pre-seed, angels and bootstrapping vs raising with founders
+- [Founder dating](https://pairfounders.com/founder-dating): opt-in, 18+ dating between founders who both choose it
+- [About](https://pairfounders.com/about): what PairFounders is and who builds it
 - [Community guidelines](https://pairfounders.com/guidelines): what to talk about and what is not allowed
 - [Privacy](https://pairfounders.com/privacy): what is stored and for how long
 - [Full text for LLMs](https://pairfounders.com/llms-full.txt)
@@ -60,7 +66,7 @@ PairFounders is a place for founders, and people who want to become one, to talk
 
 ✦Built for founder conversations
 
-This is not a dating site or a random chat app. Come here to discuss your product, your business, or anything else a founder deals with.
+This is not a random chat app. Come here to discuss your product, your business, or anything else a founder deals with. Dating is allowed only in the opt-in “Meet a founder to date” goal.
 
 ## Good reasons to start a chat
 
@@ -92,7 +98,7 @@ This is not a dating site or a random chat app. Come here to discuss your produc
 ## Not allowed
 
 - Spam, cold sales pitches, or repeated self-promotion.
-- Dating, flirting or romantic approaches, and asking for photos, age or other personal details. This is not a dating site.
+- Flirting or romantic approaches outside the “Meet a founder to date” goal, and asking anyone for photos, their age or other personal details.
 - Harassment, threats, hate, or sexual content.
 - Scams, phishing links, or impersonating someone.
 - Sharing someone else’s private information.

@@ -17,20 +17,14 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
   <link rel="stylesheet" href="/styles.css">
-  <script
-    defer
-    data-site="cs_pk_515ddfcbd8a1436280d40040"
-    data-domains="pairfounders.com"
-    data-api="/ds2jvn"
-    src="/ds2jvn/d.js"
-  ></script>
+  <script defer src="/consent.js"></script>
   <script src="/theme.js"></script>
 </head>
 <body>
   <header class="nav"><div class="nav-bar"><a class="brand" href="/"><img class="mark" src="/logo.svg" alt=""><span>PairFounders</span></a><nav class="nav-links" aria-label="Main"><a href="/#how">How it works</a><a href="/#goals">Goals</a><a href="/#faq">FAQ</a><a href="/past-chats">Past chats</a></nav><div class="nav-end"><a class="btn btn-primary nav-cta" href="/">Start chatting</a><details class="nav-menu"><summary class="icon-btn menu-btn" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M5 9h14"/><path class="l2" d="M5 15h14"/></svg></summary><div class="nav-sheet" role="menu"><a href="/#how">How it works</a><a href="/#goals">Goals</a><a href="/#faq">FAQ</a><a href="/past-chats">Past chats</a><a href="/guidelines">Guidelines</a><a href="/privacy" aria-current="page">Privacy</a></div></details></div></div></header>
   <main><article class="doc">
     <h1 class="h2">Privacy</h1>
-    <p>Draft for legal review. Short version: we keep as little as we can.</p>
+    <p>Draft for legal review. Short version: we keep as little as we can, set no tracking cookies and never sell your data.</p>
     <h2>What we store</h2>
     <ul>
       <li><b>In your browser:</b> a random id (so blocks work), your theme, your matching preferences, the socials you entered (to prefill sharing), a list of your past chats with any socials both of you agreed to exchange, and hashes of founders you blocked. None of this leaves your device unless you share it in a chat. Clear past chats any time from the Past chats page.</li>
@@ -40,12 +34,30 @@
     </ul>
     <h2>What the other founder sees</h2>
     <p>The intent, industry and stage you picked, your messages, voice messages and reactions, and, if you entered them in match settings, your name and startup (or your website’s domain). Your country and its flag appear only after you have both exchanged a few messages. Your country comes from Cloudflare's network when you connect; we never see or store your IP address for this, and nothing more precise than the country is shown. Your socials are shown only when you choose to share them, either straight away or only once the other founder shares theirs. Once shown, we cannot remove them from their screen.</p>
-    <h2>Analytics</h2>
-    <p>We use Cloudflare Web Analytics and CrispStats to count page views, referrers and page load speed. Neither sets cookies, tracks you across sites or sees chat content. CrispStats receives your approximate location (country, region and city) and your IP address through our server, to count visits; it does not tie them to a name or account.</p>
+    <h2 id="cookies">Cookies and similar storage</h2>
+    <p>PairFounders sets no cookies of its own, and no advertising or cross-site tracking cookies at all.</p>
+    <div class="table-wrap"><table><thead><tr><th scope="col">What</th><th scope="col">Why</th><th scope="col">Consent</th></tr></thead><tbody>
+      <tr><td>Browser storage (localStorage and sessionStorage, keys starting <code>pf:</code>)</td><td>Your random id for blocks, theme, sound, match settings, socials you entered, past chats, the current chat for reconnecting, and your privacy choice</td><td>Not needed: strictly necessary for features you ask for. Stays on your device.</td></tr>
+      <tr><td>Cloudflare Turnstile</td><td>A security check before your first match, to keep bots out. Cloudflare may set its own security cookies for this.</td><td>Not needed: strictly necessary for security.</td></tr>
+      <tr><td>CrispStats analytics</td><td>Counts page views, referrers and page speed. Sets no cookies. Receives your approximate location (country, region, city) and IP address through our server, and does not tie them to a name or account.</td><td>Optional. See below.</td></tr>
+    </tbody></table></div>
+    <h3>When analytics runs</h3>
+    <ul>
+      <li><b>EU/EEA, UK, Switzerland, India, Brazil, Canada and everywhere outside the US:</b> only after you choose Accept. Until then, no analytics request is sent.</li>
+      <li><b>United States:</b> on by default, and you can opt out at any time. We honour the Global Privacy Control (GPC) signal from your browser as an opt-out.</li>
+      <li>Change your mind any time with <button type="button" class="foot-consent" data-consent>Cookie settings</button>, also at the bottom of every page. We ask again after 12 months.</li>
+    </ul>
     <h2>What we never do</h2>
-    <ul><li>Show your IP address, email or device to anyone.</li><li>Sell data or send chat content to analytics or advertisers.</li><li>Claim end-to-end encryption. Chats are encrypted in transit (TLS) only.</li></ul>
-    <h2>Your controls</h2>
-    <p>Clear this site’s data in your browser to reset your id and preferences. There is no account to delete.</p>
+    <ul><li>Show your IP address, email or device to anyone.</li><li>Sell or share your personal information, as “sell” and “share” are defined in US state privacy laws such as the CCPA/CPRA. There is no advertising on PairFounders.</li><li>Send chat content to analytics or advertisers.</li><li>Claim end-to-end encryption. Chats are encrypted in transit (TLS) only.</li></ul>
+    <h2>Your controls and rights</h2>
+    <p>Clear this site’s data in your browser to reset your id, preferences and privacy choice. There is no account to delete.</p>
+    <ul>
+      <li><b>EU/EEA and UK (GDPR):</b> you can ask to access, correct or erase your data, to restrict or object to processing, and to withdraw consent at any time. You can also complain to your local data protection authority. Analytics runs on your consent; safety reports run on our legitimate interest in keeping the community safe.</li>
+      <li><b>US states (CCPA/CPRA and similar laws):</b> you can ask to know, delete or correct your information, and to opt out of sale or sharing. We do neither, and we will not treat you differently for using these rights.</li>
+      <li><b>India (DPDP Act), Brazil (LGPD) and elsewhere:</b> the same requests are open to you wherever you live.</li>
+      <li>Because there are no accounts, we usually hold nothing that identifies you. Reports are tied only to anonymous hashes.</li>
+    </ul>
+    <p class="muted small">Last updated 19 December 2026.</p>
   </article></main>
   <footer class="foot">
     <div class="foot-in">
@@ -55,10 +67,10 @@
       </div>
       <div class="foot-cols">
         <div><p class="foot-h">Product</p><a href="/#how">How it works</a><a href="/#goals">Goals</a><a href="/#faq">FAQ</a><a href="/past-chats">Past chats</a></div>
-        <div><p class="foot-h">Legal</p><a href="/guidelines">Guidelines</a><a href="/privacy" aria-current="page">Privacy</a></div>
+        <div><p class="foot-h">Talk about</p><a href="/feedback">Product feedback</a><a href="/find-a-cofounder">Find a co-founder</a><a href="/pitch-deck-feedback">Pitch deck feedback</a><a href="/fundraising">Fundraising</a><a href="/founder-dating">Founder dating</a></div><div><p class="foot-h">Company</p><a href="/about">About</a><a href="/guidelines">Guidelines</a><a href="/privacy" aria-current="page">Privacy</a></div>
       </div>
     </div>
-    <p class="foot-copy">© 2026 PairFounders</p>
+    <p class="foot-copy">© 2026 PairFounders<button type="button" class="foot-consent" data-consent>Cookie settings</button></p>
   </footer>
 </body>
 </html>

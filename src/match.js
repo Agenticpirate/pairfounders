@@ -7,6 +7,8 @@ const FULL_WAIT_MS = 30_000;
 export const WEIGHTS = { intent: 35, wait: 25, industry: 15, stage: 10 };
 
 export function canPair(a, b) {
+  // Dating is opt-in on both sides: never relaxed by waiting, never matched with 'any'.
+  if ((a.intent === 'dating') !== (b.intent === 'dating')) return false;
   return a.tag !== b.tag && !a.avoid.includes(b.tag) && !b.avoid.includes(a.tag);
 }
 

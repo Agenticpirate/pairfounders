@@ -39,6 +39,12 @@ test('mismatched intents wait at first, then relax', () => {
   assert.equal(threshold(60_000), 0);
 });
 
+test('dating only ever pairs with dating, even after long waits', () => {
+  const d = t('d', { intent: 'dating' });
+  for (const o of [t('a'), t('g', { intent: 'growth' })]) assert.deepEqual(pairUp([d, o], 10 * 60_000), []);
+  assert.equal(pairUp([d, t('e', { intent: 'dating' })], 0).length, 1);
+});
+
 test('industry and stage add to the score', () => {
   const base = score(t('a'), t('b'), 0);
   assert.ok(score(t('a', { industry: 'saas' }), t('b', { industry: 'saas' }), 0) > base);

@@ -21,13 +21,19 @@ const STARTERS = [
 let anon = store.get('anon');
 if (!anon) { anon = crypto.randomUUID(); store.set('anon', anon); }
 const prefs = store.get('prefs', { intent: 'any', industry: '', stage: '' });
+// Topic pages (/feedback, /find-a-cofounder…) link to /?goal=<intent> to start a chat with that goal picked.
+const goal = new URLSearchParams(location.search).get('goal');
+// Dating is 18+: ask once per browser before it can be picked (self-declared, like the rest of the site).
+const adultOk = () => store.get('adult') || (confirm('Meet a founder to date is for adults only.\n\nAre you 18 or older?') && (store.set('adult', true), true));
+const goalOk = Object.hasOwn(INTENTS, goal ?? '') && (goal !== 'dating' || adultOk());
+if (goalOk) { prefs.intent = goal; store.set('prefs', prefs); }
 const wsUrl = (path) => `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}${path}`;
 
 // ---------- views ----------
 // Each screen has its own address; the worker serves index.html for these paths (src/index.js APP_ROUTES).
 const PATHS = { home: '/', search: '/searching', chat: '/chat', history: '/past-chats' };
 const TITLES = {
-  home: 'PairFounders: Meet founders. Not strangers.',
+  home: 'Anonymous 1:1 Chat with Startup Founders, Free · PairFounders',
   search: 'Finding a founder… · PairFounders', chat: 'Chat with a founder · PairFounders', history: 'Past chats · PairFounders',
 };
 const viewFor = (path) => Object.keys(PATHS).find((k) => PATHS[k] === (path.replace(/\/+$/, '') || '/')) || 'home';
@@ -145,6 +151,7 @@ const CHIP_IC = {
   'intent.fundraising': 'M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3zM4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6',
   'intent.struggles': 'M12 20s-8-4.6-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.4 12 20 12 20z',
   'intent.tech': 'm8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16',
+  'intent.dating': 'M11 20s-7-4.2-7-9.5A4 4 0 0 1 11 8a4 4 0 0 1 7 2.5c0 1.2-.4 2.4-1 3.4M19 2.5v4M17 4.5h4',
   'intent.customers': 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01',
   'industry.saas': 'M12 3 3 8l9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8',
   'industry.ai': 'M10 3 8.5 8.5 3 10l5.5 1.5L10 17l1.5-5.5L17 10l-5.5-1.5zM18 14l-.8 2.2L15 17l2.2.8L18 20l.8-2.2L21 17l-2.2-.8z',
@@ -179,6 +186,7 @@ function chips(field, options) {
     b.setAttribute('role', 'radio');
     b.setAttribute('aria-checked', String(prefs[field] === value));
     b.onclick = () => {
+      if (field === 'intent' && value === 'dating' && prefs.intent !== 'dating' && !adultOk()) return;
       const on = prefs[field] !== value || field === 'intent';
       prefs[field] = on ? value : (field === 'intent' ? 'any' : '');
       for (const c of box.querySelectorAll('[role="radio"]')) c.setAttribute('aria-checked', 'false');
@@ -1408,6 +1416,8 @@ else {
   const v = viewFor(location.pathname);
   show(v === 'search' || v === 'chat' ? 'home' : v, 'replace');
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  if (goal !== null) history.replaceState(null, '', location.pathname + location.hash);
+  if (goalOk && v === 'home') startSearch();
 }
 // Back / forward buttons move between screens; leaving the chat screen this way ends the chat, like any other nav.
 addEventListener('popstate', () => {
