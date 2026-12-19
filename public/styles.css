@@ -2276,3 +2276,12 @@ body:has(#v-chat:not([hidden])) .consent { bottom: auto; top: 80px; } /* keep th
 @media (max-width: 520px) { .tp-steps { grid-template-columns: 1fr; } .tp-cta .btn { width: 100%; justify-content: center; } }
 @media (prefers-reduced-motion: reduce) { .tp-dot { animation: none; } .tp-steps li, .tp-feats li { transition: none; } }
 :root:not([data-theme="dark"]) :is(.tp-ic, .tp-av, .tp-trust svg) { color: var(--olive); }
+.tp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.tp-grid li { position: relative; padding: 20px; border-radius: 18px; background: var(--card-bg); box-shadow: var(--card-ring); transition: box-shadow .25s, transform .25s; }
+.tp-grid li:hover { box-shadow: var(--card-ring-hover); transform: translateY(-2px); }
+.tp-grid b { display: block; margin: 14px 0 6px; color: var(--ink); font: 700 16px/1.3 var(--display); letter-spacing: -.01em; }
+.tp-grid p { margin: 0; font-size: 14px; line-height: 1.5; }
+.tp-grid .tp-ic + p { margin-top: 14px; }
+.tp-lead { margin: -6px 0 18px; max-width: 70ch; }
+.tp-callout p + p { margin-top: 10px; }
+@media (prefers-reduced-motion: reduce) { .tp-grid li { transition: none; } }
