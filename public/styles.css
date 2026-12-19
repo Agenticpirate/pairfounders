@@ -2165,18 +2165,28 @@ button, .chip { -webkit-user-select: none; user-select: none; }
 .goals-more a { color: var(--ink); }
 
 /* ---------- cookie and privacy choices (public/consent.js) ---------- */
-.consent { position: fixed; z-index: 2147483000; isolation: isolate; left: 16px; bottom: 16px; width: min(420px, calc(100vw - 32px)); padding: 18px 18px 16px; border-radius: 18px; background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1px var(--line), 0 24px 60px -20px rgb(0 0 0 / .45); font-size: 13.5px; animation: consent-in .3s ease-out; }
-.consent-title { margin: 0 0 6px; font: 700 15px var(--display); }
-.consent-text { margin: 0; color: var(--muted); line-height: 1.5; }
-.consent-text a { color: var(--ink); }
-.consent-details { display: grid; gap: 10px; margin: 14px 0 0; }
-.consent-row { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; background: var(--sunken); color: var(--muted); line-height: 1.45; cursor: pointer; }
-.consent-row b { display: block; color: var(--ink); }
-.consent-row input { margin-top: 3px; accent-color: var(--lime-deep); width: 16px; height: 16px; flex: none; }
-.consent-actions { display: flex; gap: 8px; margin-top: 14px; }
-.consent-actions .btn { flex: 1; height: 38px; padding: 0 12px; font-size: 13.5px; }
+.consent { position: fixed; z-index: 2147483000; isolation: isolate; left: 16px; bottom: 16px; display: flex; align-items: center; gap: 12px; width: min(640px, calc(100vw - 32px)); padding: 10px 10px 10px 14px; border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); color: var(--ink);
+  box-shadow: 0 0 0 1px var(--line), 0 16px 40px -18px rgb(0 0 0 / .5); font-size: 13px; animation: consent-in .3s ease-out; }
+.consent-ic { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--lime-deep); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+:root:not([data-theme="dark"]) .consent-ic { stroke: var(--olive); }
+.consent-text { flex: 1; min-width: 0; margin: 0; color: var(--muted); line-height: 1.4; }
+.consent-text a { color: var(--ink); text-underline-offset: 2px; }
+.consent-actions { display: flex; align-items: center; gap: 6px; flex: none; }
+.consent-actions .btn { height: 32px; padding: 0 14px; border-radius: 9px; font-size: 13px; }
+.consent-link { padding: 0 8px; height: 32px; border: 0; background: none; color: var(--muted); font: inherit; font-weight: 500; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.consent-link:hover { color: var(--ink); }
+.consent-full { display: block; width: min(400px, calc(100vw - 32px)); padding: 16px; border-radius: 16px; }
+.consent-full .consent-title { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font: 700 14.5px var(--display); }
+.consent-full .consent-details { display: grid; gap: 8px; margin: 12px 0 0; }
+.consent-row { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 11px; background: var(--sunken); color: var(--muted); line-height: 1.45; font-size: 12.5px; cursor: pointer; }
+.consent-row b { display: block; color: var(--ink); font-size: 13px; }
+.consent-row input { margin-top: 2px; accent-color: var(--lime-deep); width: 16px; height: 16px; flex: none; }
+.consent-full .consent-actions { margin-top: 12px; }
+.consent-full .consent-actions .btn { flex: 1; }
 @keyframes consent-in { from { opacity: 0; transform: translateY(12px); } }
-@media (max-width: 640px) { .consent { left: 10px; right: 10px; bottom: max(10px, env(safe-area-inset-bottom)); width: auto; } }
+@media (max-width: 640px) { .consent { left: 10px; right: 10px; bottom: max(10px, env(safe-area-inset-bottom)); width: auto; flex-wrap: wrap; gap: 8px 10px; padding: 12px; }
+  .consent:not(.consent-full) .consent-actions { width: 100%; } .consent:not(.consent-full) .consent-actions .btn { flex: 1; } .consent-link { padding: 0 6px 0 0; } }
 @media (prefers-reduced-motion: reduce) { .consent { animation: none; } }
 body:has(#v-chat:not([hidden])) .consent { bottom: auto; top: 80px; } /* keep the composer free while chatting */
 .foot-copy { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }

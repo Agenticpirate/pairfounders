@@ -42,19 +42,25 @@ function show(details = false) {
   banner?.remove();
   const on = read()?.analytics ?? (!gpc && optOutRegion);
   banner = document.createElement('div');
-  banner.className = 'consent';
+  banner.className = details ? 'consent consent-full' : 'consent';
   banner.setAttribute('role', 'dialog');
   banner.setAttribute('aria-label', 'Cookie and privacy choices');
-  banner.innerHTML = `
-    <p class="consent-title">Your privacy choices</p>
-    <p class="consent-text">We set no advertising or tracking cookies and never sell your data. Your browser keeps what the site needs to work (theme, match settings, blocks, past chats). With your OK we also use cookieless, privacy-friendly analytics to count visits. <a href="/privacy#cookies">Privacy &amp; cookies</a></p>
-    <div class="consent-details" ${details ? '' : 'hidden'}>
+  const shield = '<svg class="consent-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6zM9 12l2 2 4-4"/></svg>';
+  banner.innerHTML = details ? `
+    <p class="consent-title">${shield}Privacy choices</p>
+    <p class="consent-text">No advertising or tracking cookies, and we never sell your data. <a href="/privacy#cookies">Privacy &amp; cookies</a></p>
+    <div class="consent-details">
       <label class="consent-row"><input type="checkbox" checked disabled> <span><b>Strictly necessary</b> Always on. Keeps the chat, your settings and blocks working. Stored only in your browser.</span></label>
       <label class="consent-row"><input type="checkbox" id="consent-analytics" ${on ? 'checked' : ''}> <span><b>Analytics</b> CrispStats counts page views, referrers and approximate location. No cookies, no cross-site tracking, no chat content.</span></label>
     </div>
     <div class="consent-actions">
+      <button type="button" class="btn btn-secondary" data-c="reject">Reject all</button>
+      <button type="button" class="btn btn-primary" data-c="save">Save choices</button>
+    </div>` : `
+    ${shield}<p class="consent-text">We use cookieless, privacy-friendly analytics to count visits. No ads, no tracking. <a href="/privacy#cookies">Learn more</a></p>
+    <div class="consent-actions">
+      <button type="button" class="consent-link" data-c="more">Settings</button>
       <button type="button" class="btn btn-secondary" data-c="reject">Reject</button>
-      <button type="button" class="btn btn-secondary" data-c="${details ? 'save' : 'more'}">${details ? 'Save choices' : 'Settings'}</button>
       <button type="button" class="btn btn-primary" data-c="accept">Accept</button>
     </div>`;
   banner.addEventListener('click', (e) => {
