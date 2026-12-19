@@ -14,7 +14,7 @@
   },
   "type": "module",
   "scripts": {
-    "dev": "wrangler d1 migrations apply DB --local && wrangler dev",
+    "dev": "wrangler d1 migrations apply DB --local && wrangler dev --var DEV:1",
     "deploy": "wrangler d1 migrations apply DB --remote && wrangler deploy && node scripts/indexnow.mjs",
     "test": "node --test test/*.test.js"
   },

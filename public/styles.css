@@ -2295,3 +2295,65 @@ body:has(#v-chat:not([hidden])) .consent { bottom: auto; top: 80px; } /* keep th
 .tp-lead { margin: -6px 0 18px; max-width: 70ch; }
 .tp-callout p + p { margin-top: 10px; }
 @media (prefers-reduced-motion: reduce) { .tp-grid li { transition: none; } }
+
+/* ---------- topic pages: brand marks and a tighter, more compact rhythm ---------- */
+.tp-brand { display: inline-flex; align-items: center; gap: 10px; }
+.tp .bm { width: 28px; height: 28px; flex: none; border-radius: 8px; display: block; }
+.tp .bm-pf { padding: 3px; background: var(--sunken); box-shadow: inset 0 0 0 1px var(--line); }
+.tp .bm-gen { display: grid; place-items: center; color: var(--lime-deep); background: color-mix(in srgb, var(--lime) 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lime) 26%, transparent); }
+:root:not([data-theme="dark"]) .tp .bm-gen { color: var(--olive); }
+.tp .bm-gen svg { width: 16px; height: 16px; }
+.tp-brands td:first-child { white-space: nowrap; }
+.tp-socials { display: inline-flex; gap: 6px; margin-top: 12px; }
+.tp-socials i { width: 26px; height: 26px; border-radius: 7px; display: grid; place-items: center; }
+.tp-socials svg { width: 13px; height: 13px; fill: currentColor; stroke: none; }
+.tp-socials .bm-x { background: #000; color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .14); }
+.tp-socials .bm-li { background: #0A66C2; color: #fff; }
+.tp-swap .tp-socials { margin: 0 8px 0 0; vertical-align: middle; gap: 4px; }
+.tp-swap .tp-socials i { width: 20px; height: 20px; border-radius: 5px; }
+.tp-swap .tp-socials svg { width: 10px; height: 10px; }
+.tp-swap { display: flex; align-items: center; }
+
+.doc.tp { padding-top: 20px; padding-bottom: 48px; }
+.tp-hero { margin-top: 10px; }
+.tp-title { font-size: clamp(32px, 4.8vw, 50px); }
+.tp .purpose-note { margin-top: 18px; }
+.tp-cta { margin-top: 20px; }
+.tp-sec { margin-top: clamp(36px, 6vw, 60px); }
+.tp-sec > h2, .tp-callout h2 { margin-bottom: 14px; font-size: clamp(21px, 2.6vw, 26px); }
+.tp-lead { margin: -4px 0 14px; }
+.tp-steps, .tp-feats, .tp-grid { gap: 12px; }
+.tp-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.tp-steps li, .tp-feats li, .tp-grid li { padding: 16px; border-radius: 16px; }
+.tp-steps li > b, .tp-feats li > b, .tp-grid li > b { margin: 12px 0 4px; font-size: 15px; }
+.tp-steps p b, .tp-grid p b { display: inline; margin: 0; font: inherit; font-weight: 700; color: var(--ink); }
+.tp-steps p, .tp-feats p, .tp-grid p { font-size: 13.5px; }
+.tp-grid .tp-ic + p, .tp-steps .tp-ic + p { margin-top: 12px; }
+.tp-ic { width: 34px; height: 34px; border-radius: 10px; }
+.tp-ic svg { width: 18px; height: 18px; }
+.tp-ic.big { width: 44px; height: 44px; border-radius: 13px; }
+.tp-callout { padding: clamp(18px, 3vw, 26px); gap: 16px; border-radius: 18px; }
+.tp-callout p { font-size: 15px; }
+.tp-table th { padding: 11px 16px; }
+.tp-table td { padding: 11px 16px; font-size: 14px; vertical-align: middle; }
+.tp-faq { gap: 8px; }
+.tp-faq summary { padding: 13px 16px; }
+.tp-final { margin-top: clamp(44px, 7vw, 72px); padding: clamp(26px, 5vw, 44px) 22px; border-radius: 22px; }
+.tp-final h2 { font-size: clamp(24px, 3.4vw, 32px); }
+.tp-related { margin: 28px 0 12px; }
+@media (max-width: 760px) { .tp-brands td:first-child { white-space: normal; } }
+/* feedback platforms table: one card per platform on phones */
+@media (max-width: 640px) {
+  .tp-brands { box-shadow: none; overflow: visible; border-radius: 0; }
+  .tp-brands table, .tp-brands tbody, .tp-brands tr, .tp-brands td { display: block; }
+  .tp-brands thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .tp-brands tbody { display: grid; gap: 10px; }
+  .tp-brands tr { padding: 14px; border-radius: 16px; background: var(--card-bg); box-shadow: var(--card-ring); }
+  .tp-brands td { padding: 0; border: 0; background: none !important; box-shadow: none !important; font-size: 13.5px; }
+  .tp-brands td:first-child { margin-bottom: 10px; }
+  .tp-brands td + td { display: grid; grid-template-columns: 78px 1fr; gap: 8px; margin-top: 6px; }
+  .tp-brands td:nth-child(2)::before { content: "Good for"; }
+  .tp-brands td:nth-child(3)::before { content: "Trade-off"; }
+  .tp-brands td + td::before { font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); opacity: .8; padding-top: 2px; }
+  .tp-brands .tp-us { box-shadow: 0 0 0 1px color-mix(in srgb, var(--lime-deep) 60%, transparent), var(--card-ring); }
+}

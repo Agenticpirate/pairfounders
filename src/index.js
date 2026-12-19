@@ -106,7 +106,8 @@ async function versioned(request, env, url) {
   const asset = await env.ASSETS.fetch(new Request(new URL(m[2], url), request));
   const res = new Response(asset.body, asset);
   // An old id (a page loaded before a deploy) still gets the file, just not cached for long.
-  if (asset.ok && m[1] === deployId(env)) res.headers.set('Cache-Control', 'public, max-age=31536000, immutable');
+  // Local dev (npm run dev sets DEV) keeps one deploy id across edits, so only cache for a year on the real site.
+  if (asset.ok && m[1] === deployId(env) && !env.DEV) res.headers.set('Cache-Control', 'public, max-age=31536000, immutable');
   return res;
 }
 
