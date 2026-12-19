@@ -2187,3 +2187,5 @@ body:has(#v-chat:not([hidden])) .consent { bottom: auto; top: 80px; } /* keep th
 .live-line { margin: -6px 0 18px; color: var(--lime-deep); font-weight: 600; }
 .guide-list li { margin-bottom: 14px; }
 :root:not([data-theme="dark"]) .nav-links a + a::before { opacity: .8; }
+.foot-by { color: var(--ink); text-decoration: none; font-weight: 600; }
+.foot-by:hover { color: var(--lime-deep); text-decoration: underline; text-underline-offset: 3px; }
