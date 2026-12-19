@@ -677,9 +677,9 @@ $('export').onclick = exportChat;
 // shortcut: draws only the last 40 messages so the canvas stays under browser size limits; add paging if users need longer chats.
 async function chatImage() {
   const dark = document.documentElement.dataset.theme === 'dark';
-  const C = dark
-    ? { bg: '#171A15', card: '#20231B', line: '#2E3329', ink: '#F7F7EF', muted: '#9CA092', peer: '#262A22', lime: '#D0F35A', limeInk: '#171A15' }
-    : { bg: '#F7F7EF', card: '#FFFFFF', line: '#E3E5DA', ink: '#20231B', muted: '#686C60', peer: '#F1F2EA', lime: '#D0F35A', limeInk: '#171A15' };
+  // Same colours as the page: read the brand tokens for the current theme.
+  const css = getComputedStyle(document.documentElement), v = (n) => css.getPropertyValue(n).trim();
+  const C = { bg: v('--bg'), card: v('--surface'), line: v('--line'), ink: v('--ink'), muted: v('--muted'), peer: v('--sunken'), lime: v('--lime'), limeInk: v('--on-lime') };
   const W = 640, P = 28, S = 2, bodyFont = '15px system-ui, -apple-system, "Segoe UI", sans-serif';
   const all = [...$('log').querySelectorAll('.msg')];
   const msgs = all.slice(-40).map((m) => ({ mine: m.dataset.from === 'me', ts: Number(m.dataset.ts), text: m.querySelector('.bubble .txt')?.textContent ?? '' }));
