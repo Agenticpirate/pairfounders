@@ -2459,3 +2459,15 @@ body:has(#v-chat:not([hidden])) .consent { bottom: auto; top: 80px; } /* keep th
 .ta-chip i svg { width: 11px; height: 11px; }
 @media (max-width: 860px) { .ta-maker { grid-template-columns: auto minmax(0, 1fr); } .ta-links { grid-column: 1 / -1; flex-wrap: wrap; } }
 @media (max-width: 520px) { .ta-maker { grid-template-columns: auto minmax(0, 1fr); align-items: start; } }
+/* Past chats: the list and its empty state are filled in by app.js; reserve the screen so the footer does not jump. */
+#v-history .history { min-height: calc(100svh - 140px); }
+/* Hero is above the fold: show it at first paint instead of waiting for app.js to reveal it (faster LCP, no blank screen). */
+.js .hero .reveal:not(.in) { opacity: 1; filter: none; transform: none; animation: hero-rise .6s cubic-bezier(.2, .8, .2, 1) both; }
+.js .hero .reveal:nth-of-type(2) { animation-delay: .04s; }
+.js .hero .lead.reveal { animation-delay: .08s; }
+.js .hero .hero-cta.reveal { animation-delay: .12s; }
+@keyframes hero-rise { from { transform: translateY(10px); filter: blur(4px); } }
+@media (prefers-reduced-motion: reduce) { .js .hero .reveal:not(.in) { animation: none; } }
+/* Comfortable tap targets for small text links (WCAG 2.2 target size): Related lists and the footer's cookie button. */
+.doc .related a { display: inline-block; padding: 7px 0; }
+.foot-consent { min-height: 32px; padding: 6px 0; }

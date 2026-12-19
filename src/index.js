@@ -67,7 +67,7 @@ export default {
     if (url.pathname === '/start') return Response.redirect(new URL('/', url), 301); // the setup page moved into the chat
     if (url.pathname.startsWith('/v/')) return versioned(request, env, url);
     if (APP_ROUTES.has(url.pathname)) {
-      const res = await page(request, env, new URL('/', url));
+      const res = await page(request, env, new URL('/', url), url.pathname === '/past-chats' ? 'history' : '');
       res.headers.set('X-Robots-Tag', 'noindex'); // live app screens are not pages to index
       return res;
     }
@@ -111,7 +111,7 @@ async function versioned(request, env, url) {
   return res;
 }
 
-async function page(request, env, url) {
+async function page(request, env, url, view = '') {
   const h = new Headers(request.headers);
   h.delete('if-none-match'); h.delete('if-modified-since'); // the page must carry the current deploy id, never a 304 of an older one
   const asset = await env.ASSETS.fetch(new Request(url, { method: request.method, headers: h }));
@@ -120,7 +120,11 @@ async function page(request, env, url) {
   const local = (a) => ({ element(el) { const u = el.getAttribute(a); if (/^\/[\w-]+\.(?:js|css)$/.test(u)) el.setAttribute(a, v + u); } });
   const cc = request.cf?.country || ''; // read by public/consent.js: decides opt-in vs opt-out analytics by region
   const out = new Response(new HTMLRewriter().on('html', { element(el) { el.setAttribute('data-cc', cc); } })
-    .on('link[href]', local('href')).on('script[src]', local('src')).transform(asset).body, asset);
+    .on('link[href]', local('href')).on('script[src]', local('src'))
+    // Paint the right screen first (app.js would switch it after load and shift the layout).
+    .on('#v-home', { element(el) { if (view) el.setAttribute('hidden', ''); } })
+    .on('#v-' + (view || 'none'), { element(el) { el.removeAttribute('hidden'); } })
+    .transform(asset).body, asset);
   out.headers.delete('etag');
   return out;
 }
