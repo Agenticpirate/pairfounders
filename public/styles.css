@@ -2175,3 +2175,7 @@ body:has(#v-chat:not([hidden])) .consent { bottom: auto; top: 80px; } /* keep th
 .foot-copy { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .foot-consent { padding: 0; border: 0; background: none; color: var(--muted); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .foot-consent:hover { color: var(--ink); }
+
+/* live activity line under topic-page buttons (public/live.js) */
+.live-line { margin: -6px 0 18px; color: var(--lime-deep); font-weight: 600; }
+.guide-list li { margin-bottom: 14px; }

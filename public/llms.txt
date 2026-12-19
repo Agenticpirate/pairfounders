@@ -32,6 +32,9 @@ Just have a conversation; Brainstorm startup ideas; Find a co-founder; Get produ
 - [Pitch deck feedback](https://pairfounders.com/pitch-deck-feedback): free pitch deck feedback from founders, with a slide checklist
 - [Fundraising](https://pairfounders.com/fundraising): talk pre-seed, angels and bootstrapping vs raising with founders
 - [Founder dating](https://pairfounders.com/founder-dating): opt-in, 18+ dating between founders who both choose it
+- [Guides](https://pairfounders.com/guides): practical guides for founders
+- [How to find a technical co-founder](https://pairfounders.com/guides/technical-cofounder): where to look and how to test the fit
+- [Founder loneliness](https://pairfounders.com/guides/founder-loneliness): where to find people who get it
 - [About](https://pairfounders.com/about): what PairFounders is and who builds it
 - [Community guidelines](https://pairfounders.com/guidelines): what to talk about and what is not allowed
 - [Privacy](https://pairfounders.com/privacy): what is stored and for how long

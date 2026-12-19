@@ -2,7 +2,7 @@
   "name": "pairfounders",
   "main": "src/index.js",
   "compatibility_date": "2025-11-01",
-  "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/", "/guidelines", "/privacy", "/about", "/feedback", "/find-a-cofounder", "/pitch-deck-feedback", "/fundraising", "/founder-dating", "/llms.txt", "/llms-full.txt", "/api/*", "/ds2jvn/*", "/start", "/x", "/searching", "/chat", "/past-chats", "/v/*"] },
+  "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/", "/guidelines", "/privacy", "/about", "/feedback", "/find-a-cofounder", "/pitch-deck-feedback", "/fundraising", "/founder-dating", "/guides", "/guides/*", "/llms.txt", "/llms-full.txt", "/api/*", "/ds2jvn/*", "/start", "/x", "/searching", "/chat", "/past-chats", "/v/*"] },
   "durable_objects": {
     "bindings": [
       { "name": "LOBBY", "class_name": "Lobby" },
