@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PairFounders · Launch reel 01 · Identity</title>
+<link rel="stylesheet" href="reel.css">
+<style>
+  .hook { font-size: 230px; display: flex; gap: .26em; }
+  .hook span { display: inline-block; }
+  .hook .w2 { color: var(--lime); }
+  .prob { display: flex; flex-direction: column; gap: 26px; font-size: 118px; font-weight: 750; letter-spacing: -.045em; }
+  .prob div { position: relative; width: max-content; }
+  .prob s { position: absolute; left: -12px; right: -12px; top: 54%; height: 12px; border-radius: 6px; background: var(--lime); transform-origin: left; text-decoration: none; }
+  .prob-cap { position: absolute; top: 790px; font-size: 26px; color: color-mix(in srgb, var(--ink) 60%, transparent); }
+  .ring { position: absolute; left: 50%; top: 50%; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--lime) 60%, transparent); }
+  .bigc { position: absolute; left: 50%; top: 50%; width: 1060px; height: 1060px; margin: -530px; }
+  .bigc circle { fill: none; stroke: color-mix(in srgb, #F4F5EF 22%, transparent); stroke-width: 2; }
+  .mark { width: 300px; height: 300px; }
+  .mark svg { width: 100%; height: 100%; filter: drop-shadow(0 0 60px rgb(208 243 90 / .45)); }
+  .word { position: absolute; top: 640px; font-size: 128px; font-weight: 800; letter-spacing: -.05em; clip-path: inset(0 100% 0 0); }
+  .flash { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, var(--lime), transparent 60%); mix-blend-mode: screen; }
+  .promise { display: flex; flex-direction: column; align-items: center; gap: 18px; font-size: 168px; }
+  .promise .hlw { position: relative; display: inline-block; }
+  .promise .hlbg { position: absolute; inset: -.02em -.12em -.06em; border-radius: 22px; background: var(--lime); transform-origin: left; rotate: -2deg; box-shadow: 0 30px 90px -30px rgb(208 243 90 / .7); }
+  .promise .hlt { position: relative; color: var(--char); font-style: italic; padding: 0 .06em; }
+  .swoosh { position: absolute; top: 760px; width: 620px; height: 40px; }
+  .swoosh path { fill: none; stroke: var(--lime); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 700; }
+  .sub { position: absolute; top: 830px; font-size: 34px; color: color-mix(in srgb, var(--ink) 70%, transparent); letter-spacing: -.01em; }
+  .orbit { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+  .orbit .av { position: absolute; margin: -60px; }
+  .check { position: absolute; z-index: 10; left: 50%; top: 50%; width: 110px; height: 110px; margin: -55px; border-radius: 50%; background: var(--lime); display: grid; place-items: center; box-shadow: 0 0 0 10px #0E100D, 0 0 80px rgb(208 243 90 / .7); }
+  .check svg { width: 54px; height: 54px; fill: none; stroke: #171A15; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+  .m-cap { position: absolute; top: 850px; text-align: center; font-size: 46px; font-weight: 700; letter-spacing: -.03em; }
+  .m-cap small { display: block; margin-top: 12px; font: 600 22px var(--mono); letter-spacing: .14em; color: color-mix(in srgb, var(--ink) 55%, transparent); }
+  .how-t { position: absolute; top: 200px; font-size: 72px; font-weight: 800; letter-spacing: -.045em; }
+  .how-t em { font-style: normal; color: var(--lime); }
+  .cards { position: absolute; top: 360px; display: flex; gap: 40px; }
+  .card { position: relative; width: 500px; height: 440px; padding: 40px; border-radius: 32px; background: linear-gradient(180deg, #1C2019, #151813); border: 2px solid #2B2F27; overflow: hidden; }
+  .card.on { border-color: var(--lime); box-shadow: 0 0 0 6px rgb(208 243 90 / .12), 0 40px 80px -40px rgb(208 243 90 / .45); }
+  .card .n { font: 700 24px var(--mono); color: var(--lime); letter-spacing: .1em; }
+  .card h3 { margin: 14px 0 0; font-size: 52px; font-weight: 800; letter-spacing: -.04em; }
+  .card .viz { position: absolute; left: 40px; right: 40px; bottom: 40px; height: 200px; display: flex; flex-wrap: wrap; gap: 14px; align-content: flex-end; }
+  .chip { padding: 14px 22px; border-radius: 999px; border: 2px solid #34392F; font-size: 24px; font-weight: 600; color: #DADDD2; }
+  .chip.sel { background: var(--lime); color: #171A15; border-color: var(--lime); }
+  .mini { position: relative; width: 200px; height: 200px; margin: 0 auto; }
+  .mini i { position: absolute; inset: 0; border-radius: 50%; border: 2px dashed #3A3F34; }
+  .mini i:nth-child(2) { inset: 36px; } .mini i:nth-child(3) { inset: 72px; background: var(--lime); border: 0; box-shadow: 0 0 40px rgb(208 243 90 / .6); }
+  .mini .sw { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0 72%, rgb(208 243 90 / .55) 100%); }
+  .bub { padding: 16px 22px; border-radius: 26px; font-size: 26px; max-width: 360px; }
+  .bub.them { background: #262A22; border: 2px solid #343A2F; border-bottom-left-radius: 8px; }
+  .bub.me { margin-left: auto; background: var(--lime); color: #171A15; font-weight: 600; border-bottom-right-radius: 8px; }
+  .cta-logo { position: absolute; top: 190px; display: flex; align-items: center; gap: 26px; font-size: 76px; font-weight: 800; letter-spacing: -.045em; }
+  .cta-logo .m { width: 120px; height: 120px; } .cta-logo .m svg { width: 100%; height: 100%; }
+  .cta-h { position: absolute; top: 380px; font-size: 104px; font-weight: 800; letter-spacing: -.05em; text-align: center; line-height: 1.02; }
+  .btn { position: absolute; top: 640px; display: flex; align-items: center; gap: 22px; padding: 34px 64px; border-radius: 999px; background: var(--lime); color: #171A15; font-size: 50px; font-weight: 800; letter-spacing: -.02em; box-shadow: 0 30px 80px -24px rgb(208 243 90 / .75), inset 0 2px 0 rgb(255 255 255 / .45); }
+  .ripple { position: absolute; top: 640px; width: 560px; height: 140px; border-radius: 999px; border: 3px solid var(--lime); }
+  .url { position: absolute; top: 820px; font: 700 44px var(--mono); letter-spacing: .06em; }
+  .trust { position: absolute; top: 905px; display: flex; gap: 40px; font-size: 28px; color: color-mix(in srgb, var(--ink) 65%, transparent); }
+  .trust b { color: var(--lime); margin-right: 10px; }
+  .cursor { position: absolute; left: 0; top: 0; width: 56px; height: 56px; z-index: 40; filter: drop-shadow(0 6px 10px rgb(0 0 0 / .5)); }
+  .black { position: absolute; inset: 0; background: #000; z-index: 60; pointer-events: none; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="glow" id="glow"></div>
+  <div class="grid" id="grid"></div>
+  <svg class="bigc" id="bigc" viewBox="0 0 1060 1060"><circle cx="530" cy="530" r="520" pathLength="1000" stroke-dasharray="1000"/></svg>
+</div>
+<script type="module">
+import { FPS, BEAT, clamp, prog, lerp, ease, env, enter, leave, S, $, $$, h, logo, faceSvg, hud } from './lib.js';
+const DURATION = 30;
+const stage = $('#stage');
+const L = (html) => { const el = h(`<div class="layer">${html}</div>`); stage.append(el); return el; };
+const darkLogo = await logo('dark');
+const CHECK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const CURSOR = '<svg class="cursor" viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L9.6 19z" fill="#fff" stroke="#171A15" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+
+// 01 hook
+const hook = L(`<div class="hook mega"><span class="w1">Building</span><span class="w2">alone?</span></div>`);
+const [w1, w2] = $$('.hook span', hook);
+// 02 problem
+const prob = L(`<div class="prob"><div>Cold DMs.<s></s></div><div>Dead forums.<s></s></div><div>Networking events.<s></s></div></div><div class="prob-cap mono">There had to be a better way</div>`);
+const probRows = $$('.prob > div', prob), strikes = $$('.prob s', prob), probCap = $('.prob-cap', prob);
+// 03 identity
+const ident = L(`<i class="ring r1"></i><i class="ring r2"></i><i class="ring r3"></i><div class="mark">${darkLogo}</div><div class="word">PairFounders</div><div class="flash"></div>`);
+const rings = $$('.ring', ident), mark = $('.mark', ident), word = $('.word', ident), flash = $('.flash', ident);
+// 04 promise
+const prom = L(`<div class="promise mega"><div class="p1">Meet founders.</div><div class="hlw"><i class="hlbg"></i><span class="hlt">Not strangers.</span></div></div>
+  <svg class="swoosh" viewBox="0 0 620 40"><path d="M10 28 C 160 8, 420 6, 610 22"/></svg><div class="sub">One-to-one conversations with founders who get it.</div>`);
+const p1 = $('.p1', prom), hlbg = $('.hlbg', prom), hlt = $('.hlt', prom), sw = $('.swoosh path', prom), sub = $('.sub', prom);
+// 05 match
+const PEOPLE = [[3,'f','🇺🇸'],[11,'m','🇮🇳'],[7,'f','🇩🇪'],[19,'m','🇧🇷'],[23,'f','🇯🇵'],[31,'m','🇬🇧'],[37,'f','🇳🇬'],[41,'m','🇫🇷'],[47,'f','🇨🇦'],[53,'m','🇸🇬'],[59,'f','🇲🇽'],[61,'m','🇦🇺']];
+const match = L(`<div class="orbit">${PEOPLE.map(([s, k, f]) => `<div class="av">${faceSvg(s, k)}<span class="flag">${f}</span></div>`).join('')}</div>
+  <div class="check">${CHECK}</div><i class="ring mr"></i>
+  <div class="m-cap">Matched by goal, industry and stage.<small>🇮🇳 INDIA ⟷ 🇩🇪 GERMANY</small></div>`);
+const avs = $$('.orbit .av', match), check = $('.check', match), mcap = $('.m-cap', match), mring = $('.mr', match);
+const A = 2, B = 1; // the pair that gets matched: 🇩🇪 and 🇮🇳
+// 06 how
+const how = L(`<div class="how-t">Three steps. <em>Under 20 seconds.</em></div><div class="cards">
+  <div class="card"><div class="n">01</div><h3>Pick a goal</h3><div class="viz"><span class="chip">Co-founder</span><span class="chip sel">Product feedback</span><span class="chip">Fundraising</span><span class="chip">Growth</span></div></div>
+  <div class="card"><div class="n">02</div><h3>Get paired</h3><div class="viz"><div class="mini"><i></i><i></i><i></i><div class="sw"></div></div></div></div>
+  <div class="card"><div class="n">03</div><h3>Talk</h3><div class="viz" style="flex-direction:column;align-items:stretch;flex-wrap:nowrap"><div class="bub them">What are you building?</div><div class="bub me">A pricing tool for indie SaaS 🚀</div></div></div>
+</div>`);
+const howT = $('.how-t', how), cards = $$('.card', how), miniSw = $('.mini .sw', how), selChip = $('.chip.sel', how), bubs = $$('.bub', how);
+// 07 cta
+const cta = L(`<div class="cta-logo"><div class="m">${darkLogo}</div>PairFounders</div>
+  <div class="cta-h">Meet founders.<br><span class="hl">Not strangers.</span></div>
+  <i class="ripple"></i><div class="btn">Start chatting <span>→</span></div>
+  <div class="url">pairfounders.com</div>
+  <div class="trust"><span><b>⚡</b>Free</span><span><b>🔒</b>No sign-up</span><span><b>✓</b>Anonymous until you choose</span></div>${CURSOR}`);
+const ctaLogo = $('.cta-logo', cta), ctaH = $('.cta-h', cta), btn = $('.btn', cta), ripple = $('.ripple', cta), url = $('.url', cta), trust = $('.trust', cta), cursor = $('.cursor', cta);
+const black = h('<div class="black"></div>'); stage.append(black);
+const H = hud(document.body, { reel: 'LAUNCH REEL — 2026', duration: DURATION });
+
+const SECTIONS = [[0, '01 — HOOK'], [3, '02 — PROBLEM'], [7, '03 — IDENTITY'], [10, '04 — PROMISE'], [14, '05 — MATCH'], [19, '06 — HOW IT WORKS'], [25, '07 — LIVE NOW']];
+function render(t) {
+  H(t, SECTIONS.filter(([s]) => t >= s).pop()[1]);
+  // ambient: glow breathes on the beat after the drop
+  const beatP = (t % BEAT) / BEAT, kick = t > 8 && t < 29 ? Math.exp(-beatP * 6) : 0;
+  S($('#glow'), { o: 0.55 + 0.45 * kick * 0.6 + (t > 8 ? 0.2 : 0), s: 1 + 0.03 * kick });
+  S($('#grid'), { o: clamp(t / 1.2) * 0.9 });
+  const bigc = $('#bigc'); bigc.querySelector('circle').style.strokeDashoffset = String(1000 * (1 - ease.inOut(prog(t, 0.2, 2.6))));
+  S(bigc, { o: 1 - prog(t, 13.4, 14) * 0.6, s: 1 + 0.015 * kick, r: t * 2 });
+
+  // 01 hook 0–3
+  S(hook, { o: t < 3.05 ? 1 : 0 }, leave(t, 3.0, 0.3));
+  S(w1, enter(t, 0.45, 0.4, 'slam')); S(w2, enter(t, 1.0, 0.4, 'slam'), { r: lerp(-4, 0, ease.out(prog(t, 1, 1.5))) });
+
+  // 02 problem 3–7
+  S(prob, { o: t >= 2.95 && t < 7.05 ? 1 : 0 }, leave(t, 7.0, 0.4, 'left'));
+  probRows.forEach((r, i) => { const a = 3.0 + i * 0.5; S(r, enter(t, a, 0.45), { o: lerp(1, 0.38, prog(t, 4.75 + i * 0.25, 5.0 + i * 0.25)) }); });
+  strikes.forEach((s, i) => { s.style.transform = `scaleX(${ease.out(prog(t, 4.75 + i * 0.25, 5.05 + i * 0.25)).toFixed(4)})`; });
+  S(probCap, enter(t, 5.75, 0.5));
+
+  // 03 identity 7–10 (riser 6–8, impact at 8)
+  S(ident, { o: t >= 7 && t < 10.05 ? 1 : 0 }, leave(t, 10.0, 0.35));
+  rings.forEach((r, i) => {
+    const a = 7.2 + i * 0.25, p = ease.out(prog(t, a, a + 0.9)), ping = prog(t, 8, 9.6);
+    const size = lerp(0, 380 + i * 170, p) + ping * (120 + i * 60);
+    r.style.width = r.style.height = size + 'px'; r.style.margin = (-size / 2) + 'px';
+    r.style.opacity = (clamp(p * 2) * (1 - ping * 0.7) * (0.9 - i * 0.2)).toFixed(3);
+  });
+  const mp = prog(t, 7.6, 8.15);
+  S(mark, { o: clamp(mp * 3), s: ease.back(mp) * (1 + 0.04 * kick), r: lerp(-18, 0, ease.out(mp)), y: lerp(0, -90, ease.inOut(prog(t, 8.4, 9.0))) });
+  word.style.clipPath = `inset(0 ${(100 * (1 - ease.out(prog(t, 8.55, 9.2)))).toFixed(2)}% 0 0)`;
+  S(word, { o: 1, y: lerp(30, 0, ease.out(prog(t, 8.55, 9.2))) });
+  S(flash, { o: t >= 8 ? Math.exp(-(t - 8) * 5) * 0.55 : 0 });
+
+  // 04 promise 10–14
+  S(prom, { o: t >= 10 && t < 14.05 ? 1 : 0 }, leave(t, 14.0, 0.35, 'up'));
+  S(p1, enter(t, 10.0, 0.45, 'slam'));
+  hlbg.style.transform = `scaleX(${ease.out5(prog(t, 10.75, 11.1)).toFixed(4)})`;
+  S(hlt, enter(t, 10.95, 0.4, 'slam'));
+  sw.style.strokeDashoffset = String(700 * (1 - ease.inOut(prog(t, 11.5, 12.0))));
+  S(sub, enter(t, 12.25, 0.5));
+
+  // 05 match 14–19
+  S(match, { o: t >= 14 && t < 19.05 ? 1 : 0 }, leave(t, 19.0, 0.35));
+  const pairP = ease.inOut(prog(t, 15.9, 16.6));
+  avs.forEach((a, i) => {
+    const ang = (i / avs.length) * Math.PI * 2 + (t - 14) * 0.18, R = 400;
+    let x = Math.cos(ang) * R * 1.35, y = Math.sin(ang) * R * 0.9;
+    const pop = prog(t, 14.05 + i * 0.07, 14.4 + i * 0.07);
+    let s = ease.back(pop), o = clamp(pop * 3);
+    if (i === A || i === B) {
+      const tx = i === A ? 150 : -150; x = lerp(x, tx, pairP); y = lerp(y, -40, pairP); s *= lerp(1, 2.0, pairP);
+    } else o *= lerp(1, 0.22, pairP);
+    S(a, { x, y, s, o });
+    a.style.zIndex = i === A || i === B ? 5 : 1;
+  });
+  const cp = prog(t, 16.6, 16.95);
+  S(check, { o: clamp(cp * 4), s: ease.back(cp), y: -40 });
+  const mr = prog(t, 16.6, 17.8); const ms = 200 + mr * 700;
+  mring.style.width = mring.style.height = ms + 'px'; mring.style.margin = (-ms / 2) + 'px'; mring.style.top = 'calc(50% - 40px)';
+  mring.style.opacity = (mr > 0 ? (1 - mr) * 0.9 : 0).toFixed(3);
+  S(mcap, enter(t, 17.0, 0.5));
+
+  // 06 how 19–25
+  S(how, { o: t >= 19 && t < 25.05 ? 1 : 0 }, leave(t, 25.0, 0.35));
+  S(howT, enter(t, 19.0, 0.45, 'slam'));
+  const active = t < 21.5 ? 0 : t < 23.5 ? 1 : 2;
+  cards.forEach((c, i) => {
+    S(c, enter(t, 19.35 + i * 0.15, 0.5), { y: c.classList.contains('on') ? -14 : 0, s: i === active && t >= 19.5 ? 1.02 : 0.98, o: i === active || t < 19.5 ? 1 : 0.55 });
+    c.classList.toggle('on', i === active && t >= 19.5);
+  });
+  selChip.classList.toggle('sel', t >= 20.3);
+  S(selChip, { s: t >= 20.3 ? lerp(0.9, 1, ease.back(prog(t, 20.3, 20.55))) : 1 });
+  miniSw.style.transform = `rotate(${((t - 19) * 220) % 360}deg)`;
+  bubs.forEach((b, i) => S(b, enter(t, 23.8 + i * 0.55, 0.4, 'pop')));
+
+  // 07 cta 25–30
+  S(cta, { o: t >= 25 ? 1 : 0 });
+  S(ctaLogo, enter(t, 25.0, 0.5, 'slam'));
+  S(ctaH, enter(t, 25.4, 0.5, 'slam'));
+  const press = t >= 27.3 ? 1 - 0.06 * Math.sin(Math.PI * prog(t, 27.3, 27.55)) : 1;
+  S(btn, enter(t, 26.0, 0.5, 'pop'), { s: press });
+  const rp = prog(t, 27.35, 28.2);
+  S(ripple, { o: rp > 0 && rp < 1 ? (1 - rp) : 0, s: 1 + rp * 0.35 });
+  S(url, enter(t, 27.6, 0.5)); S(trust, enter(t, 28.0, 0.5));
+  const cp2 = ease.inOut(prog(t, 26.3, 27.2));
+  S(cursor, { o: clamp(prog(t, 26.2, 26.4) * 1) * (1 - prog(t, 28.3, 28.6)), x: lerp(1500, 1090, cp2), y: lerp(1000, 700, cp2), s: t >= 27.3 && t < 27.5 ? 0.88 : 1 });
+  S(black, { o: prog(t, 29.4, 30) });
+}
+const CUES = [
+  { t: 0.45, k: 'impact', v: 0.5 }, { t: 1.0, k: 'impact', v: 0.7 },
+  { t: 2.9, k: 'whoosh' }, { t: 3.0, k: 'tick' }, { t: 3.5, k: 'tick' }, { t: 4.0, k: 'tick' },
+  { t: 4.75, k: 'swipe' }, { t: 5.0, k: 'swipe' }, { t: 5.25, k: 'swipe' },
+  { t: 6.0, k: 'riser', d: 2.0 }, { t: 8.0, k: 'impact', v: 1.0 }, { t: 8.55, k: 'shimmer' },
+  { t: 9.85, k: 'whoosh' }, { t: 10.0, k: 'impact', v: 0.6 }, { t: 10.95, k: 'impact', v: 0.7 }, { t: 11.5, k: 'swipe' },
+  { t: 13.85, k: 'whoosh' }, ...[0, 1, 2, 3, 4, 5].map((i) => ({ t: 14.1 + i * 0.14, k: 'pop', v: 0.5 })), { t: 15.9, k: 'whoosh', v: 0.6 }, { t: 16.6, k: 'impact', v: 0.9 }, { t: 16.62, k: 'chime' },
+  { t: 18.85, k: 'whoosh' }, { t: 19.0, k: 'impact', v: 0.5 }, { t: 19.5, k: 'tick' }, { t: 20.3, k: 'click' }, { t: 21.5, k: 'tick' }, { t: 23.5, k: 'tick' }, { t: 23.8, k: 'pop' }, { t: 24.35, k: 'pop' },
+  { t: 24.85, k: 'whoosh' }, { t: 25.0, k: 'impact', v: 0.8 }, { t: 26.0, k: 'pop', v: 0.7 }, { t: 27.3, k: 'click', v: 1 }, { t: 27.32, k: 'chime' },
+];
+window.REEL = { DURATION, FPS, CUES, render, music: { drumsFrom: 8, drumsTo: 29.4, hatsFrom: 3, padFrom: 0 } };
+render(0);
+window.ready = true;
+</script>
+</body>
+</html>

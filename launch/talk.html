@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PairFounders · Launch reel 03 · Talk (voiceover cut)</title>
+<link rel="stylesheet" href="reel.css">
+<style>
+  body { --bg: #050605; --ink: #F4F5EF; --dim: #8A8E80; --serif: "New York", ui-serif, "Iowan Old Style", Georgia, serif; }
+  .glow { opacity: .55; }
+  .sans { font-weight: 800; letter-spacing: -.055em; line-height: .98; }
+  .ser { font-family: var(--serif); font-style: italic; font-weight: 500; letter-spacing: -.035em; color: color-mix(in srgb, var(--ink) 92%, transparent); }
+  .lime { color: var(--lime); }
+  .w { display: inline-block; }
+  .tag { font: 700 20px var(--mono); letter-spacing: .22em; color: var(--lime); }
+  /* 1 */
+  .s1 { text-align: center; } .s1 .a { font-size: 150px; } .s1 .b { font-size: 156px; margin-top: 16px; }
+  /* 2 connections */
+  .net { position: absolute; inset: 0; }
+  .net svg.lines { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+  .net line { stroke: rgb(244 245 239 / .14); stroke-width: 1.5; stroke-dasharray: 4 7; }
+  .net path.main { fill: none; stroke: var(--lime); stroke-width: 4; filter: drop-shadow(0 0 10px rgb(208 243 90 / .8)); }
+  .node { position: absolute; width: 74px; height: 74px; margin: -37px; }
+  .node .av { width: 74px; height: 74px; box-shadow: 0 0 0 2px rgb(244 245 239 / .25); }
+  .node .flag { font-size: 22px; right: -6px; bottom: -4px; }
+  .node.big { width: 170px; height: 170px; margin: -85px; }
+  .node.big .av { width: 170px; height: 170px; box-shadow: 0 0 0 5px var(--lime), 0 0 70px rgb(208 243 90 / .45); }
+  .node.big .flag { font-size: 44px; }
+  .node .lab { position: absolute; top: 196px; left: 50%; translate: -50% 0; white-space: nowrap; font: 700 18px var(--mono); letter-spacing: .16em; color: var(--dim); }
+  .node .lab b { color: var(--ink); }
+  .pulse { position: absolute; width: 22px; height: 22px; margin: -11px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 24px 6px rgb(208 243 90 / .8); }
+  .s2t { position: absolute; top: 720px; text-align: center; } .s2t .a { font-size: 104px; } .s2t .b { font-size: 96px; margin-top: 6px; }
+  /* 3 */
+  .s3t { position: absolute; top: 250px; font-size: 150px; text-align: center; }
+  .go { position: absolute; top: 540px; display: flex; align-items: center; gap: 24px; padding: 44px 92px; border-radius: 999px; background: var(--lime2); color: var(--char); font-size: 72px; font-weight: 800; letter-spacing: -.035em; box-shadow: 0 40px 120px -40px rgb(198 244 50 / .9), inset 0 3px 0 rgb(255 255 255 / .45); }
+  .go .ok { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 999px; background: #101210; color: var(--ink); box-shadow: inset 0 0 0 3px var(--lime); }
+  .go .ok span { display: flex; align-items: center; gap: 20px; }
+  .go .ok b { width: 22px; height: 22px; border-radius: 50%; background: #4ADE80; box-shadow: 0 0 20px #4ADE80; }
+  .ring3 { position: absolute; left: 50%; top: 622px; border-radius: 50%; border: 3px solid var(--lime); }
+  .s3sub { position: absolute; top: 780px; font: 700 24px var(--mono); letter-spacing: .2em; color: var(--dim); }
+  .s3sub b { color: var(--lime); }
+  /* 4 chat hero */
+  .card { position: absolute; left: 470px; top: 112px; width: 980px; height: 870px; border-radius: 44px; background: #161914; border: 2px solid #2C3027; box-shadow: 0 0 0 1px rgb(208 243 90 / .1), 0 0 120px -20px rgb(208 243 90 / .28), 0 70px 140px -50px #000; overflow: hidden; display: flex; flex-direction: column; }
+  .ch { display: flex; align-items: center; gap: 22px; padding: 28px 36px; border-bottom: 2px solid #262A22; background: #1A1D17; }
+  .ch .av { width: 80px; height: 80px; box-shadow: 0 0 0 3px var(--lime); }
+  .ch .flag { font-size: 26px; }
+  .ch h4 { margin: 0; font-size: 34px; letter-spacing: -.02em; } .ch p { margin: 4px 0 0; font-size: 22px; color: #9A9E90; }
+  .ch .on { margin-left: auto; padding: 11px 22px; border-radius: 999px; background: #21251D; border: 2px solid #333829; font-size: 21px; font-weight: 700; }
+  .ch .on b { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #4ADE80; margin-right: 10px; vertical-align: 1px; box-shadow: 0 0 10px #4ADE80; }
+  .log { position: relative; flex: 1; background: #111310; overflow: hidden; }
+  .opn { position: absolute; left: 50%; top: 30px; translate: -50% 0; display: flex; align-items: center; gap: 14px; padding: 12px 14px 12px 22px; border-radius: 999px; background: #1A1D17; border: 2px solid #2E3328; font-size: 21px; color: #A3A797; white-space: nowrap; }
+  .opn b { color: var(--ink); } .opn span { padding: 9px 18px; border-radius: 999px; background: rgb(208 243 90 / .14); border: 2px solid rgb(208 243 90 / .45); color: var(--ink); font-weight: 600; }
+  .msgs { position: absolute; left: 32px; right: 32px; bottom: 28px; display: flex; flex-direction: column; gap: 16px; }
+  .m { max-width: 660px; display: flex; flex-direction: column; align-items: flex-start; }
+  .m.me { align-self: flex-end; align-items: flex-end; }
+  .m .b { position: relative; padding: 17px 25px; border-radius: 30px; font-size: 29px; line-height: 1.32; background: #21251D; border: 2px solid #30352A; }
+  .m.me .b { background: linear-gradient(180deg, #D6F76A, #C6F432); color: var(--char); border-color: transparent; }
+  .m .q { margin: 0 10px 6px 0; padding: 9px 16px; border-radius: 20px; background: #1C2018; border: 2px solid #383E2E; border-left: 5px solid var(--lime); font-size: 20px; color: #B4B8A8; }
+  .react { position: absolute; left: -16px; bottom: -22px; padding: 3px 9px; border-radius: 999px; background: #2A2E24; border: 2px solid #161914; font-size: 24px; }
+  .typing { align-self: flex-start; position: relative; display: flex; gap: 9px; padding: 21px 25px; border-radius: 30px; background: #21251D; border: 2px solid #30352A; margin-left: 6px; }
+  .typing::after { content: ""; position: absolute; left: -8px; bottom: -8px; width: 12px; height: 12px; border-radius: 50%; background: #21251D; border: 2px solid #30352A; }
+  .typing i { width: 13px; height: 13px; border-radius: 50%; background: #A3A797; }
+  .cmp { padding: 18px 28px 24px; border-top: 2px solid #262A22; background: #1A1D17; }
+  .rep { display: flex; gap: 12px; margin-bottom: 12px; padding: 10px 16px; border-radius: 16px; background: #21251D; border-left: 5px solid var(--lime); font-size: 20px; color: #A3A797; }
+  .rep b { color: var(--ink); }
+  .rw { display: flex; gap: 14px; }
+  .in { flex: 1; padding: 19px 24px; border-radius: 20px; border: 2px solid rgb(208 243 90 / .4); background: #111310; font-size: 25px; color: var(--ink); white-space: nowrap; overflow: hidden; }
+  .in.ph { color: #6F7366; }
+  .snd { width: 72px; height: 72px; border-radius: 20px; background: var(--lime2); color: var(--char); display: grid; place-items: center; font-size: 32px; font-weight: 800; }
+  .co { position: absolute; width: 330px; }
+  .co.cl { left: 96px; text-align: right; } .co.cr { right: 96px; }
+  .co h5 { margin: 12px 0 8px; font-size: 44px; font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+  .co p { margin: 0; font-size: 23px; color: var(--dim); }
+  .co .ln { position: absolute; top: 12px; width: 44px; height: 2px; background: var(--lime); box-shadow: 0 0 10px var(--lime); }
+  .co.cl .ln { right: -64px; } .co.cr .ln { left: -64px; }
+  /* 5 */
+  .big3 { position: absolute; left: 150px; top: 160px; display: flex; flex-direction: column; gap: 4px; font-size: 168px; }
+  .big3 div:nth-child(3) { color: var(--lime); }
+  .doubt { position: absolute; left: 150px; top: 760px; font-size: 92px; }
+  .fl { position: absolute; padding: 22px 32px; border-radius: 36px; font-size: 33px; font-weight: 600; white-space: nowrap; box-shadow: 0 30px 60px -30px #000; }
+  .fl.fi { background: #1C1F19; border: 2px solid #31362B; border-bottom-left-radius: 10px; } .fl.fd { background: var(--lime2); color: var(--char); border-bottom-right-radius: 10px; }
+  /* 6 */
+  .s6t { position: absolute; top: 170px; text-align: center; } .s6t .a { font-size: 116px; } .s6t .b { font-size: 108px; margin-top: 6px; }
+  .fc { position: absolute; top: 500px; left: 660px; width: 600px; padding: 34px 38px; border-radius: 40px; background: #1A1D17; border: 2px solid #2E3328; box-shadow: 0 50px 100px -40px #000; display: flex; align-items: center; gap: 26px; }
+  .fc .av { width: 118px; height: 118px; flex: none; }
+  .fc h4 { margin: 0; font-size: 36px; letter-spacing: -.02em; } .fc p { margin: 6px 0 0; font-size: 24px; color: #9A9E90; }
+  .fc .st { position: absolute; right: 30px; top: 30px; font: 700 17px var(--mono); letter-spacing: .14em; color: #4ADE80; }
+  .nx { position: absolute; top: 790px; padding: 30px 62px; border-radius: 999px; background: var(--lime2); color: var(--char); font-size: 46px; font-weight: 800; letter-spacing: -.025em; box-shadow: 0 30px 80px -30px rgb(198 244 50 / .8); }
+  /* 7 */
+  .elogo { position: absolute; top: 175px; display: flex; align-items: center; gap: 26px; font-size: 84px; font-weight: 800; letter-spacing: -.045em; }
+  .elogo .mk { width: 136px; height: 136px; } .elogo .mk svg { width: 100%; height: 100%; filter: drop-shadow(0 0 40px rgb(208 243 90 / .35)); }
+  .eh { position: absolute; top: 380px; text-align: center; } .eh .a { font-size: 128px; } .eh .b { font-size: 128px; margin-top: 4px; }
+  .ebtn { position: absolute; top: 725px; display: flex; gap: 22px; padding: 34px 70px; border-radius: 999px; background: var(--lime2); color: var(--char); font-size: 52px; font-weight: 800; letter-spacing: -.025em; box-shadow: 0 34px 90px -30px rgb(198 244 50 / .8); }
+  .eurl { position: absolute; top: 895px; font: 700 40px var(--mono); letter-spacing: .06em; }
+  .cursor { position: absolute; left: 0; top: 0; width: 62px; height: 62px; z-index: 45; filter: drop-shadow(0 8px 12px rgb(0 0 0 / .6)); }
+  .tap { position: absolute; left: 0; top: 0; width: 130px; height: 130px; margin: -65px; border-radius: 50%; border: 4px solid var(--lime); z-index: 44; }
+  .out { position: absolute; inset: 0; background: #000; z-index: 60; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage"><div class="glow" id="glow"></div><div class="grid" id="grid"></div></div>
+<script type="module">
+import { FPS, clamp, prog, lerp, ease, env, enter, leave, S, $, $$, h, logo, faceSvg, hud } from './lib.js';
+const DURATION = 30, BPM = 84;
+const stage = $('#stage');
+const L = (html) => { const el = h(`<div class="layer">${html}</div>`); stage.append(el); return el; };
+const mark = await logo('dark');
+const words = (s) => s.split(' ').map((w) => `<span class="w">${w}</span>`).join(' ');
+
+// 1 — Every company you admire started the same way.
+const s1 = L(`<div class="s1"><div class="a sans">${words('Every company you admire')}</div><div class="b ser">${words('started the same way.')}</div></div>`);
+const s1w = $$('.w', s1);
+
+// 2 — connections: a network of founders, two of them link up
+const NODES = [[300, 200, 4, 'm', '🇺🇸'], [560, 140, 19, 'f', '🇬🇧'], [1380, 150, 7, 'm', '🇨🇦'], [1650, 230, 31, 'f', '🇫🇷'], [180, 470, 22, 'f', '🇧🇷'], [1760, 520, 15, 'm', '🇯🇵'],
+  [420, 640, 40, 'm', '🇳🇬'], [1500, 640, 36, 'f', '🇸🇬'], [820, 120, 11, 'f', '🇦🇺'], [1110, 110, 25, 'm', '🇲🇽'], [690, 330, 9, 'f', '🇪🇸'], [1230, 330, 44, 'm', '🇰🇷']];
+const LINKS = [[0, 1], [2, 3], [4, 6], [5, 7], [8, 9], [10, 0], [11, 3], [1, 8], [9, 2], [6, 10], [7, 11]];
+const A = [700, 450], B = [1220, 450];
+const net = L(`<div class="net"><svg class="lines" viewBox="0 0 1920 1080">${LINKS.map(([a, b]) => `<line x1="${NODES[a][0]}" y1="${NODES[a][1]}" x2="${NODES[b][0]}" y2="${NODES[b][1]}"/>`).join('')}
+    <path class="main" d="M${A[0]} ${A[1]} C ${A[0] + 170} ${A[1] - 110}, ${B[0] - 170} ${B[1] - 110}, ${B[0]} ${B[1]}"/></svg>
+  ${NODES.map(([x, y, s, k, f]) => `<div class="node" style="left:${x}px;top:${y}px"><div class="av">${faceSvg(s, k)}<span class="flag">${f}</span></div></div>`).join('')}
+  <div class="node big na" style="left:${A[0]}px;top:${A[1]}px"><div class="av">${faceSvg(8, 'm')}<span class="flag">🇮🇳</span></div><div class="lab"><b>FOUNDER</b> · SAAS · MVP</div></div>
+  <div class="node big nb" style="left:${B[0]}px;top:${B[1]}px"><div class="av">${faceSvg(27, 'f')}<span class="flag">🇩🇪</span></div><div class="lab"><b>FOUNDER</b> · SAAS · MVP</div></div>
+  <i class="pulse"></i></div>
+  <div class="s2t"><div class="a sans">Two founders.</div><div class="b ser">One honest conversation.</div></div>`);
+const netLines = $$('line', net), mainPath = $('path.main', net), nodes = $$('.node:not(.big)', net), na = $('.na', net), nb = $('.nb', net), pulse = $('.pulse', net), s2a = $('.s2t .a', net), s2b = $('.s2t .b', net);
+const PLEN = mainPath.getTotalLength(); mainPath.style.strokeDasharray = PLEN;
+
+// 3 — in one click
+const s3 = L(`<div class="s3t"><span class="sans">In one </span><span class="ser">click.</span></div><i class="ring3"></i><i class="ring3"></i>
+  <div class="go">Start chatting <span>→</span><div class="ok"><span><b></b>Connected</span></div></div><div class="s3sub">FREE <b>·</b> NO SIGN-UP <b>·</b> ANONYMOUS UNTIL YOU CHOOSE</div>`);
+const s3t = $('.s3t', s3), go = $('.go', s3), goOk = $('.go .ok', s3), r3 = $$('.ring3', s3), s3sub = $('.s3sub', s3);
+
+// 4 — the chat window
+const OPN = "What's the hardest part of building right now?";
+const s4 = L(`<div class="card"><div class="ch"><div class="av">${faceSvg(27, 'f')}<span class="flag">🇩🇪</span></div><div><h4>Anonymous founder</h4><p>SaaS · Building MVP</p></div><div class="on"><b></b>Connected</div></div>
+    <div class="log"><div class="opn">✦ <b>Need an opener?</b><span>${OPN}</span></div><div class="msgs">
+      <div class="m me"><div class="b">${OPN}</div></div>
+      <div class="m them k2"><div class="b">Honestly? Pricing. I keep second-guessing it.</div></div>
+      <div class="m me"><div class="q">Honestly? Pricing. I keep second-guessing it.</div><div class="b">Same. Want to swap pricing pages?<span class="react">🔥</span></div></div>
+      <div class="typing"><i></i><i></i><i></i></div></div></div>
+    <div class="cmp"><div class="rep"><span>↩</span>Replying to <b>Honestly? Pricing…</b></div><div class="rw"><div class="in ph">Message this founder…</div><div class="snd">↑</div></div></div></div>
+  <div class="co cl" style="top:250px"><div class="tag">01 — OPENERS</div><h5>Break the ice</h5><p>Tap an opener. No blank page.</p><i class="ln"></i></div>
+  <div class="co cr" style="top:430px"><div class="tag">02 — LIVE TYPING</div><h5>See them typing</h5><p>Like texting a friend.</p><i class="ln"></i></div>
+  <div class="co cl" style="top:640px"><div class="tag">03 — SWIPE TO REPLY</div><h5>Reply to anything</h5><p>Quote any message.</p><i class="ln"></i></div>`);
+const card = $('.card', s4), opn = $('.opn', s4), opBtn = $('.opn span', s4), msgs = $$('.m', s4), typing = $('.typing', s4), k2b = $('.k2 .b', s4), rep = $('.rep', s4), inp = $('.in', s4), react = $('.react', s4), cos = $$('.co', s4);
+
+// 5 — Pricing. Hiring. Fundraising. The doubts you'd never post online.
+const FL = [['i', 'Is this idea any good?', 1090, 170], ['d', 'Running out of runway', 1180, 300], ['i', 'Should I quit my job?', 1250, 430], ['d', 'Nobody is signing up', 1050, 560],
+  ['i', 'How do I split equity?', 1240, 690], ['i', 'Raise or bootstrap?', 990, 900], ['d', "I'm burning out", 1500, 945]];
+const s5 = L(`<div class="big3 sans"><div>Pricing.</div><div>Hiring.</div><div>Fundraising.</div></div><div class="doubt ser">The doubts you'd never post online.</div>
+  ${FL.map(([k, s, x, y]) => `<div class="fl f${k}" style="left:${x}px;top:${y}px">${s}</div>`).join('')}`);
+const big3 = $$('.big3 div', s5), doubt = $('.doubt', s5), fls = $$('.fl', s5);
+
+// 6 — Not the right fit? Meet the next founder.
+const FC = [[27, 'f', '🇩🇪', 'SaaS · Building MVP'], [33, 'm', '🇧🇷', 'AI product · Idea stage'], [12, 'f', '🇯🇵', 'Fintech · Early revenue']];
+const s6 = L(`<div class="s6t"><div class="a sans">Not the right fit?</div><div class="b ser">Meet the next founder.</div></div>
+  ${FC.map(([s, k, f, d]) => `<div class="fc"><div class="av">${faceSvg(s, k)}<span class="flag">${f}</span></div><div><h4>Anonymous founder</h4><p>${d}</p></div><span class="st">● CONNECTED</span></div>`).join('')}
+  <div class="nx">Next founder →</div>`);
+const s6a = $('.s6t .a', s6), s6b = $('.s6t .b', s6), fcs = $$('.fc', s6), nx = $('.nx', s6);
+
+// 7 — PairFounders. Meet founders, not strangers.
+const s7 = L(`<div class="elogo"><div class="mk">${mark}</div>PairFounders</div><div class="eh"><div class="a sans">Meet founders,</div><div class="b ser">not strangers.</div></div>
+  <div class="ebtn">Start chatting <span>→</span></div><div class="eurl">pairfounders.com</div>`);
+const elogo = $('.elogo', s7), eha = $('.eh .a', s7), ehb = $('.eh .b', s7), ebtn = $('.ebtn', s7), eurl = $('.eurl', s7);
+
+const cursor = h('<svg class="cursor" viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L9.6 19z" fill="#F4F5EF" stroke="#171A15" stroke-width="1.6" stroke-linejoin="round"/></svg>'); stage.append(cursor);
+const tap = h('<i class="tap"></i>'); stage.append(tap);
+const out = h('<div class="out"></div>'); stage.append(out);
+const H = hud(document.body, { reel: 'CONVERSATION REEL — 2026', duration: DURATION, bpm: BPM });
+
+const centre = (el) => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+const P = { go: centre(go), op: centre(opBtn), nx: centre(nx) };
+const PATH = [[7.4, [1500, 1000]], [8.2, P.go], [8.8, P.go], [9.3, [1400, 960]], [10.9, [1600, 1000]], [11.4, P.op], [11.9, P.op], [12.4, [1650, 980]],
+  [21.3, [1400, 1000]], [22.0, P.nx], [23.3, P.nx], [23.8, [1500, 1000]]];
+const CUR_ON = [[7.4, 9.3], [10.9, 12.4], [21.3, 23.8]];
+const CLICKS = [[8.45, P.go], [11.6, P.op], [22.2, P.nx], [23.0, P.nx]];
+const MSG = [11.95, 13.15, 14.45];
+const TYPING = [[12.4, 13.15]];
+const ME2 = 'Same. Want to swap pricing pages?';
+
+// scene windows, timed to the voiceover lines
+const W = [[0, 3.35], [3.35, 6.75], [6.75, 10.85], [10.85, 15.0], [15.0, 20.6], [20.6, 24.1], [24.1, 30]];
+const SEC = ['01 — HOOK', '02 — CONNECTION', '03 — ONE CLICK', '04 — THE CHAT', '05 — THE TOPICS', '06 — NEXT FOUNDER', '07 — LIVE NOW'];
+const vis = (i, t) => (t >= W[i][0] && t < W[i][1] + 0.05 ? 1 : 0);
+function render(t) {
+  H(t, SEC[W.findLastIndex(([a]) => t >= a)]);
+  S($('#grid'), { o: clamp(t / 1.2) });
+  // 1
+  S(s1, { o: vis(0, t) }, leave(t, W[0][1], 0.35, 'up'));
+  s1w.forEach((w, i) => S(w, enter(t, i < 4 ? 0.4 + i * 0.22 : 1.65 + (i - 4) * 0.22, 0.5, i < 4 ? 'slam' : 'rise')));
+  // 2 connections
+  S(net, { o: vis(1, t) }, leave(t, W[1][1], 0.4));
+  nodes.forEach((n, i) => S(n, enter(t, 3.4 + i * 0.06, 0.4, 'pop'), { o: 0.55 }));
+  netLines.forEach((l, i) => { l.style.opacity = clamp((t - 3.6 - i * 0.07) * 3).toFixed(3); });
+  S(na, enter(t, 3.5, 0.45, 'pop')); S(nb, enter(t, 3.75, 0.45, 'pop'));
+  const lp = ease.inOut(prog(t, 4.1, 4.8)); mainPath.style.strokeDashoffset = (PLEN * (1 - lp)).toFixed(1);
+  if (t >= 4.1) { const pt = mainPath.getPointAtLength(PLEN * (((t - 4.1) * 0.55) % 1)); S(pulse, { o: t < 4.8 ? lp : 1, x: pt.x, y: pt.y }); } else S(pulse, { o: 0 });
+  S(s2a, enter(t, 3.6, 0.45, 'slam')); S(s2b, enter(t, 4.85, 0.5));
+  // 3
+  S(s3, { o: vis(2, t) }, leave(t, W[2][1], 0.4), { s: lerp(1, 1.18, ease.in(prog(t, 10.5, 10.85))) });
+  S(s3t, enter(t, 6.9, 0.5, 'slam')); S(go, enter(t, 7.2, 0.45, 'pop'), { s: t >= 8.45 && t < 8.6 ? 0.94 : 1 });
+  S(goOk, { o: clamp(prog(t, 8.55, 8.8)) });
+  r3.forEach((r, i) => { const p = prog(t, 8.5 + i * 0.18, 9.5 + i * 0.18), d = 300 + p * 900; r.style.width = r.style.height = d + 'px'; r.style.margin = `${-d / 2}px`; S(r, { o: t > 8.5 ? (1 - p) * 0.5 : 0 }); });
+  S(s3sub, enter(t, 9.0, 0.5));
+  // 4 chat
+  S(s4, { o: vis(3, t) }, leave(t, W[3][1], 0.4));
+  S(card, enter(t, 10.85, 0.6), { s: lerp(0.86, 1, ease.out5(prog(t, 10.85, 11.5))) });
+  const FA = [11.0, 12.5, 13.5];
+  cos.forEach((c, i) => S(c, enter(t, FA[i], 0.45), { x: (i === 1 ? 1 : -1) * lerp(30, 0, ease.out(prog(t, FA[i], FA[i] + 0.45))) }));
+  S(opn, enter(t, 11.1, 0.4, 'pop'), { o: 1 - prog(t, 11.75, 11.95) }); S(opBtn, { s: t >= 11.6 && t < 11.75 ? 0.95 : 1 });
+  const shown = MSG.filter((a) => t >= a).length;
+  msgs.forEach((m, i) => { m.style.display = i < shown ? 'flex' : 'none'; if (i < shown) S(m, enter(t, MSG[i], 0.35, 'pop'), { y: lerp(22, 0, ease.out(prog(t, MSG[i], MSG[i] + 0.3))) }); });
+  const tw = TYPING.find(([a, b]) => t >= a && t < b);
+  typing.style.display = tw ? 'flex' : 'none';
+  if (tw) S(typing, { o: clamp((t - tw[0]) * 6), s: ease.back(prog(t, tw[0], tw[0] + 0.3)) });
+  $$('i', typing).forEach((d, i) => S(d, { y: -7 * Math.max(0, Math.sin(t * 7.5 - i * 0.9)), o: 0.45 + 0.55 * Math.max(0, Math.sin(t * 7.5 - i * 0.9)) }));
+  const sw = prog(t, 13.5, 13.8), bk = prog(t, 13.8, 14.0);
+  k2b.style.translate = `${(ease.out(sw) * 70 * (1 - ease.out(bk))).toFixed(1)}px 0`;
+  k2b.style.boxShadow = t >= 13.5 && t < 14.0 ? '0 0 0 3px rgb(208 243 90 / .8)' : 'none';
+  rep.style.display = t >= 13.8 && t < MSG[2] ? 'flex' : 'none'; if (t >= 13.8) S(rep, enter(t, 13.8, 0.3));
+  const typed = t >= 11.6 && t < MSG[0] ? OPN : t >= 13.9 && t < MSG[2] ? ME2.slice(0, Math.floor(ME2.length * prog(t, 13.95, 14.35))) : '';
+  inp.textContent = typed || 'Message this founder…'; inp.classList.toggle('ph', !typed);
+  S(react, { o: t >= 14.7 ? 1 : 0, s: ease.back(prog(t, 14.7, 14.95)) });
+  // 5
+  S(s5, { o: vis(4, t) }, leave(t, W[4][1], 0.4));
+  [15.2, 16.0, 16.8].forEach((a, i) => S(big3[i], enter(t, a, 0.45, 'slam')));
+  S(doubt, enter(t, 17.93, 0.6));
+  fls.forEach((f, i) => { const a = 18.15 + i * 0.17; S(f, enter(t, a, 0.5, 'pop'), { y: -(t - a) * 14, r: i % 2 ? 1.5 : -1.5 }); });
+  // 6
+  S(s6, { o: vis(5, t) }, leave(t, W[5][1], 0.35));
+  S(s6a, enter(t, 20.8, 0.45, 'slam')); S(s6b, enter(t, 21.85, 0.5)); S(nx, enter(t, 21.4, 0.4, 'pop'), { s: CLICKS.slice(2).some(([c]) => t >= c && t < c + 0.15) ? 0.94 : 1 });
+  fcs.forEach((f, i) => {
+    const inAt = i === 0 ? 21.1 : CLICKS[1 + i][0] + 0.12, outAt = i < 2 ? CLICKS[2 + i][0] : 99;
+    const pin = ease.out5(prog(t, inAt, inAt + 0.45)), pout = ease.in(prog(t, outAt, outAt + 0.35));
+    S(f, { o: t < inAt ? 0 : clamp(pin * 2) * (1 - pout), x: lerp(380, 0, pin) + lerp(0, -520, pout), r: lerp(6, 0, pin) + lerp(0, -8, pout), s: lerp(0.92, 1, pin) });
+  });
+  // 7
+  S(s7, { o: t >= W[6][0] ? 1 : 0 });
+  S(elogo, enter(t, 24.3, 0.5, 'slam')); S(eha, enter(t, 25.4, 0.5, 'slam')); S(ehb, enter(t, 26.25, 0.55));
+  S(ebtn, enter(t, 26.9, 0.45, 'pop'), { s: t > 27.4 ? 1 + 0.02 * Math.sin((t - 27.4) * Math.PI * 2 * BPM / 60) : 1 });
+  S(eurl, enter(t, 27.3, 0.5));
+  S(out, { o: prog(t, 29.3, 30) });
+  // cursor
+  let [cx, cy] = PATH[0][1];
+  for (let i = 0; i < PATH.length; i++) { if (t >= PATH[i][0]) [cx, cy] = PATH[i][1]; if (i < PATH.length - 1 && t >= PATH[i][0] && t < PATH[i + 1][0]) { const e = ease.inOut(prog(t, PATH[i][0], PATH[i + 1][0])); cx = lerp(PATH[i][1][0], PATH[i + 1][1][0], e); cy = lerp(PATH[i][1][1], PATH[i + 1][1][1], e); } }
+  S(cursor, { o: Math.max(...CUR_ON.map(([a, b]) => env(t, a, b, 0.25, 0.3))), x: cx - 8, y: cy - 6, s: CLICKS.some(([c]) => t >= c && t < c + 0.14) ? 0.85 : 1 });
+  const ck = CLICKS.filter(([c]) => t >= c && t < c + 0.6).pop();
+  if (ck) { const p = prog(t, ck[0], ck[0] + 0.6); S(tap, { o: 1 - p, s: 0.3 + p, x: ck[1][0], y: ck[1][1] }); } else S(tap, { o: 0 });
+}
+const CUES = [
+  { t: 0.4, k: 'impact', v: 0.35 }, { t: 3.3, k: 'whoosh', v: 0.4 }, ...Array.from({ length: 6 }, (_, i) => ({ t: 3.45 + i * 0.12, k: 'tick', v: 0.4 })),
+  { t: 4.1, k: 'riser', d: 0.7 }, { t: 4.8, k: 'chime', v: 0.6 },
+  { t: 6.7, k: 'whoosh', v: 0.4 }, { t: 7.2, k: 'pop', v: 0.5 }, { t: 8.45, k: 'click', v: 0.9 }, { t: 8.55, k: 'impact', v: 0.4 },
+  { t: 10.6, k: 'whoosh', v: 0.5 }, { t: 11.6, k: 'click', v: 0.7 }, { t: 11.95, k: 'pop', v: 0.6 }, { t: 13.15, k: 'pop', v: 0.6 }, { t: 13.5, k: 'swipe', v: 0.5 },
+  ...Array.from({ length: 5 }, (_, i) => ({ t: 13.97 + i * 0.08, k: 'type', v: 0.35 })), { t: 14.45, k: 'pop', v: 0.6 }, { t: 14.7, k: 'pop', v: 0.5 },
+  { t: 14.95, k: 'whoosh', v: 0.4 }, { t: 15.2, k: 'impact', v: 0.3 }, { t: 16.0, k: 'impact', v: 0.3 }, { t: 16.8, k: 'impact', v: 0.4 }, ...Array.from({ length: 7 }, (_, i) => ({ t: 18.15 + i * 0.17, k: 'pop', v: 0.25 })),
+  { t: 20.55, k: 'whoosh', v: 0.4 }, { t: 22.2, k: 'click', v: 0.7 }, { t: 22.25, k: 'swipe', v: 0.5 }, { t: 23.0, k: 'click', v: 0.7 }, { t: 23.05, k: 'swipe', v: 0.5 },
+  { t: 24.05, k: 'whoosh', v: 0.4 }, { t: 24.3, k: 'impact', v: 0.5 }, { t: 24.32, k: 'shimmer', v: 0.6 }, { t: 26.9, k: 'pop', v: 0.6 },
+];
+// voiceover (ElevenLabs via OrionEdits), one file per line in launch/out/vo/
+const VO_AT = [0.4, 3.5, 6.9, 11.0, 15.2, 20.8, 24.3];
+window.REEL = { DURATION, FPS, BPM, CUES, render, vo: VO_AT.map((t, i) => ({ t, file: `vo/0${i + 1}.wav` })),
+  music: { style: 'lofi', bpm: BPM, padFrom: 0, drumsFrom: 3.35, drumsTo: 29.2 } };
+render(0);
+window.ready = true;
+</script>
+</body>
+</html>

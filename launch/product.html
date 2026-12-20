@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PairFounders · Launch reel 02 · Product tour</title>
+<link rel="stylesheet" href="reel.css">
+<style>
+  body { background: #F7F7EF; }
+  .grid { background-image: radial-gradient(circle, rgb(23 26 21 / .13) 1.3px, transparent 1.6px); }
+  .hook { display: flex; flex-direction: column; align-items: center; font-size: 170px; gap: 6px; }
+  .hook .row2 { position: relative; height: 1em; width: 1500px; }
+  .hook .row2 > * { position: absolute; left: 50%; top: 0; translate: -50% 0; white-space: nowrap; }
+  .hook .months { color: #9A9D92; }
+  .hook .months s { position: absolute; left: -10px; right: -10px; top: 52%; height: 14px; border-radius: 8px; background: #171A15; transform-origin: left; }
+  .hook .twenty .hl { box-shadow: 0 30px 70px -30px rgb(120 160 0 / .55); rotate: -1.5deg; }
+  .card { position: absolute; background: #fff; border-radius: 40px; box-shadow: 0 0 0 1px rgb(23 26 21 / .07), 0 50px 120px -50px rgb(23 26 21 / .35), 0 2px 6px rgb(23 26 21 / .05); }
+  /* setup */
+  .setup { left: 360px; top: 175px; width: 1200px; height: 760px; padding: 60px 70px; }
+  .eyebrow { display: inline-block; padding: 8px 18px; border-radius: 999px; border: 2px solid #A8D61A; background: #EEF8CF; font: 700 20px var(--mono); letter-spacing: .14em; color: #4E6700; }
+  .setup h2 { margin: 12px 0 14px; font-size: 76px; font-weight: 800; letter-spacing: -.05em; }
+  .q { display: flex; align-items: center; gap: 16px; margin: 26px 0 16px; font-size: 32px; font-weight: 700; letter-spacing: -.02em; }
+  .q .n { width: 46px; height: 46px; border-radius: 12px; background: #C6F432; display: grid; place-items: center; font-size: 24px; }
+  .q .pill { padding: 5px 14px; border-radius: 999px; font: 700 17px var(--mono); letter-spacing: .1em; }
+  .q .pick { border: 2px solid #A8D61A; color: #4E6700; } .q .opt { border: 2px solid rgb(180 83 9 / .4); background: rgb(180 83 9 / .1); color: #B45309; }
+  .chips { display: flex; flex-wrap: wrap; gap: 14px; }
+  .chip { padding: 16px 26px; border-radius: 999px; border: 2px solid #E3E5DC; font-size: 27px; font-weight: 600; color: #2A2D25; background: #fff; }
+  .chip.sel { background: #C6F432; border-color: #A8D61A; box-shadow: 0 10px 26px -12px rgb(120 160 0 / .8); }
+  .pair { position: absolute; right: 70px; bottom: 44px; display: flex; align-items: center; gap: 16px; padding: 22px 46px; border-radius: 999px; background: #C6F432; font-size: 34px; font-weight: 800; letter-spacing: -.02em; box-shadow: 0 24px 50px -20px rgb(120 160 0 / .9), inset 0 2px 0 rgb(255 255 255 / .5); }
+  /* search */
+  .radar { position: absolute; left: 50%; top: 430px; width: 520px; height: 520px; margin: -260px; }
+  .radar i { position: absolute; border-radius: 50%; border: 2px dashed rgb(23 26 21 / .16); }
+  .radar i:nth-child(1) { inset: 0; } .radar i:nth-child(2) { inset: 80px; border-style: solid; border-color: rgb(168 214 26 / .55); } .radar i:nth-child(3) { inset: 160px; }
+  .radar .sw { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0 70%, rgb(198 244 50 / .65) 100%); -webkit-mask: radial-gradient(circle, #000 69%, transparent 70%); }
+  .core { position: absolute; left: 50%; top: 50%; width: 150px; height: 150px; margin: -75px; border-radius: 50%; background: #C6F432; display: grid; place-items: center; box-shadow: 0 0 0 18px rgb(198 244 50 / .25), 0 20px 60px -10px rgb(120 160 0 / .7); }
+  .core svg { width: 70px; height: 70px; }
+  .blip { position: absolute; width: 86px; height: 86px; margin: -43px; }
+  .blip .av { width: 86px; height: 86px; }
+  .timer { position: absolute; top: 740px; padding: 10px 24px; border-radius: 999px; border: 2px solid #C9E37A; background: #F3FADF; font: 700 28px var(--mono); }
+  .timer b { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #4E6700; margin-right: 12px; vertical-align: 2px; }
+  .s-title { position: absolute; top: 810px; font-size: 76px; font-weight: 800; letter-spacing: -.05em; }
+  .s-title span { position: absolute; left: 50%; top: 0; translate: -50% 0; white-space: nowrap; }
+  .pairup { position: absolute; left: 50%; top: 430px; width: 0; height: 0; }
+  .pairup .av { position: absolute; width: 220px; height: 220px; margin: -110px; }
+  .pairup .flag { font-size: 54px; }
+  .pairup .ok { position: absolute; width: 100px; height: 100px; margin: -50px; border-radius: 50%; background: #C6F432; display: grid; place-items: center; box-shadow: 0 0 0 10px #F7F7EF, 0 0 60px rgb(160 210 20 / .7); }
+  .pairup .ok svg { width: 50px; height: 50px; fill: none; stroke: #171A15; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+  /* chat */
+  .chat { left: 410px; top: 150px; width: 1100px; height: 800px; overflow: hidden; display: flex; flex-direction: column; }
+  .ch-head { display: flex; align-items: center; gap: 22px; padding: 30px 40px; border-bottom: 2px solid #EEF0E8; }
+  .ch-head .me-av { width: 76px; height: 76px; border-radius: 50%; background: #EEF8CF; box-shadow: 0 0 0 4px #C6F432; display: grid; place-items: center; }
+  .ch-head .me-av svg { width: 38px; height: 38px; fill: #171A15; }
+  .ch-head h4 { margin: 0; font-size: 34px; letter-spacing: -.02em; } .ch-head p { margin: 4px 0 0; font-size: 23px; color: #686C60; }
+  .conn { margin-left: auto; padding: 12px 22px; border-radius: 999px; background: #F1F2EC; font-size: 22px; font-weight: 700; }
+  .conn b { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #15803D; margin-right: 10px; vertical-align: 1px; }
+  .log { position: relative; flex: 1; background: #F1F2EC; overflow: hidden; }
+  .msgs { position: absolute; left: 40px; right: 40px; bottom: 26px; display: flex; flex-direction: column; gap: 16px; }
+  .m { max-width: 640px; display: flex; flex-direction: column; }
+  .m.me { align-self: flex-end; align-items: flex-end; }
+  .m .b { position: relative; padding: 16px 24px; border-radius: 30px; font-size: 27px; line-height: 1.35; background: #fff; border: 2px solid #E6E8DF; }
+  .m.me .b { background: linear-gradient(180deg, #D2F65A, #C6F432); border-color: transparent; }
+  .m .q2 { margin: 0 12px 6px 0; padding: 10px 18px; border-radius: 22px; background: #E9F5C2; border: 2px solid #D2EB8B; font-size: 21px; color: #555A4C; max-width: 460px; }
+  .m .q2 small { display: block; font-size: 16px; font-weight: 700; color: #7B7F72; }
+  .typing { display: flex; gap: 8px; padding: 22px 26px; width: max-content; border-radius: 30px; background: #fff; border: 2px solid #E6E8DF; }
+  .typing i { width: 13px; height: 13px; border-radius: 50%; background: #9A9D92; }
+  .react { position: absolute; right: -14px; bottom: -22px; padding: 4px 10px; border-radius: 999px; background: #fff; box-shadow: 0 4px 14px rgb(0 0 0 / .14); font-size: 26px; }
+  .compose { display: flex; align-items: center; gap: 16px; padding: 22px 30px; border-top: 2px solid #EEF0E8; }
+  .compose .in { flex: 1; padding: 20px 26px; border-radius: 22px; border: 2px solid #C9E37A; background: #FAFBF6; font-size: 26px; color: #171A15; min-height: 74px; white-space: nowrap; overflow: hidden; }
+  .compose .in.ph { color: #9A9D92; }
+  .compose .send { width: 74px; height: 74px; border-radius: 22px; background: #C6F432; display: grid; place-items: center; font-size: 34px; font-weight: 800; }
+  /* socials */
+  .swap { position: absolute; top: 170px; text-align: center; }
+  .swap h2 { margin: 0; font-size: 84px; font-weight: 800; letter-spacing: -.05em; }
+  .steps { display: flex; justify-content: center; gap: 18px; margin-top: 30px; }
+  .steps span { padding: 12px 24px; border-radius: 999px; border: 2px solid #E3E5DC; background: #fff; font-size: 24px; font-weight: 700; color: #9A9D92; }
+  .steps span.on { border-color: #A8D61A; background: #EEF8CF; color: #2A3A00; }
+  .profiles { position: absolute; top: 480px; display: flex; gap: 60px; align-items: center; }
+  .pc { width: 600px; padding: 36px 40px; }
+  .pc { position: relative; background: #fff; border-radius: 34px; box-shadow: 0 0 0 1px rgb(23 26 21 / .07), 0 40px 90px -40px rgb(23 26 21 / .35); }
+  .pc .top { display: flex; align-items: center; gap: 20px; margin-bottom: 24px; }
+  .pc .top .av { width: 86px; height: 86px; } .pc h4 { margin: 0; font-size: 34px; letter-spacing: -.02em; } .pc p { margin: 4px 0 0; font-size: 22px; color: #686C60; }
+  .links { display: flex; flex-direction: column; gap: 14px; }
+  .links div { display: flex; align-items: center; gap: 16px; padding: 14px 18px; border-radius: 16px; background: #F4F5EF; font-size: 24px; font-weight: 600; }
+  .links .ic { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 20px; }
+  .lock { position: absolute; right: 30px; top: 30px; width: 64px; height: 64px; border-radius: 50%; background: #171A15; color: #C6F432; display: grid; place-items: center; font-size: 30px; }
+  .xch { width: 110px; height: 110px; border-radius: 50%; background: #C6F432; display: grid; place-items: center; font-size: 48px; font-weight: 800; box-shadow: 0 20px 50px -14px rgb(120 160 0 / .8); }
+  /* end */
+  .end-logo { position: absolute; top: 200px; display: flex; align-items: center; gap: 26px; font-size: 80px; font-weight: 800; letter-spacing: -.045em; }
+  .end-logo .m2 { width: 130px; height: 130px; } .end-logo .m2 svg { width: 100%; height: 100%; }
+  .end-h { position: absolute; top: 390px; text-align: center; font-size: 110px; line-height: 1.02; }
+  .btn { position: absolute; top: 660px; display: flex; align-items: center; gap: 22px; padding: 34px 66px; border-radius: 999px; background: #171A15; color: #F7F7EF; font-size: 50px; font-weight: 800; letter-spacing: -.02em; box-shadow: 0 30px 70px -26px rgb(23 26 21 / .7); }
+  .btn span { color: #C6F432; }
+  .url { position: absolute; top: 835px; font: 700 42px var(--mono); letter-spacing: .06em; }
+  .trust { position: absolute; top: 915px; display: flex; gap: 40px; font-size: 28px; color: #4A4E43; }
+  .cursor { position: absolute; left: 0; top: 0; width: 60px; height: 60px; z-index: 45; filter: drop-shadow(0 8px 10px rgb(0 0 0 / .3)); }
+  .tap { position: absolute; left: 0; top: 0; width: 120px; height: 120px; margin: -60px; border-radius: 50%; border: 4px solid #8FBF00; z-index: 44; }
+  .wash { position: absolute; inset: 0; background: #F7F7EF; z-index: 60; }
+</style>
+</head>
+<body class="light">
+<div class="stage" id="stage"><div class="glow" id="glow"></div><div class="grid" id="grid"></div></div>
+<script type="module">
+import { FPS, BEAT, clamp, prog, lerp, ease, env, enter, leave, S, $, $$, h, logo, faceSvg, hud } from './lib.js';
+const DURATION = 30;
+const stage = $('#stage');
+const L = (html) => { const el = h(`<div class="layer">${html}</div>`); stage.append(el); return el; };
+const lightLogo = await logo('light');
+const PEOPLE_IC = '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4" fill="#171A15"/><path d="M2.5 19c.6-3.6 3.3-5.6 6.5-5.6s5.9 2 6.5 5.6z" fill="#171A15"/><circle cx="17" cy="9" r="2.6" fill="#171A15" opacity=".55"/><path d="M15.5 13.6c2.9-.3 5.3 1.5 6 4.6h-4.2" fill="#171A15" opacity=".55"/></svg>';
+const CHECK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+// 01 hook
+const hook = L(`<div class="hook mega"><div>Networking takes</div><div class="row2"><span class="months">months.<s></s></span><span class="twenty"><span class="hl">20 seconds.</span></span></div></div>`);
+const months = $('.months', hook), strike = $('.months s', hook), twenty = $('.twenty', hook), hook1 = $('.hook > div', hook);
+
+// 02 pick a goal
+const pick = L(`<div class="card setup"><span class="eyebrow">GET PAIRED</span><h2>Set up your match</h2>
+  <div class="q"><span class="n">1</span>What brings you here? <span class="pill pick">PICK ONE</span></div>
+  <div class="chips c1"><span class="chip sel">Just have a conversation</span><span class="chip">Find a co-founder</span><span class="chip t-feedback">Get product feedback</span><span class="chip">Growth &amp; marketing</span><span class="chip">Fundraising</span></div>
+  <div class="q"><span class="n">2</span>What are you building? <span class="pill opt">OPTIONAL</span></div>
+  <div class="chips c2"><span class="chip t-saas">SaaS</span><span class="chip">AI product</span><span class="chip">Mobile app</span><span class="chip">Developer tool</span></div>
+  <div class="pair">🚀 Pair me now <span>→</span></div></div>`);
+const setup = $('.setup', pick), chipAny = $('.c1 .chip', pick), chipFb = $('.t-feedback', pick), chipSaas = $('.t-saas', pick), pairBtn = $('.pair', pick);
+const chips = $$('.chip', pick);
+
+// 03 matching
+const BL = [[13, 'f', 0.3, 230], [29, 'm', 2.2, 250], [43, 'f', 4.1, 220], [17, 'm', 5.3, 240]];
+const srch = L(`<div class="radar"><i></i><i></i><i></i><div class="sw"></div>${BL.map(([s, k]) => `<div class="blip"><div class="av">${faceSvg(s, k)}</div></div>`).join('')}<div class="core">${PEOPLE_IC}</div></div>
+  <div class="pairup"><div class="av pa">${faceSvg(8, 'm')}<span class="flag">🇮🇳</span></div><div class="av pb">${faceSvg(27, 'f')}<span class="flag">🇩🇪</span></div><div class="ok">${CHECK}</div></div>
+  <div class="timer"><b></b><span class="tm">0:00</span></div><div class="s-title"><span class="st1">Finding a founder…</span><span class="st2">Founder found 👋</span></div>`);
+const radar = $('.radar', srch), sweep = $('.sw', srch), core = $('.core', srch), blips = $$('.blip', srch), pa = $('.pa', srch), pb = $('.pb', srch), ok = $('.ok', srch), timer = $('.timer', srch), tm = $('.tm', srch), st1 = $('.st1', srch), st2 = $('.st2', srch);
+
+// 04 chat
+const chat = L(`<div class="card chat">
+  <div class="ch-head"><div class="me-av"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c.8-4 4-6.4 8-6.4s7.2 2.4 8 6.4z"/></svg></div><div><h4>Anonymous founder</h4><p>SaaS · Building MVP · 🇩🇪</p></div><div class="conn"><b></b>Connected</div></div>
+  <div class="log"><div class="msgs">
+    <div class="m them k1"><div class="b">Hey! What are you building? 👋</div></div>
+    <div class="m me k2"><div class="b">A pricing tool for indie SaaS. Honest take on my pricing page?</div></div>
+    <div class="m them k3"><div class="b">Love it. Founders always underprice 😅<br>Share the link?<span class="react">❤️</span></div></div>
+    <div class="m me k4"><div class="q2"><small>Anonymous founder</small>Share the link?</div><div class="b">Sending it now 🙌</div></div>
+    <div class="m them k5"><div class="b">This is why I joined. Swap socials?</div></div>
+    <div class="typing"><i></i><i></i><i></i></div>
+  </div></div>
+  <div class="compose"><div class="in ph">Message this founder…</div><div class="send">↑</div></div></div>`);
+const chatCard = $('.chat', chat), msgsBox = $('.msgs', chat), msgs = $$('.m', chat), typing = $('.typing', chat), input = $('.compose .in', chat), react = $('.react', chat);
+
+// 05 swap socials
+const swap = L(`<div class="swap"><h2>Swap socials, <span class="hl">only if it clicks.</span></h2>
+  <div class="steps"><span>① Offer sent</span><span>② They shared</span><span>③ Unlocked</span></div></div>
+  <div class="profiles">
+    <div class="pc p1"><div class="top"><div class="av">${faceSvg(8, 'm')}</div><div><h4>Arjun</h4><p>Pricing tool · 🇮🇳</p></div></div>
+      <div class="links"><div><span class="ic" style="background:#000">𝕏</span>x.com/arjunbuilds</div><div><span class="ic" style="background:#0A66C2">in</span>linkedin.com/in/arjun</div></div></div>
+    <div class="xch">⇄</div>
+    <div class="pc p2"><div class="lock">🔒</div><div class="top"><div class="av">${faceSvg(27, 'f')}</div><div><h4>Lena</h4><p>B2B SaaS · 🇩🇪</p></div></div>
+      <div class="links lk2"><div><span class="ic" style="background:#000">𝕏</span>x.com/lenaships</div><div><span class="ic" style="background:#24292F">gh</span>github.com/lena</div></div></div>
+  </div>`);
+const swapH = $('.swap', swap), stepsEl = $$('.steps span', swap), p1c = $('.p1', swap), p2c = $('.p2', swap), xch = $('.xch', swap), lock = $('.lock', swap), lk2 = $('.lk2', swap);
+
+// 06 end
+const end = L(`<div class="end-logo"><div class="m2">${lightLogo}</div>PairFounders</div>
+  <div class="end-h mega">Meet founders.<br><span class="hl">Not strangers.</span></div>
+  <div class="btn">Start chatting <span>→</span></div><div class="url">pairfounders.com</div>
+  <div class="trust"><span>⚡ Free</span><span>🔒 No sign-up</span><span>✓ Anonymous until you choose</span></div>`);
+const endLogo = $('.end-logo', end), endH = $('.end-h', end), endBtn = $('.btn', end), endUrl = $('.url', end), endTrust = $('.trust', end);
+
+const cursor = h('<svg class="cursor" viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L9.6 19z" fill="#171A15" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>'); stage.append(cursor);
+const tap = h('<i class="tap"></i>'); stage.append(tap);
+const wash = h('<div class="wash"></div>'); stage.append(wash);
+const H = hud(document.body, { reel: 'PRODUCT TOUR — 2026', duration: DURATION });
+
+// click targets: centres measured once with the setup card at rest
+const centre = (el) => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+const P = { fb: centre(chipFb), saas: centre(chipSaas), pair: centre(pairBtn) };
+const PATH = [[3.9, [1750, 1000]], [5.2, P.fb], [5.6, P.fb], [6.5, P.saas], [6.9, P.saas], [7.8, P.pair], [8.5, P.pair], [9.0, [1700, 1050]]];
+const CLICKS = [5.35, 6.65, 8.0];
+const MSG_AT = [14.1, 15.5, 16.9, 18.0, 19.6];
+const TYPE_TXT = 'A pricing tool for indie SaaS. Honest take on my pricing page?';
+
+const SECTIONS = [[0, '// 01 — HOOK'], [3.5, '// 02 — PICK A GOAL'], [9, '// 03 — GET PAIRED'], [13, '// 04 — TALK'], [21.5, '// 05 — SWAP SOCIALS'], [25.5, '// 06 — LIVE NOW']];
+function render(t) {
+  H(t, SECTIONS.filter(([s]) => t >= s).pop()[1]);
+  S($('#grid'), { o: clamp(t / 1.2) }); S($('#glow'), { o: 0.7 });
+
+  // 01 hook 0–3.5
+  S(hook, { o: t < 3.55 ? 1 : 0 }, leave(t, 3.5, 0.35, 'up'));
+  S(hook1, enter(t, 0.3, 0.45, 'slam'));
+  S(months, enter(t, 0.8, 0.45, 'slam'), { y: lerp(0, -40, ease.inOut(prog(t, 2.0, 2.4))), o: 1 - prog(t, 2.0, 2.4) });
+  strike.style.transform = `scaleX(${ease.out(prog(t, 1.55, 1.85)).toFixed(4)})`;
+  S(twenty, enter(t, 2.1, 0.45, 'slam'));
+
+  // 02 setup 3.5–9
+  S(pick, { o: t >= 3.45 && t < 9.05 ? 1 : 0 }, leave(t, 9.0, 0.35));
+  S(setup, enter(t, 3.5, 0.6), { s: lerp(0.94, 1, ease.out(prog(t, 3.5, 4.1))) });
+  chips.forEach((c, i) => S(c, enter(t, 3.75 + i * 0.05, 0.35, 'pop')));
+  chipAny.classList.toggle('sel', t < CLICKS[0]); chipFb.classList.toggle('sel', t >= CLICKS[0]); chipSaas.classList.toggle('sel', t >= CLICKS[1]);
+  const bump = (at) => (t >= at && t < at + 0.25 ? 1 - 0.07 * Math.sin(Math.PI * prog(t, at, at + 0.25)) : 1);
+  S(chipFb, { s: bump(CLICKS[0]) }); S(chipSaas, { s: bump(CLICKS[1]) }); S(pairBtn, enter(t, 4.3, 0.4, 'pop'), { s: bump(CLICKS[2]) });
+
+  // cursor along PATH (setup only)
+  let cx = PATH[0][1][0], cy = PATH[0][1][1];
+  for (let i = 0; i < PATH.length - 1; i++) { const [a, pA] = PATH[i], [b, pB] = PATH[i + 1]; if (t >= a && t <= b) { const e = ease.inOut(prog(t, a, b)); cx = lerp(pA[0], pB[0], e); cy = lerp(pA[1], pB[1], e); } }
+  if (t > PATH[PATH.length - 1][0]) [cx, cy] = PATH[PATH.length - 1][1];
+  const down = CLICKS.some((c) => t >= c && t < c + 0.15);
+  S(cursor, { o: env(t, 3.9, 9.0, 0.3, 0.4), x: cx - 8, y: cy - 6, s: down ? 0.85 : 1 });
+  const ct = CLICKS.filter((c) => t >= c && t < c + 0.6).pop();
+  if (ct !== undefined) { const p = prog(t, ct, ct + 0.6); const at = ct === CLICKS[0] ? P.fb : ct === CLICKS[1] ? P.saas : P.pair; S(tap, { o: 1 - p, s: 0.3 + p, x: at[0], y: at[1] }); } else S(tap, { o: 0 });
+
+  // 03 matching 9–13
+  S(srch, { o: t >= 9 && t < 13.05 ? 1 : 0 }, leave(t, 13.0, 0.35));
+  const found = prog(t, 11.6, 12.0);
+  S(radar, enter(t, 9.0, 0.5), { s: lerp(1, 0.6, ease.inOut(found)), o: 1 - found });
+  sweep.style.transform = `rotate(${((t - 9) * 200) % 360}deg)`;
+  S(core, { s: 1 + 0.05 * Math.sin((t - 9) * Math.PI * 2) });
+  blips.forEach((b, i) => { const [, , st, R] = BL[i]; const a0 = 9 + st * 0.5, ang = i * 1.6 + 0.6; S(b, { x: 260 + Math.cos(ang) * R, y: 260 + Math.sin(ang) * R, o: env(t, a0, a0 + 1.3, 0.25, 0.4), s: ease.back(prog(t, a0, a0 + 0.35)) }); });
+  const pp = ease.out5(prog(t, 11.7, 12.15));
+  S(pa, { x: lerp(-420, -125, pp), o: clamp(pp * 2), r: lerp(-14, 0, pp) }); S(pb, { x: lerp(420, 125, pp), o: clamp(pp * 2), r: lerp(14, 0, pp) });
+  S(ok, { o: clamp(prog(t, 12.15, 12.3) * 4), s: ease.back(prog(t, 12.15, 12.45)) });
+  S(timer, enter(t, 9.3, 0.4)); tm.textContent = `0:0${Math.min(4, Math.max(0, Math.floor((t - 9.3) * 1.25)))}`;
+  S(st1, enter(t, 9.4, 0.45), { o: 1 - found }); S(st2, { o: clamp(prog(t, 12.0, 12.3) * 2) }, enter(t, 12.0, 0.4, 'slam'));
+
+  // 04 chat 13–21.5
+  S(chat, { o: t >= 13 && t < 21.55 ? 1 : 0 }, leave(t, 21.5, 0.4));
+  S(chatCard, enter(t, 13.0, 0.55), { s: lerp(0.95, 1, ease.out(prog(t, 13, 13.55))) });
+  const shown = MSG_AT.filter((a) => t >= a).length;
+  msgs.forEach((m, i) => { m.style.display = i < shown ? 'flex' : 'none'; if (i < shown) S(m, enter(t, MSG_AT[i], 0.35, 'pop'), { y: lerp(20, 0, ease.out(prog(t, MSG_AT[i], MSG_AT[i] + 0.3))) }); });
+  const typingOn = (t >= 13.5 && t < MSG_AT[0]) || (t >= 16.2 && t < MSG_AT[2]) || (t >= 18.9 && t < MSG_AT[4]);
+  typing.style.display = typingOn ? 'flex' : 'none';
+  $$('i', typing).forEach((d, i) => S(d, { y: -6 * Math.max(0, Math.sin((t * 7 - i * 0.9))) }));
+  // composer types my first message, then sends it
+  const typed = t >= 14.4 && t < MSG_AT[1] ? TYPE_TXT.slice(0, Math.floor(TYPE_TXT.length * prog(t, 14.4, 15.35))) : t >= 17.4 && t < MSG_AT[3] ? 'Sending it now 🙌'.slice(0, Math.floor(17 * prog(t, 17.45, 17.9))) : '';
+  input.textContent = typed || 'Message this founder…'; input.classList.toggle('ph', !typed);
+  S(react, { o: t >= 18.6 ? 1 : 0, s: ease.back(prog(t, 18.6, 18.9)) });
+
+  // 05 swap 21.5–25.5
+  S(swap, { o: t >= 21.5 && t < 25.55 ? 1 : 0 }, leave(t, 25.5, 0.35));
+  S(swapH, enter(t, 21.55, 0.45, 'slam'));
+  stepsEl.forEach((s, i) => s.classList.toggle('on', t >= 22.4 + i * 0.75));
+  S(p1c, enter(t, 21.9, 0.5), { x: lerp(-60, 0, ease.out(prog(t, 21.9, 22.4))) });
+  S(p2c, enter(t, 22.05, 0.5), { x: lerp(60, 0, ease.out(prog(t, 22.05, 22.55))) });
+  S(xch, enter(t, 22.3, 0.4, 'pop'), { r: ease.inOut(prog(t, 23.1, 23.9)) * 180 });
+  const unlocked = t >= 23.9;
+  lk2.style.filter = unlocked ? `blur(${lerp(9, 0, ease.out(prog(t, 23.9, 24.3))).toFixed(2)}px)` : 'blur(9px)';
+  lock.textContent = unlocked ? '✓' : '🔒'; S(lock, { s: unlocked ? ease.back(prog(t, 23.9, 24.2)) : 1 });
+
+  // 06 end 25.5–30
+  S(end, { o: t >= 25.5 ? 1 : 0 });
+  S(endLogo, enter(t, 25.5, 0.5, 'slam')); S(endH, enter(t, 25.9, 0.5, 'slam'));
+  S(endBtn, enter(t, 26.5, 0.45, 'pop'), { s: 1 + 0.025 * Math.sin(Math.max(0, t - 27) * Math.PI * 2) * (t > 27 ? 1 : 0) });
+  S(endUrl, enter(t, 27.0, 0.5)); S(endTrust, enter(t, 27.4, 0.5));
+  S(wash, { o: prog(t, 29.4, 30) });
+}
+const CUES = [
+  { t: 0.3, k: 'impact', v: 0.5 }, { t: 0.8, k: 'impact', v: 0.5 }, { t: 1.55, k: 'swipe' }, { t: 2.1, k: 'impact', v: 0.9 }, { t: 2.12, k: 'shimmer' },
+  { t: 3.4, k: 'whoosh' }, ...[0, 1, 2, 3].map((i) => ({ t: 3.75 + i * 0.1, k: 'pop', v: 0.35 })),
+  { t: 5.35, k: 'click' }, { t: 6.65, k: 'click' }, { t: 8.0, k: 'click', v: 1 }, { t: 8.02, k: 'impact', v: 0.5 },
+  { t: 8.9, k: 'whoosh' }, { t: 9.3, k: 'tick' }, { t: 10.1, k: 'tick' }, { t: 10.9, k: 'tick' }, { t: 11.7, k: 'whoosh', v: 0.6 }, { t: 12.15, k: 'impact', v: 0.9 }, { t: 12.17, k: 'chime' },
+  { t: 12.9, k: 'whoosh' }, { t: 14.1, k: 'pop' }, ...Array.from({ length: 12 }, (_, i) => ({ t: 14.42 + i * 0.075, k: 'type', v: 0.5 })), { t: 15.5, k: 'pop', v: 0.9 },
+  { t: 16.9, k: 'pop' }, ...Array.from({ length: 6 }, (_, i) => ({ t: 17.47 + i * 0.07, k: 'type', v: 0.5 })), { t: 18.0, k: 'pop', v: 0.9 }, { t: 18.6, k: 'pop', v: 0.7 }, { t: 18.62, k: 'chime', v: 0.5 }, { t: 19.6, k: 'pop' },
+  { t: 21.4, k: 'whoosh' }, { t: 21.55, k: 'impact', v: 0.6 }, { t: 22.4, k: 'tick' }, { t: 23.15, k: 'tick' }, { t: 23.1, k: 'swipe' }, { t: 23.9, k: 'impact', v: 0.7 }, { t: 23.92, k: 'shimmer' },
+  { t: 25.4, k: 'whoosh' }, { t: 25.5, k: 'impact', v: 0.8 }, { t: 25.9, k: 'impact', v: 0.5 }, { t: 26.5, k: 'pop', v: 0.8 },
+];
+window.REEL = { DURATION, FPS, CUES, render, music: { drumsFrom: 3.5, drumsTo: 29.4, hatsFrom: 0, padFrom: 0 } };
+render(0);
+window.ready = true;
+</script>
+</body>
+</html>

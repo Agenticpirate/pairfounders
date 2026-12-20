@@ -1,0 +1,39 @@
+/* Shared stage + HUD for both launch reels (1920×1080). */
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; }
+body { --lime: #D0F35A; --lime2: #C6F432; --ink: #F4F5EF; --char: #171A15; --bg: #0E100D; --olive: #686C60; --mono: "SF Mono", ui-monospace, Menlo, monospace;
+  font-family: Inter, "SF Pro Display", -apple-system, system-ui, sans-serif; -webkit-font-smoothing: antialiased; background: var(--bg); color: var(--ink); }
+body.light { --ink: #171A15; --bg: #F7F7EF; --olive: #686C60; --lime: #C6F432; }
+.stage { position: absolute; inset: 0; overflow: hidden; }
+.layer { position: absolute; inset: 0; display: grid; place-items: center; will-change: transform, opacity, filter; }
+.grid { position: absolute; inset: 0; background-image: radial-gradient(circle, color-mix(in srgb, var(--ink) 16%, transparent) 1.3px, transparent 1.6px); background-size: 40px 40px; background-position: 20px 20px;
+  -webkit-mask: radial-gradient(ellipse 75% 70% at 50% 50%, #000 30%, transparent 100%); mask: radial-gradient(ellipse 75% 70% at 50% 50%, #000 30%, transparent 100%); }
+.glow { position: absolute; left: 50%; top: 50%; width: 1400px; height: 1000px; margin: -500px 0 0 -700px; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--lime) 16%, transparent), transparent); pointer-events: none; }
+body.light .glow { background: radial-gradient(closest-side, color-mix(in srgb, var(--lime) 34%, transparent), transparent); }
+
+/* HUD */
+.hud { position: absolute; inset: 0; pointer-events: none; z-index: 50; font: 600 17px var(--mono); letter-spacing: .14em; color: color-mix(in srgb, var(--ink) 55%, transparent); }
+.hud b { color: var(--ink); font-weight: 700; }
+.hud .c { position: absolute; width: 26px; height: 26px; border: 2px solid color-mix(in srgb, var(--ink) 70%, transparent); }
+.hud .c.tl { left: 44px; top: 44px; border-right: 0; border-bottom: 0; }
+.hud .c.tr { right: 44px; top: 44px; border-left: 0; border-bottom: 0; }
+.hud .c.bl { left: 44px; bottom: 44px; border-right: 0; border-top: 0; }
+.hud .c.br { right: 44px; bottom: 44px; border-left: 0; border-top: 0; }
+.hud .hd { position: absolute; display: flex; gap: 34px; align-items: center; }
+.hud .hd.tl { left: 84px; top: 70px; } .hud .hd.tr { right: 84px; top: 70px; }
+.hud .hd.bl { left: 84px; bottom: 70px; } .hud .hd.br { right: 84px; bottom: 70px; }
+.hud .bars { display: inline-flex; gap: 6px; }
+.hud .bars i { width: 14px; height: 14px; border: 2px solid color-mix(in srgb, var(--ink) 60%, transparent); }
+.hud .bars i.on { background: var(--lime); border-color: var(--lime); }
+body.light .hud .bars i.on { background: var(--char); border-color: var(--char); }
+.hud .prog { position: absolute; left: 44px; right: 44px; bottom: 30px; height: 2px; background: color-mix(in srgb, var(--ink) 10%, transparent); }
+.hud .prog i { display: block; height: 100%; background: var(--lime); transform-origin: left; }
+body.light .hud .prog i { background: var(--char); }
+
+/* shared type */
+.mega { font-weight: 800; letter-spacing: -.055em; line-height: .95; }
+.mono { font-family: var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+.hl { display: inline-block; padding: .02em .16em .1em; border-radius: .12em; background: var(--lime); color: var(--char); font-style: italic; }
+.av { width: 120px; height: 120px; border-radius: 50%; background: #E9ECDF; box-shadow: 0 0 0 4px color-mix(in srgb, var(--lime) 55%, transparent), 0 20px 40px -18px rgb(0 0 0 / .5); position: relative; }
+.av svg { width: 100%; height: 100%; display: block; border-radius: 50%; }
+.flag { position: absolute; font-size: 34px; line-height: 1; right: -6px; bottom: -4px; filter: drop-shadow(0 2px 3px rgb(0 0 0 / .35)); }

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PairFounders · Launch reel 03 · The conversation</title>
+<link rel="stylesheet" href="reel.css">
+<style>
+  /* 01 hook */
+  .hook { display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 150px; text-align: center; }
+  .hook .dim { color: color-mix(in srgb, var(--ink) 55%, transparent); }
+  .hook .hl { font-size: 1.1em; box-shadow: 0 30px 90px -30px rgb(208 243 90 / .6); rotate: -1.5deg; }
+  /* 02 one click */
+  .tags { position: absolute; top: 330px; font: 700 24px var(--mono); letter-spacing: .22em; color: color-mix(in srgb, var(--ink) 60%, transparent); }
+  .tags b { color: var(--lime); }
+  .cta { position: absolute; top: 470px; display: flex; align-items: center; gap: 26px; padding: 44px 90px; border-radius: 999px; background: var(--lime2); color: var(--char); font-size: 78px; font-weight: 800; letter-spacing: -.035em; box-shadow: 0 40px 120px -40px rgb(198 244 50 / .9), inset 0 3px 0 rgb(255 255 255 / .45); }
+  .seek { position: absolute; left: 50%; top: 540px; width: 0; height: 0; }
+  .seek i { position: absolute; left: 0; top: 0; border-radius: 50%; border: 3px solid var(--lime); }
+  .seek .core { position: absolute; width: 170px; height: 170px; margin: -85px; border-radius: 50%; background: var(--lime2); display: grid; place-items: center; box-shadow: 0 0 0 18px rgb(198 244 50 / .16), 0 0 90px rgb(198 244 50 / .5); }
+  .seek .core svg { width: 82px; height: 82px; }
+  .seek-t { position: absolute; top: 720px; font-size: 76px; font-weight: 800; letter-spacing: -.045em; }
+  .seek-t span { position: absolute; left: 50%; top: 0; translate: -50% 0; white-space: nowrap; }
+  .conn-pill { position: absolute; top: 850px; padding: 12px 26px; border-radius: 999px; border: 2px solid rgb(208 243 90 / .45); background: rgb(208 243 90 / .1); font: 700 26px var(--mono); letter-spacing: .1em; color: var(--lime); }
+  /* 03 chat card (the site's dark chat theme) */
+  .card { position: absolute; left: 530px; top: 120px; width: 860px; height: 850px; border-radius: 40px; background: #191C16; border: 2px solid #2C3027; box-shadow: 0 60px 140px -50px rgb(0 0 0 / .9), 0 0 0 1px rgb(208 243 90 / .06); overflow: hidden; display: flex; flex-direction: column; }
+  .ch-head { display: flex; align-items: center; gap: 20px; padding: 26px 34px; border-bottom: 2px solid #2A2E25; background: #1D2019; }
+  .me-av { width: 70px; height: 70px; border-radius: 50%; background: #23271E; box-shadow: 0 0 0 3px var(--lime); display: grid; place-items: center; }
+  .me-av svg { width: 34px; height: 34px; fill: var(--ink); }
+  .ch-head h4 { margin: 0; font-size: 31px; letter-spacing: -.02em; } .ch-head p { margin: 3px 0 0; font-size: 21px; color: #9A9E90; }
+  .online { margin-left: auto; padding: 10px 20px; border-radius: 999px; background: #23271E; border: 2px solid #343929; font-size: 20px; font-weight: 700; }
+  .online b { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #4ADE80; margin-right: 10px; vertical-align: 1px; box-shadow: 0 0 10px #4ADE80; }
+  .log { position: relative; flex: 1; overflow: hidden; background: #141712; }
+  .opener { position: absolute; left: 50%; top: 26px; translate: -50% 0; display: flex; align-items: center; gap: 14px; padding: 12px 14px 12px 22px; border-radius: 999px; background: #1D2019; border: 2px solid #2E3328; font-size: 20px; color: #A3A797; white-space: nowrap; }
+  .opener b { color: var(--ink); } .opener span { padding: 9px 18px; border-radius: 999px; background: rgb(208 243 90 / .14); border: 2px solid rgb(208 243 90 / .4); color: var(--ink); font-weight: 600; }
+  .msgs { position: absolute; left: 30px; right: 30px; bottom: 24px; display: flex; flex-direction: column; gap: 14px; }
+  .m { max-width: 600px; display: flex; flex-direction: column; align-items: flex-start; }
+  .m.me { align-self: flex-end; align-items: flex-end; }
+  .m .b { position: relative; padding: 15px 22px; border-radius: 28px; font-size: 26px; line-height: 1.35; background: #23271E; border: 2px solid #30352A; }
+  .m.me .b { background: linear-gradient(180deg, #D6F76A, #C6F432); color: var(--char); border-color: transparent; }
+  .m .q { margin: 0 10px 6px 0; padding: 9px 16px; border-radius: 20px; background: #1E2219; border: 2px solid #3A4030; border-left: 5px solid var(--lime); font-size: 19px; color: #B4B8A8; }
+  .m .q small { display: block; font-size: 15px; font-weight: 700; color: #8B8F81; }
+  .react { position: absolute; left: -14px; bottom: -22px; padding: 3px 9px; border-radius: 999px; background: #2A2E24; border: 2px solid #191C16; font-size: 24px; }
+  .typing { align-self: flex-start; position: relative; display: flex; gap: 9px; padding: 20px 24px; border-radius: 28px; background: #23271E; border: 2px solid #30352A; margin-left: 6px; }
+  .typing::after { content: ""; position: absolute; left: -8px; bottom: -8px; width: 12px; height: 12px; border-radius: 50%; background: #23271E; border: 2px solid #30352A; }
+  .typing i { width: 13px; height: 13px; border-radius: 50%; background: #A3A797; }
+  .compose { padding: 18px 26px 22px; border-top: 2px solid #2A2E25; background: #1D2019; }
+  .replying { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; padding: 10px 16px; border-radius: 16px; background: #23271E; border-left: 5px solid var(--lime); font-size: 19px; color: #A3A797; }
+  .replying b { color: var(--ink); }
+  .row { display: flex; gap: 14px; }
+  .in { flex: 1; padding: 18px 24px; border-radius: 20px; border: 2px solid rgb(208 243 90 / .4); background: #141712; font-size: 24px; color: var(--ink); white-space: nowrap; overflow: hidden; }
+  .in.ph { color: #6F7366; }
+  .send { width: 68px; height: 68px; border-radius: 20px; background: var(--lime2); color: var(--char); display: grid; place-items: center; font-size: 32px; font-weight: 800; }
+  .co { position: absolute; width: 400px; }
+  .co.cl { left: 110px; text-align: right; } .co.cr { right: 110px; }
+  .co .k { font: 700 19px var(--mono); letter-spacing: .2em; color: var(--lime); }
+  .co h5 { margin: 10px 0 6px; font-size: 40px; font-weight: 800; letter-spacing: -.035em; }
+  .co p { margin: 0; font-size: 24px; color: color-mix(in srgb, var(--ink) 62%, transparent); }
+  .co .ln { position: absolute; top: 24px; width: 90px; height: 2px; background: linear-gradient(90deg, var(--lime), transparent); }
+  .co.cl .ln { right: -110px; } .co.cr .ln { left: -110px; rotate: 180deg; }
+  /* 04 topic wall */
+  .wall { position: absolute; left: -300px; right: -300px; top: 50%; translate: 0 -50%; rotate: -7deg; display: flex; flex-direction: column; gap: 26px; }
+  .wrow { display: flex; gap: 22px; width: max-content; }
+  .chip { padding: 22px 34px; border-radius: 34px 34px 34px 8px; background: #20241C; border: 2px solid #31362B; font-size: 34px; font-weight: 600; white-space: nowrap; color: #DADDD0; }
+  .chip.me { border-radius: 34px 34px 8px 34px; background: var(--lime2); color: var(--char); border-color: transparent; }
+  .wall-veil { position: absolute; inset: 0; background: radial-gradient(ellipse 46% 42% at 50% 50%, rgb(14 16 13 / .9) 35%, rgb(14 16 13 / .45) 70%, transparent); }
+  .wall-t { position: absolute; text-align: center; padding: 46px 80px 56px; border-radius: 44px; background: rgb(17 19 15 / .94); border: 2px solid rgb(208 243 90 / .28); box-shadow: 0 50px 120px -30px #000, 0 0 80px -20px rgb(208 243 90 / .25); }
+  .wall-t .k { font: 700 22px var(--mono); letter-spacing: .24em; color: var(--lime); }
+  .wall-t h2 { margin: 18px 0 0; font-size: 96px; font-weight: 800; letter-spacing: -.05em; line-height: 1; }
+  /* 05 next founder */
+  .nx-h { position: absolute; top: 175px; font-size: 104px; text-align: center; }
+  .nx-sub { position: absolute; top: 310px; font-size: 32px; color: color-mix(in srgb, var(--ink) 62%, transparent); }
+  .fc { position: absolute; top: 420px; left: 660px; width: 600px; padding: 34px 38px; border-radius: 36px; background: #1B1E18; border: 2px solid #2E3328; box-shadow: 0 50px 110px -50px #000; display: flex; align-items: center; gap: 26px; }
+  .fc .av { width: 120px; height: 120px; flex: none; }
+  .fc h4 { margin: 0; font-size: 36px; letter-spacing: -.02em; } .fc p { margin: 6px 0 0; font-size: 24px; color: #9A9E90; }
+  .fc .st { position: absolute; right: 30px; top: 30px; font: 700 17px var(--mono); letter-spacing: .14em; color: #4ADE80; }
+  .nxbtn { position: absolute; top: 720px; padding: 30px 62px; border-radius: 999px; background: var(--lime2); color: var(--char); font-size: 46px; font-weight: 800; letter-spacing: -.025em; box-shadow: 0 30px 80px -30px rgb(198 244 50 / .8); }
+  /* 06 end */
+  .end-logo { position: absolute; top: 195px; display: flex; align-items: center; gap: 26px; font-size: 80px; font-weight: 800; letter-spacing: -.045em; }
+  .end-logo .mk { width: 130px; height: 130px; } .end-logo .mk svg { width: 100%; height: 100%; filter: drop-shadow(0 0 40px rgb(208 243 90 / .35)); }
+  .end-h { position: absolute; top: 385px; text-align: center; font-size: 110px; }
+  .btn { position: absolute; top: 650px; display: flex; align-items: center; gap: 22px; padding: 34px 66px; border-radius: 999px; background: var(--lime2); color: var(--char); font-size: 50px; font-weight: 800; letter-spacing: -.02em; box-shadow: 0 30px 90px -30px rgb(198 244 50 / .8); }
+  .url { position: absolute; top: 828px; font: 700 42px var(--mono); letter-spacing: .06em; }
+  .trust { position: absolute; top: 910px; display: flex; gap: 40px; font-size: 28px; color: color-mix(in srgb, var(--ink) 70%, transparent); }
+  .cursor { position: absolute; left: 0; top: 0; width: 60px; height: 60px; z-index: 45; filter: drop-shadow(0 8px 12px rgb(0 0 0 / .6)); }
+  .tap { position: absolute; left: 0; top: 0; width: 130px; height: 130px; margin: -65px; border-radius: 50%; border: 4px solid var(--lime); z-index: 44; }
+  .black { position: absolute; inset: 0; background: #000; z-index: 60; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage"><div class="glow" id="glow"></div><div class="grid" id="grid"></div></div>
+<script type="module">
+import { FPS, clamp, prog, lerp, ease, env, enter, leave, S, $, $$, h, logo, faceSvg, hud } from './lib.js';
+const DURATION = 30;
+const stage = $('#stage');
+const L = (html) => { const el = h(`<div class="layer">${html}</div>`); stage.append(el); return el; };
+const darkLogo = await logo('dark');
+const PEOPLE_IC = '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4" fill="#171A15"/><path d="M2.5 19c.6-3.6 3.3-5.6 6.5-5.6s5.9 2 6.5 5.6z" fill="#171A15"/><circle cx="17" cy="9" r="2.6" fill="#171A15" opacity=".55"/><path d="M15.5 13.6c2.9-.3 5.3 1.5 6 4.6h-4.2" fill="#171A15" opacity=".55"/></svg>';
+const OPENER = "What's the biggest challenge you're facing this month?";
+
+// 01 hook
+const hook = L(`<div class="hook mega"><div class="h1">Every great startup</div><div class="h2 dim">started with a</div><div class="h3"><span class="hl">conversation.</span></div></div>`);
+const [h1, h2, h3] = [$('.h1', hook), $('.h2', hook), $('.h3', hook)];
+
+// 02 one click
+const click = L(`<div class="tags">FREE <b>·</b> ANONYMOUS <b>·</b> ONE CLICK</div><div class="cta">Start chatting <span>→</span></div>
+  <div class="seek"><i></i><i></i><i></i><div class="core">${PEOPLE_IC}</div></div>
+  <div class="seek-t"><span class="s1">Finding a founder…</span><span class="s2">You're connected 👋</span></div><div class="conn-pill">PAIRED IN 0:03</div>`);
+const tags = $('.tags', click), cta = $('.cta', click), seek = $('.seek', click), rings = $$('.seek i', click), s1 = $('.s1', click), s2 = $('.s2', click), connPill = $('.conn-pill', click);
+
+// 03 chat
+const chat = L(`<div class="card">
+  <div class="ch-head"><div class="me-av"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c.8-4 4-6.4 8-6.4s7.2 2.4 8 6.4z"/></svg></div><div><h4>Anonymous founder</h4><p>SaaS · Building MVP · 🇩🇪</p></div><div class="online"><b></b>Connected</div></div>
+  <div class="log"><div class="opener">✦ <b>Need an opener?</b><span class="op">${OPENER}</span></div><div class="msgs">
+    <div class="m me"><div class="b">${OPENER}</div></div>
+    <div class="m them"><div class="b">Getting our first 10 paying customers 😅</div></div>
+    <div class="m me"><div class="b">Same stage. Cold outreach or content?</div></div>
+    <div class="m them k4"><div class="b">Cold DMs. 2% reply rate.</div></div>
+    <div class="m me k5"><div class="q"><small>Anonymous founder</small>Cold DMs. 2% reply rate.</div><div class="b">Lead with their problem, not your product.<span class="react">❤️</span></div></div>
+    <div class="m them"><div class="b">Trying that tomorrow 🙌</div></div>
+    <div class="typing"><i></i><i></i><i></i></div>
+  </div></div>
+  <div class="compose"><div class="replying"><span>↩</span>Replying to <b>Cold DMs. 2% reply rate.</b></div><div class="row"><div class="in ph">Message this founder…</div><div class="send">↑</div></div></div></div>
+  <div class="co cl c1" style="top:250px"><div class="k">01 — OPENERS</div><h5>Openers in one tap</h5><p>Suggested by what you came for.</p><i class="ln"></i></div>
+  <div class="co cr c2" style="top:390px"><div class="k">02 — LIVE TYPING</div><h5>See them reply</h5><p>Real time, like texting a friend.</p><i class="ln"></i></div>
+  <div class="co cl c3" style="top:560px"><div class="k">03 — SWIPE TO REPLY</div><h5>Quote any message</h5><p>Keep every thread clear.</p><i class="ln"></i></div>
+  <div class="co cr c4" style="top:700px"><div class="k">04 — REACTIONS</div><h5>React in one tap</h5><p>Without breaking the flow.</p><i class="ln"></i></div>`);
+const card = $('.card', chat), opener = $('.opener', chat), opBtn = $('.op', chat), msgs = $$('.m', chat), typing = $('.typing', chat), input = $('.in', chat), replying = $('.replying', chat), react = $('.react', chat), k4b = $('.k4 .b', chat);
+const callouts = [$('.c1', chat), $('.c2', chat), $('.c3', chat), $('.c4', chat)];
+
+// 04 topic wall
+const TOPICS = ['How do I price this?', 'First 10 customers', 'Roast my landing page', 'Looking for a technical co-founder', 'Pre-seed or bootstrap?', 'Cold email that works?', 'Is this idea any good?', 'Churn is killing us', 'Launch on Product Hunt?', 'Hiring my first engineer', 'Burnout is real', 'AI wrapper or real moat?', 'Pitch deck feedback', 'Quit my job to build?', 'B2B or B2C?', 'SEO or paid ads?', 'Where did you find users?', 'Equity split advice', 'My MVP is live 🚀', 'Open to collab', 'Need a growth partner', 'Validated it in a weekend', 'Who else is building in AI?', 'How do you stay motivated?'];
+const ROWS = 6;
+const rowHtml = (r) => { const list = Array.from({ length: 12 }, (_, i) => TOPICS[(r * 5 + i * 7) % TOPICS.length]); return [...list, ...list].map((s, i) => `<span class="chip${(i + r) % 4 === 0 ? ' me' : ''}">${s}</span>`).join(''); };
+const wallL = L(`<div class="wall">${Array.from({ length: ROWS }, (_, r) => `<div class="wrow">${rowHtml(r)}</div>`).join('')}</div><div class="wall-veil"></div>
+  <div class="wall-t"><div class="k">WHAT FOUNDERS TALK ABOUT</div><h2>Real problems.<br><span class="hl">Real founders.</span></h2></div>`);
+const wrows = $$('.wrow', wallL), wallT = $('.wall-t', wallL), veil = $('.wall-veil', wallL);
+
+// 05 next founder
+const FC = [[27, 'f', '🇩🇪', 'SaaS · Building MVP'], [33, 'm', '🇧🇷', 'AI product · Idea stage'], [12, 'f', '🇯🇵', 'Fintech · Early revenue']];
+const next = L(`<div class="nx-h mega">Not a fit? <span class="hl">Next founder.</span></div><div class="nx-sub">One click. No awkward goodbyes.</div>
+  ${FC.map(([s, k, f, d]) => `<div class="fc"><div class="av">${faceSvg(s, k)}<span class="flag">${f}</span></div><div><h4>Anonymous founder</h4><p>${d}</p></div><span class="st">● CONNECTED</span></div>`).join('')}
+  <div class="nxbtn">Next founder →</div>`);
+const nxH = $('.nx-h', next), nxSub = $('.nx-sub', next), fcs = $$('.fc', next), nxBtn = $('.nxbtn', next);
+
+// 06 end
+const end = L(`<div class="end-logo"><div class="mk">${darkLogo}</div>PairFounders</div>
+  <div class="end-h mega">Meet founders.<br><span class="hl">Not strangers.</span></div>
+  <div class="btn">Start chatting <span>→</span></div><div class="url">pairfounders.com</div>
+  <div class="trust"><span>⚡ Free</span><span>🔒 No sign-up</span><span>✓ Anonymous until you choose</span></div>`);
+const endLogo = $('.end-logo', end), endH = $('.end-h', end), endBtn = $('.btn', end), endUrl = $('.url', end), endTrust = $('.trust', end);
+
+const cursor = h('<svg class="cursor" viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L9.6 19z" fill="#F4F5EF" stroke="#171A15" stroke-width="1.6" stroke-linejoin="round"/></svg>'); stage.append(cursor);
+const tap = h('<i class="tap"></i>'); stage.append(tap);
+const black = h('<div class="black"></div>'); stage.append(black);
+const H = hud(document.body, { reel: 'CONVERSATION REEL — 2026', duration: DURATION });
+
+// measured click targets (layouts at rest)
+const centre = (el) => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+const P = { cta: centre(cta), op: centre(opBtn), nx: centre(nxBtn) };
+// cursor keyframes [t, [x,y]] and visible windows
+const PATH = [[3.4, [1500, 980]], [4.3, P.cta], [4.9, P.cta], [5.3, [1300, 900]],
+  [8.0, [1500, 1000]], [8.8, P.op], [9.3, P.op], [9.8, [1400, 960]],
+  [23.2, [1300, 1000]], [23.9, P.nx], [25.6, P.nx], [26.0, [1400, 1000]]];
+const CUR_ON = [[3.4, 5.3], [8.0, 9.8], [23.2, 26.0]];
+const CLICKS = [[4.6, P.cta], [9.0, P.op], [24.1, P.nx], [25.1, P.nx]];
+// chat timeline: message i appears at MSG[i]; typing bubble windows
+const MSG = [9.45, 11.0, 12.2, 13.3, 15.0, 16.3];
+const TYPING = [[9.9, 11.0], [12.6, 13.3], [15.5, 16.3]];
+const REPLY_TXT = 'Lead with their problem, not your product.';
+
+const SECTIONS = [[0, '// 01 — HOOK'], [3, '// 02 — ONE CLICK'], [7.5, '// 03 — THE CHAT'], [17, '// 04 — THE TOPICS'], [23, '// 05 — NEXT FOUNDER'], [26.5, '// 06 — LIVE NOW']];
+function render(t) {
+  H(t, SECTIONS.filter(([s]) => t >= s).pop()[1]);
+  S($('#grid'), { o: clamp(t / 1.2) * (t >= 17 && t < 23 ? 0 : 1) }); S($('#glow'), { o: 1 });
+
+  // 01 hook 0–3
+  S(hook, { o: t < 3.05 ? 1 : 0 }, leave(t, 3.0, 0.35, 'up'));
+  S(h1, enter(t, 0.25, 0.45, 'slam')); S(h2, enter(t, 0.85, 0.45, 'rise')); S(h3, enter(t, 1.5, 0.5, 'slam'));
+
+  // 02 one click 3–7.5
+  S(click, { o: t >= 3 && t < 7.55 ? 1 : 0 }, leave(t, 7.5, 0.4, 'fade'), { s: lerp(1, 1.25, ease.in(prog(t, 7.1, 7.5))) });
+  const pressed = prog(t, 4.6, 5.1);
+  S(tags, enter(t, 3.1, 0.4), { o: 1 - pressed });
+  S(cta, enter(t, 3.2, 0.5, 'pop'), { s: t >= 4.6 && t < 4.75 ? 0.94 : 1 }, { s: lerp(1, 0.2, ease.in(pressed)), o: 1 - pressed });
+  const sk = prog(t, 4.95, 5.4);
+  S(seek, { o: sk, s: ease.back(sk) });
+  rings.forEach((r, i) => { const p = ((t - 4.95) * 0.7 + i / 3) % 1; const d = 180 + p * 520; r.style.width = r.style.height = d + 'px'; r.style.margin = -d / 2 + 'px'; S(r, { o: t > 4.95 ? (1 - p) * 0.7 : 0 }); });
+  const found = prog(t, 6.5, 6.8);
+  S(s1, enter(t, 5.1, 0.4), { o: 1 - found }); S(s2, { o: found }, enter(t, 6.5, 0.4, 'slam'));
+  S(connPill, enter(t, 6.7, 0.4, 'pop'));
+
+  // 03 chat 7.5–17
+  S(chat, { o: t >= 7.5 && t < 17.05 ? 1 : 0 }, leave(t, 17.0, 0.4));
+  S(card, enter(t, 7.5, 0.6), { s: lerp(0.9, 1, ease.out5(prog(t, 7.5, 8.1))) });
+  S(opener, enter(t, 8.0, 0.4, 'pop'), { o: 1 - prog(t, 9.2, 9.45) });
+  S(opBtn, { s: t >= 9.0 && t < 9.15 ? 0.95 : 1 });
+  const shown = MSG.filter((a) => t >= a).length;
+  msgs.forEach((m, i) => { m.style.display = i < shown ? 'flex' : 'none'; if (i < shown) S(m, enter(t, MSG[i], 0.35, 'pop'), { y: lerp(22, 0, ease.out(prog(t, MSG[i], MSG[i] + 0.3))) }); });
+  const tw = TYPING.find(([a, b]) => t >= a && t < b);
+  typing.style.display = tw ? 'flex' : 'none';
+  if (tw) S(typing, { o: clamp((t - tw[0]) * 6), s: ease.back(prog(t, tw[0], tw[0] + 0.3)) });
+  $$('i', typing).forEach((d, i) => S(d, { y: -7 * Math.max(0, Math.sin(t * 7.5 - i * 0.9)), o: 0.45 + 0.55 * Math.max(0, Math.sin(t * 7.5 - i * 0.9)) }));
+  // swipe-to-reply on msg 4, then the reply bar shows in the composer
+  const sw = prog(t, 13.85, 14.2), back = prog(t, 14.2, 14.45);
+  k4b.style.translate = `${(ease.out(sw) * 70 * (1 - ease.out(back))).toFixed(1)}px 0`;
+  k4b.style.boxShadow = t >= 13.85 && t < 14.45 ? '0 0 0 3px rgb(208 243 90 / .7)' : 'none';
+  replying.style.display = t >= 14.2 && t < MSG[4] ? 'flex' : 'none';
+  if (t >= 14.2) S(replying, enter(t, 14.2, 0.3));
+  const typed = t >= 9.0 && t < MSG[0] ? OPENER : t >= 12.25 - 0.85 && t < MSG[2] ? 'Same stage. Cold outreach or content?'.slice(0, Math.floor(37 * prog(t, 11.45, 12.1))) : t >= 14.35 && t < MSG[4] ? REPLY_TXT.slice(0, Math.floor(REPLY_TXT.length * prog(t, 14.4, 14.9))) : '';
+  input.textContent = typed || 'Message this founder…'; input.classList.toggle('ph', !typed);
+  S(react, { o: t >= 15.75 ? 1 : 0, s: ease.back(prog(t, 15.75, 16.05)) });
+  const CO_AT = [9.0, 9.9, 13.85, 15.75];
+  callouts.forEach((c, i) => S(c, enter(t, CO_AT[i], 0.45), { x: (i % 2 ? 1 : -1) * lerp(30, 0, ease.out(prog(t, CO_AT[i], CO_AT[i] + 0.45))) }));
+
+  // 04 topic wall 17–23
+  S(wallL, { o: t >= 17 && t < 23.05 ? 1 : 0 }, leave(t, 23.0, 0.4));
+  wrows.forEach((r, i) => { const dir = i % 2 ? 1 : -1, sp = 95 + (i % 3) * 25; S(r, { x: -900 + dir * (t - 17) * sp + (dir > 0 ? -300 : 0), o: clamp((t - 17 - i * 0.06) * 3) }); });
+  S(veil, { o: clamp((t - 17.6) * 2) });
+  S(wallT, enter(t, 17.8, 0.55, 'slam'));
+
+  // 05 next founder 23–26.5
+  S(next, { o: t >= 23 && t < 26.55 ? 1 : 0 }, leave(t, 26.5, 0.35));
+  S(nxH, enter(t, 23.0, 0.5, 'slam')); S(nxSub, enter(t, 23.35, 0.45)); S(nxBtn, enter(t, 23.5, 0.4, 'pop'), { s: CLICKS.slice(2).some(([c]) => t >= c && t < c + 0.15) ? 0.94 : 1 });
+  fcs.forEach((f, i) => {
+    const inAt = i === 0 ? 23.4 : CLICKS[1 + i][0] + 0.15, outAt = i < 2 ? CLICKS[2 + i][0] : 99;
+    const pin = ease.out5(prog(t, inAt, inAt + 0.45)), pout = ease.in(prog(t, outAt, outAt + 0.35));
+    S(f, { o: t < inAt ? 0 : clamp(pin * 2) * (1 - pout), x: lerp(380, 0, pin) + lerp(0, -520, pout), r: lerp(6, 0, pin) + lerp(0, -8, pout), s: lerp(0.92, 1, pin) });
+  });
+
+  // 06 end 26.5–30
+  S(end, { o: t >= 26.5 ? 1 : 0 });
+  S(endLogo, enter(t, 26.5, 0.5, 'slam')); S(endH, enter(t, 26.85, 0.5, 'slam'));
+  S(endBtn, enter(t, 27.4, 0.45, 'pop'), { s: t > 27.9 ? 1 + 0.025 * Math.sin((t - 27.9) * Math.PI * 2) : 1 });
+  S(endUrl, enter(t, 27.8, 0.5)); S(endTrust, enter(t, 28.1, 0.5));
+  S(black, { o: prog(t, 29.4, 30) });
+
+  // cursor + tap ripple
+  let [cx, cy] = PATH[0][1];
+  for (let i = 0; i < PATH.length; i++) { if (t >= PATH[i][0]) [cx, cy] = PATH[i][1]; if (i < PATH.length - 1 && t >= PATH[i][0] && t < PATH[i + 1][0]) { const e = ease.inOut(prog(t, PATH[i][0], PATH[i + 1][0])); cx = lerp(PATH[i][1][0], PATH[i + 1][1][0], e); cy = lerp(PATH[i][1][1], PATH[i + 1][1][1], e); } }
+  const vis = Math.max(...CUR_ON.map(([a, b]) => env(t, a, b, 0.25, 0.3)));
+  S(cursor, { o: vis, x: cx - 8, y: cy - 6, s: CLICKS.some(([c]) => t >= c && t < c + 0.14) ? 0.85 : 1 });
+  const ck = CLICKS.filter(([c]) => t >= c && t < c + 0.6).pop();
+  if (ck) { const p = prog(t, ck[0], ck[0] + 0.6); S(tap, { o: 1 - p, s: 0.3 + p, x: ck[1][0], y: ck[1][1] }); } else S(tap, { o: 0 });
+}
+const CUES = [
+  { t: 0.25, k: 'impact', v: 0.6 }, { t: 0.85, k: 'whoosh', v: 0.5 }, { t: 1.5, k: 'impact', v: 1 }, { t: 1.52, k: 'shimmer' },
+  { t: 2.9, k: 'whoosh' }, { t: 3.2, k: 'pop', v: 0.8 }, { t: 4.6, k: 'click', v: 1 }, { t: 4.62, k: 'impact', v: 0.6 }, { t: 5.0, k: 'riser', d: 1.5 },
+  { t: 5.5, k: 'tick' }, { t: 6.0, k: 'tick' }, { t: 6.5, k: 'impact', v: 0.9 }, { t: 6.52, k: 'chime' },
+  { t: 7.3, k: 'whoosh' }, { t: 8.0, k: 'pop', v: 0.6 }, { t: 9.0, k: 'click' }, { t: 9.45, k: 'pop', v: 0.9 },
+  { t: 11.0, k: 'pop' }, ...Array.from({ length: 9 }, (_, i) => ({ t: 11.47 + i * 0.07, k: 'type', v: 0.45 })), { t: 12.2, k: 'pop', v: 0.9 },
+  { t: 13.3, k: 'pop' }, { t: 13.85, k: 'swipe' }, ...Array.from({ length: 7 }, (_, i) => ({ t: 14.42 + i * 0.07, k: 'type', v: 0.45 })), { t: 15.0, k: 'pop', v: 0.9 },
+  { t: 15.75, k: 'pop', v: 0.7 }, { t: 15.77, k: 'chime', v: 0.5 }, { t: 16.3, k: 'pop' },
+  { t: 16.9, k: 'whoosh' }, { t: 17.0, k: 'riser', d: 0.8 }, { t: 17.8, k: 'impact', v: 0.9 }, { t: 17.82, k: 'shimmer' },
+  { t: 22.9, k: 'whoosh' }, { t: 23.0, k: 'impact', v: 0.7 }, { t: 24.1, k: 'click' }, { t: 24.15, k: 'swipe' }, { t: 25.1, k: 'click' }, { t: 25.15, k: 'swipe' },
+  { t: 26.4, k: 'whoosh' }, { t: 26.5, k: 'impact', v: 0.9 }, { t: 26.85, k: 'impact', v: 0.5 }, { t: 27.4, k: 'pop', v: 0.8 },
+];
+window.REEL = { DURATION, FPS, CUES, render, music: { drumsFrom: 3, drumsTo: 29.4, hatsFrom: 0, padFrom: 0 } };
+render(0);
+window.ready = true;
+</script>
+</body>
+</html>
