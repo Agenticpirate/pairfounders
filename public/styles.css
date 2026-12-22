@@ -2366,6 +2366,7 @@ body:has(#v-chat:not([hidden])) .consent { bottom: auto; top: 80px; } /* keep th
 .tg-stats svg { width: 15px; height: 15px; color: var(--lime-deep); }
 :root:not([data-theme="dark"]) .tg-stats svg { color: var(--olive); }
 .tg-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 641px) { .tg-list > li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 .tg-card { position: relative; display: flex; flex-direction: column; height: 100%; padding: 22px; border-radius: 20px; overflow: hidden; isolation: isolate; text-decoration: none; color: inherit;
   background: radial-gradient(90% 70% at 100% 0%, color-mix(in srgb, var(--lime) 12%, transparent), transparent 60%), var(--card-bg); box-shadow: var(--card-ring); transition: box-shadow .25s, transform .25s; }
 .tg-card:hover { box-shadow: var(--card-ring-hover); transform: translateY(-3px); }

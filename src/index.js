@@ -65,6 +65,7 @@ export default {
     if (url.pathname.startsWith('/api/')) return text('Not found', 404);
     // App screens are one page: serve index.html at their own addresses (public/app.js PATHS). Anything else stays a real 404.
     if (url.pathname === '/start') return Response.redirect(new URL('/', url), 301); // the setup page moved into the chat
+    if (url.pathname === '/guides/' || url.pathname === '/guides/index.html') return Response.redirect(new URL('/guides', url), 301); // one address for the guides index
     if (url.pathname.startsWith('/v/')) return versioned(request, env, url);
     if (APP_ROUTES.has(url.pathname)) {
       const res = await page(request, env, new URL('/', url), url.pathname === '/past-chats' ? 'history' : '');

@@ -1,6 +1,6 @@
 # PairFounders
 
-> PairFounders is a free web app that pairs you with another founder in seconds for an anonymous one-to-one text chat. No account or sign-up. You pick a goal (feedback, co-founder, growth, fundraising, or just a conversation), optionally your industry and stage, and get matched with an online founder who shares them. Share your social profiles only if the conversation clicks, and only when the other founder shares theirs too.
+> PairFounders is a free web app that pairs you with another founder in seconds for an anonymous one-to-one chat (text and voice messages). No account or sign-up. You pick a goal (feedback, co-founder, growth, fundraising, or just a conversation), optionally your industry and stage, and get matched with an online founder who shares them. Share your social profiles only if the conversation clicks, and only when the other founder shares theirs too.
 
 Built by @Agenticpirate (https://x.com/Agenticpirate).
 
@@ -36,6 +36,7 @@ Just have a conversation; Brainstorm startup ideas; Find a co-founder; Get produ
 - [Founder dating](https://pairfounders.com/founder-dating): opt-in, 18+ dating between founders who both choose it
 - [Guides](https://pairfounders.com/guides): practical guides for founders
 - [How to find a technical co-founder](https://pairfounders.com/guides/technical-cofounder): where to look and how to test the fit
+- [YC Co-Founder Matching alternatives](https://pairfounders.com/guides/yc-cofounder-matching-alternatives): seven options compared on cost, speed and how you meet people
 - [Founder loneliness](https://pairfounders.com/guides/founder-loneliness): where to find people who get it
 - [About](https://pairfounders.com/about): what PairFounders is and who builds it
 - [Community guidelines](https://pairfounders.com/guidelines): what to talk about and what is not allowed

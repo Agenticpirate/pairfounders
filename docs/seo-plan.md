@@ -126,3 +126,15 @@ Search Console impressions and indexing status, backlinks, Core Web Vitals field
 - **sameAs:** added the Product Hunt page (the launch went live on 14 Dec) and the GitHub repo to the Organization schema.
 - **IndexNow:** key file in `public/`, and `scripts/indexnow.mjs` runs after `npm run deploy` to submit every sitemap URL.
 - **Still to do by hand:** verify Google Search Console and Bing Webmaster Tools, submit the sitemap, and request indexing.
+
+## Round 4 (23 Dec 2026)
+
+Audited against the claude-seo and SuperSEO toolkits.
+
+- **Authorship:** guides now have a visible byline and date, and Article schema names a Person (@Agenticpirate) as author. The Organization names the same person as founder.
+- **Structured data:** every page with schema now defines the organisation, site and maker it refers to. Before, subpages pointed at ids that only existed on the home page.
+- **Sources:** guides cite Carta (equity splits), YC's Startup School FAQ (trial projects) and Founder Reports (loneliness and burnout). Each figure was read on the source's own page.
+- **New guide:** `/guides/yc-cofounder-matching-alternatives`. Re-check its competitor facts every few months.
+- **Technical:** `/guides/` and `/guides/index.html` redirect permanently to `/guides`.
+- **FAQ schema:** kept because it is accurate, but Google stopped showing FAQ rich results in May 2026, so do not expect them.
+- **Still to do by hand:** a search for "PairFounders" still did not surface the site. Search Console, Bing Webmaster Tools and directory listings remain the biggest levers.
