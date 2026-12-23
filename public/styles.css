@@ -2503,3 +2503,30 @@ body:has(#v-chat:not([hidden])) .consent { bottom: auto; top: 80px; } /* keep th
 @media (max-width: 760px) { .eq { grid-template-columns: 1fr; } .eq-out { position: static; } }
 @media (max-width: 480px) { .eq-form, .eq-out { padding: 16px; } .eq-long { display: none; } .eq select { padding: 6px; } }
 @media (prefers-reduced-motion: reduce) { .eq-bar i { transition: none; } }
+
+/* Chat themes: [data-chat] sits on the chat card and on each swatch. Accents stay light because the text on them is always dark. */
+[data-chat="lime"] { --lime: #C6F432; --lime-deep: #A8D61A; --olive: #4E6700; }
+[data-chat="ocean"] { --lime: #8CCBFF; --lime-deep: #5BA9EA; --olive: #1C5C94; }
+[data-chat="violet"] { --lime: #C7B5FF; --lime-deep: #A48BF0; --olive: #5B3FB0; }
+[data-chat="rose"] { --lime: #FFB3C9; --lime-deep: #F088A6; --olive: #A32C53; }
+[data-chat="amber"] { --lime: #FFCB6B; --lime-deep: #E8A93A; --olive: #855300; }
+[data-chat="mono"] { --lime: #DDE1E6; --lime-deep: #B4BAC2; --olive: #444B54; }
+[data-theme="dark"] [data-chat="lime"] { --lime: #D0F35A; --lime-deep: #B8DD3A; }
+[data-theme="dark"] [data-chat] { --olive: var(--lime); }
+.chat-card:not([data-chat="lime"]) {
+  --surface: color-mix(in srgb, var(--lime) 7%, #fff); --sunken: color-mix(in srgb, var(--lime) 20%, #fff);
+  --line: color-mix(in srgb, var(--lime-deep) 32%, #fff); --rail: color-mix(in srgb, var(--lime-deep) 55%, #fff);
+}
+[data-theme="dark"] .chat-card:not([data-chat="lime"]) {
+  --surface: color-mix(in srgb, var(--lime) 9%, #16171A); --sunken: color-mix(in srgb, var(--lime) 5%, #111215);
+  --line: color-mix(in srgb, var(--lime) 17%, #1D1F23); --rail: color-mix(in srgb, var(--lime) 28%, #1D1F23);
+}
+.theme-pick .more-menu { margin: 0; right: 0; left: auto; top: calc(100% + 8px); bottom: auto; }
+.theme-pick legend { float: left; width: 100%; padding: 6px 12px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.theme-pick label { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.theme-pick label:hover, .theme-pick label:has(:focus-visible) { background: var(--sunken); }
+.theme-pick label:has(:focus-visible) { outline: 2px solid var(--olive); }
+.theme-pick .swatch { width: 20px; height: 20px; border-radius: 50%; background: var(--lime); border: 1px solid var(--lime-deep); }
+.theme-pick label:has(:checked) .swatch { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--olive); }
+.theme-pick > .snap-btn { justify-content: center; }
+.theme-pick > .snap-btn svg { stroke-linecap: round; }

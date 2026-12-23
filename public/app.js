@@ -119,6 +119,14 @@ $('theme').onclick = (e) => {
   ));
 };
 
+// Chat colours, chosen from the palette button in the chat header (styles.css [data-chat]). Kept on this device; only you see it.
+const chatCard = document.querySelector('.chat-card'), themePick = document.querySelector('.theme-pick');
+chatCard.dataset.chat = store.get('chat-theme', 'lime');
+const savedTheme = themePick.querySelector(`[value="${CSS.escape(chatCard.dataset.chat)}"]`);
+if (savedTheme) savedTheme.checked = true;
+themePick.onchange = (e) => { sfx('tap'); chatCard.dataset.chat = e.target.value; store.set('chat-theme', e.target.value); };
+themePick.onkeydown = (e) => { if (e.key === 'Escape') { themePick.open = false; themePick.querySelector('summary').focus(); } };
+
 function toast(text) {
   const el = $('toast');
   el.textContent = text; el.hidden = false;
@@ -678,7 +686,7 @@ $('export').onclick = exportChat;
 async function chatImage() {
   const dark = document.documentElement.dataset.theme === 'dark';
   // Same colours as the page: read the brand tokens for the current theme.
-  const css = getComputedStyle(document.documentElement), v = (n) => css.getPropertyValue(n).trim();
+  const css = getComputedStyle(document.querySelector('.chat-card')), v = (n) => css.getPropertyValue(n).trim();
   const C = { bg: v('--bg'), card: v('--surface'), line: v('--line'), ink: v('--ink'), muted: v('--muted'), peer: v('--sunken'), lime: v('--lime'), limeInk: v('--on-lime') };
   const W = 640, P = 28, S = 2, bodyFont = '15px system-ui, -apple-system, "Segoe UI", sans-serif';
   const all = [...$('log').querySelectorAll('.msg')];
@@ -780,8 +788,7 @@ $('export-ended').onclick = exportChat;
 
 // "More" menu: close it after picking an action or tapping elsewhere.
 document.addEventListener('click', (e) => {
-  const menu = document.querySelector('details.more[open]');
-  if (menu && (!menu.contains(e.target) || e.target.closest('.more-menu button'))) menu.open = false;
+  for (const menu of document.querySelectorAll('details.more[open]')) if (!menu.contains(e.target) || e.target.closest('.more-menu button')) menu.open = false;
 });
 $('end').onclick = () => send({ t: 'leave' }) || endedUI('You ended the conversation.');
 $('next').onclick = () => { sfx('leave'); leaveRoom(); startSearch(); };
