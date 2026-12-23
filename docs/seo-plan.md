@@ -138,3 +138,13 @@ Audited against the claude-seo and SuperSEO toolkits.
 - **Technical:** `/guides/` and `/guides/index.html` redirect permanently to `/guides`.
 - **FAQ schema:** kept because it is accurate, but Google stopped showing FAQ rich results in May 2026, so do not expect them.
 - **Still to do by hand:** a search for "PairFounders" still did not surface the site. Search Console, Bing Webmaster Tools and directory listings remain the biggest levers.
+
+## Round 5 (23 Dec 2026): Jacky Chou playbook
+
+Source: `YStartUps/.claude/skills/jacky-chou-seo-playbook/SKILL.md`. Its numbers are the author's claims, not verified.
+
+- **Applied:** titles cut towards 40-55 characters, vague headings turned into questions, HTML tables on every topic page and guide, and at least 3 links in body copy to every topic page and guide (`/guides` had none).
+- **Left out on purpose:** simulated clicks and BrowserBlast, bought links and PBNs, Reddit upvote seeding, and "research" that hides who owns it. They break Google's or Reddit's rules.
+- **Owner decision:** the home page H1 is a slogan with no search phrase. The playbook wants the main keyword there.
+- **Owner tasks:** Search Console and Bing, business profiles and directories (months 1-2), a YouTube video per main topic, and being included in other sites' "best co-founder matching" lists.
+- **Pace:** about one edited guide a week for a new site.

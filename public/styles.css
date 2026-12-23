@@ -119,6 +119,7 @@ main { flex: 1; width: 100%; max-width: 1160px; margin: 0 auto; border-inline: 1
 .sec-head p { color: var(--muted); margin: 0; max-width: 520px; }
 .sec-head.center { text-align: center; }
 .sec-head.center h2 { max-width: 640px; margin-inline: auto; }
+.sec-head.center p { margin-inline: auto; }
 
 .bento { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px dashed var(--rail); }
 /* Subgrid: both cells in a row share one stage height and one caption height, so the dividers line up. */
@@ -2472,3 +2473,8 @@ body:has(#v-chat:not([hidden])) .consent { bottom: auto; top: 80px; } /* keep th
 /* Comfortable tap targets for small text links (WCAG 2.2 target size): Related lists and the footer's cookie button. */
 .doc .related a { display: inline-block; padding: 7px 0; }
 .foot-consent { min-height: 32px; padding: 6px 0; }
+/* Comparison tables on phones: three columns fit the screen; wider ones scroll inside their box. */
+@media (max-width: 640px) {
+  .tp-table:not(.tp-brands) :is(th, td), .doc .table-wrap:not(.tp-brands) :is(th, td) { padding: 10px 8px; font-size: 13px; letter-spacing: 0; text-transform: none; overflow-wrap: break-word; }
+  .table-wrap:not(.tp-brands) table:has(th:nth-child(4)) { min-width: 560px; }
+}

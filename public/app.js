@@ -33,7 +33,7 @@ const wsUrl = (path) => `${location.protocol === 'https:' ? 'wss' : 'ws'}://${lo
 // Each screen has its own address; the worker serves index.html for these paths (src/index.js APP_ROUTES).
 const PATHS = { home: '/', search: '/searching', chat: '/chat', history: '/past-chats' };
 const TITLES = {
-  home: 'Anonymous 1:1 Chat with Startup Founders, Free · PairFounders',
+  home: 'Anonymous 1:1 Chat with Startup Founders · PairFounders',
   search: 'Finding a founder… · PairFounders', chat: 'Chat with a founder · PairFounders', history: 'Past chats · PairFounders',
 };
 const viewFor = (path) => Object.keys(PATHS).find((k) => PATHS[k] === (path.replace(/\/+$/, '') || '/')) || 'home';
