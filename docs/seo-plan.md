@@ -158,3 +158,18 @@ Source: https://x.com/borjafat/status/2115050945746739607. The author sells Dist
 - **Left out:** link exchanges (Google counts excessive swaps as link spam) and mass-produced pages.
 - **Next pages with search demand:** "questions to ask a potential co-founder", "co-founder agreement template", "co-founder vesting".
 - **Needs owner data or accounts:** Search Console queries, YouTube demos, G2 and Capterra, journalist requests, original statistics once there are enough chats.
+
+## Round 7 (23 Dec 2026): 2027 roadmap
+
+Source: https://x.com/BowTiedBills/status/2134420347458097197, a plan for local businesses. Only the general parts apply.
+
+- **Applied:** `/guides/questions-to-ask-a-cofounder` (a checklist, something useful before the chat), plus longer questions answered on the equity calculator and find-a-cofounder pages.
+- **Does not apply:** Google Business Profile, map grid, Yelp, review routing, local sponsorships. PairFounders has no premises.
+- **Left out:** a page per city (near-identical pages count as doorway pages) and bought links.
+
+| When | Do |
+|---|---|
+| Week of 28 Dec | Record the baseline: Search Console, visits, chats, AI answers |
+| January | One new page a week: co-founder agreement checklist, then co-founder vesting |
+| February | Outreach to list authors and journalists; one YouTube demo |
+| March | Rework pages with impressions but few clicks, then compare with the baseline |

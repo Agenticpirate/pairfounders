@@ -37,6 +37,7 @@ Just have a conversation; Brainstorm startup ideas; Find a co-founder; Get produ
 - [Co-founder equity split calculator](https://pairfounders.com/cofounder-equity-calculator): free tool for 2 to 4 founders, with a weighted split, an equal split and vesting
 - [Guides](https://pairfounders.com/guides): practical guides for founders
 - [How to find a technical co-founder](https://pairfounders.com/guides/technical-cofounder): where to look and how to test the fit
+- [20 questions to ask a potential co-founder](https://pairfounders.com/guides/questions-to-ask-a-cofounder): commitment, money, roles, equity and leaving, with warning signs
 - [YC Co-Founder Matching alternatives](https://pairfounders.com/guides/yc-cofounder-matching-alternatives): seven options compared on cost, speed and how you meet people
 - [Founder loneliness](https://pairfounders.com/guides/founder-loneliness): where to find people who get it
 - [About](https://pairfounders.com/about): what PairFounders is and who builds it
