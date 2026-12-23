@@ -148,3 +148,13 @@ Source: `YStartUps/.claude/skills/jacky-chou-seo-playbook/SKILL.md`. Its numbers
 - **Owner decision:** the home page H1 is a slogan with no search phrase. The playbook wants the main keyword there.
 - **Owner tasks:** Search Console and Bing, business profiles and directories (months 1-2), a YouTube video per main topic, and being included in other sites' "best co-founder matching" lists.
 - **Pace:** about one edited guide a week for a new site.
+
+## Round 6 (23 Dec 2026): "SEO MAXXING" checklist
+
+Source: https://x.com/borjafat/status/2115050945746739607. The author sells Distribb, a link-exchange tool the post promotes.
+
+- **Demand:** Google autocomplete has many "co-founder equity split calculator" searches, and none for "random chat for founders".
+- **Built:** `/cofounder-equity-calculator`, tested in `test/equity.test.js`. Linked from every footer, the find-a-cofounder and fundraising pages, and two guides.
+- **Left out:** link exchanges (Google counts excessive swaps as link spam) and mass-produced pages.
+- **Next pages with search demand:** "questions to ask a potential co-founder", "co-founder agreement template", "co-founder vesting".
+- **Needs owner data or accounts:** Search Console queries, YouTube demos, G2 and Capterra, journalist requests, original statistics once there are enough chats.

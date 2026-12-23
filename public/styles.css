@@ -2478,3 +2478,28 @@ body:has(#v-chat:not([hidden])) .consent { bottom: auto; top: 80px; } /* keep th
   .tp-table:not(.tp-brands) :is(th, td), .doc .table-wrap:not(.tp-brands) :is(th, td) { padding: 10px 8px; font-size: 13px; letter-spacing: 0; text-transform: none; overflow-wrap: break-word; }
   .table-wrap:not(.tp-brands) table:has(th:nth-child(4)) { min-width: 560px; }
 }
+/* Co-founder equity calculator */
+.eq { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; align-items: start; }
+.eq-form, .eq-out { padding: 20px; border-radius: 18px; background: var(--card-bg); box-shadow: var(--card-ring); }
+.eq-form { display: grid; gap: 18px; justify-items: start; }
+.eq select { font: inherit; min-height: 40px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); }
+.eq-count { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.doc .eq-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.eq-table caption { text-align: left; color: var(--muted); font-size: 13px; padding-bottom: 8px; }
+.eq-table :is(th, td) { padding: 6px 6px 6px 0; text-align: left; font-weight: 500; background: none; border: 0; }
+.eq-table thead th { color: var(--muted); font-size: 13px; }
+.eq-table small { display: block; color: var(--muted); font-weight: 400; }
+.eq-range { display: grid; gap: 8px; width: 100%; }
+.eq-range input { width: 100%; min-height: 32px; accent-color: var(--lime-deep); }
+.eq-out { position: sticky; top: 96px; }
+.eq-out h2 { margin-top: 0; }
+.eq-out ul { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 16px; }
+.eq-out li:not([hidden]) { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: baseline; }
+.eq-share { font-size: 24px; font-variant-numeric: tabular-nums; }
+.eq-bar { grid-column: 1 / -1; height: 8px; border-radius: 8px; background: var(--sunken); overflow: hidden; }
+.eq-bar i { display: block; height: 100%; width: 50%; border-radius: inherit; background: var(--lime); transition: width .25s; }
+.eq-vest { grid-column: 1 / -1; color: var(--muted); }
+#equity-note { margin: 0; font-size: 14px; }
+@media (max-width: 760px) { .eq { grid-template-columns: 1fr; } .eq-out { position: static; } }
+@media (max-width: 480px) { .eq-form, .eq-out { padding: 16px; } .eq-long { display: none; } .eq select { padding: 6px; } }
+@media (prefers-reduced-motion: reduce) { .eq-bar i { transition: none; } }

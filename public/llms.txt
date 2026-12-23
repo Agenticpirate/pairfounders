@@ -34,6 +34,7 @@ Just have a conversation; Brainstorm startup ideas; Find a co-founder; Get produ
 - [Pitch deck feedback](https://pairfounders.com/pitch-deck-feedback): free pitch deck feedback from founders, with a slide checklist
 - [Fundraising](https://pairfounders.com/fundraising): talk pre-seed, angels and bootstrapping vs raising with founders
 - [Founder dating](https://pairfounders.com/founder-dating): opt-in, 18+ dating between founders who both choose it
+- [Co-founder equity split calculator](https://pairfounders.com/cofounder-equity-calculator): free tool for 2 to 4 founders, with a weighted split, an equal split and vesting
 - [Guides](https://pairfounders.com/guides): practical guides for founders
 - [How to find a technical co-founder](https://pairfounders.com/guides/technical-cofounder): where to look and how to test the fit
 - [YC Co-Founder Matching alternatives](https://pairfounders.com/guides/yc-cofounder-matching-alternatives): seven options compared on cost, speed and how you meet people
