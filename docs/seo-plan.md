@@ -173,3 +173,12 @@ Source: https://x.com/BowTiedBills/status/2134420347458097197, a plan for local 
 | January | One new page a week: co-founder agreement checklist, then co-founder vesting |
 | February | Outreach to list authors and journalists; one YouTube demo |
 | March | Rework pages with impressions but few clicks, then compare with the baseline |
+
+## Round 8 (23 Dec 2026): backlinks
+
+Source: https://x.com/borjafat/status/2129584284885303637. It says to use the tactics that fit, not all fourteen.
+
+- **Recovered:** the old share images (`/og.jpg`, `/og.png`, `/share-v2.jpg`) returned 404; they now redirect to the current banner.
+- **Prepared:** broken-link and outdated-guide outreach, kept outside the public repo.
+- **Left out:** link exchanges and paid placements.
+- **Later:** a statistics page, once there are enough chats to publish original numbers.
